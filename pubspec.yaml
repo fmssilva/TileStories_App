@@ -1,0 +1,61 @@
+name: grande_panorama_ar
+description: AR app for Grande Panorama de Lisboa
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_riverpod: ^3.2.1
+  
+  # Routing - Modern declarative routing with web support
+  # Provides type-safe navigation, deep linking, and route guards
+  go_router: ^17.1.0
+  
+  # Image handling
+  cached_network_image: ^3.3.0
+  
+  # Interactive image viewer (pan/zoom)
+  photo_view: ^0.15.0
+  
+  # JSON
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.10.0
+  
+  # Language persistence
+  shared_preferences: ^2.5.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  
+  # Code generation
+  build_runner: ^2.11.1
+  freezed: ^3.2.5
+  json_serializable: ^6.12.0
+  
+  # For summary script
+  path: ^1.8.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/data/
+    - assets/branding/
+  
+  # Emoji font support (fixes "Could not find Noto fonts" warning)
+  # Download NotoColorEmoji.ttf from:
+  # https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf
+  # Place in assets/fonts/ directory
+  fonts:
+    - family: NotoEmoji
+      fonts:
+        - asset: assets/fonts/NotoColorEmoji.ttf

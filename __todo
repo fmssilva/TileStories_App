@@ -1,0 +1,12 @@
+Manual Testing Needed:
+
+ Navigate between routes (/, /explore, /about)
+ Verify breadcrumbs appear/hide correctly
+ Test responsive behavior (resize window)
+ Test mobile menu (hamburger → slide-up → navigate)
+ Test back-to-top button (scroll down → button appears → click → scroll to top)
+ Verify scroll effects on header (shadow appears when scrolled)
+ Test language switcher integration
+ Test theme switcher integration
+ Verify footer links work
+ Test on different screen sizes (mobile/tablet/desktop)
