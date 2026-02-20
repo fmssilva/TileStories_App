@@ -74,16 +74,14 @@ class _PanoramaWithPOIsState extends State<PanoramaWithPOIs> {
                 setState(() {
                   _scale = scale;
                 });
-                debugPrint('🔍 Panorama zoom scale changed: $_scale');
+                debugPrint('[PAN] zoom scale: $_scale');
               },
               loadingBuilder: (context, event) {
-                debugPrint('🖼️ PanoramaWithPOIs: Loading panorama image...');
+                debugPrint('[PAN] loading image...');
                 return const Center(child: CircularProgressIndicator());
               },
               errorBuilder: (context, error, stackTrace) {
-                debugPrint(
-                  '❌ PanoramaWithPOIs: Error loading panorama: $error',
-                );
+                debugPrint('[PAN] ERROR loading panorama: $error');
                 return ErrorDisplay(
                   message: 'Error loading panorama image',
                   error: error,

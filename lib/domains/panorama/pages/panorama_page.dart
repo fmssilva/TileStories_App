@@ -42,9 +42,9 @@ class PanoramaPage extends ConsumerWidget {
     final poisAsync = ref.watch(poisProvider);
     final showPOIs = ref.watch(showPOIsProvider);
 
-    debugPrint('🎨 PanoramaPage: showPOIs = $showPOIs');
+    debugPrint('[PAN] showPOIs=$showPOIs');
     debugPrint(
-      '🎨 PanoramaPage: poisAsync state = ${poisAsync.hasValue
+      '[PAN] state=${poisAsync.hasValue
           ? "data"
           : poisAsync.isLoading
           ? "loading"
@@ -102,7 +102,7 @@ class PanoramaPage extends ConsumerWidget {
         IconButton(
           icon: Icon(showPOIs ? Icons.visibility : Icons.visibility_off),
           onPressed: () {
-            debugPrint('🎨 PanoramaPage: Toggling POI visibility');
+            debugPrint('[PAN] toggle POI visibility');
             ref.read(showPOIsProvider.notifier).toggle();
           },
           tooltip: showPOIs
@@ -139,12 +139,12 @@ class PanoramaPage extends ConsumerWidget {
         t(pt: 'Erro ao carregar: $error', en: 'Loading error: $error'),
       ),
       onRetry: () {
-        debugPrint('🔄 PanoramaPage: Retrying to load POIs');
+        debugPrint('[PAN] retry load POIs');
         ref.invalidate(poisProvider);
       },
       retryText: ref.tr(t(pt: 'Tentar novamente', en: 'Try again')),
       data: (pois) {
-        debugPrint('🎨 PanoramaPage: Rendering ${pois.length} POIs');
+        debugPrint('[PAN] rendering ${pois.length} POIs');
         return _buildPanoramaView(context, ref, pois, showPOIs);
       },
     );

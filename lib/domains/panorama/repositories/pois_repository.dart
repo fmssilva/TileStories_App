@@ -21,47 +21,44 @@ class POIsRepository {
   /// Loads all POIs from JSON file (with caching)
   /// First call: reads from assets, subsequent calls: returns cached data
   Future<List<POI>> loadPOIs() async {
-    debugPrint('📍 POIsRepository: Loading POIs...');
+    debugPrint('[POI] loading...');
 
     // Return cached data if already loaded
     if (_cachedPOIs != null) {
-      debugPrint(
-        '📍 POIsRepository: Returning ${_cachedPOIs!.length} cached POIs',
-      );
+      debugPrint('[POI] cached: ${_cachedPOIs!.length}');
       return _cachedPOIs!;
     }
 
     try {
-      debugPrint('📍 POIsRepository: Reading JSON from assets/data/pois.json');
+      debugPrint('[POI] reading JSON...');
 
       // Load and parse JSON file
-      final String jsonString =
-          await rootBundle.loadString('assets/data/pois.json');
+      final String jsonString = await rootBundle.loadString(
+        'assets/data/pois.json',
+      );
       final List<dynamic> jsonList = json.decode(jsonString);
 
-      debugPrint('📍 POIsRepository: Found ${jsonList.length} POIs in JSON');
+      debugPrint('[POI] found ${jsonList.length} in JSON');
 
       // Convert JSON to POI objects using Freezed's fromJson
       _cachedPOIs = jsonList
           .map((json) => POI.fromJson(json as Map<String, dynamic>))
           .toList();
 
-      debugPrint(
-        '📍 POIsRepository: Successfully loaded ${_cachedPOIs!.length} POIs',
-      );
+      debugPrint('[POI] loaded ${_cachedPOIs!.length}');
 
       // Log first POI to verify translation structure
       if (_cachedPOIs!.isNotEmpty) {
         final firstPOI = _cachedPOIs!.first;
         debugPrint(
-          '📍 POIsRepository: First POI - ID: ${firstPOI.id}, Name PT: ${firstPOI.name.pt}, Name EN: ${firstPOI.name.en}',
+          '[POI] first: id=${firstPOI.id} pt=${firstPOI.name.pt} en=${firstPOI.name.en}',
         );
       }
 
       return _cachedPOIs!;
     } catch (e, stackTrace) {
-      debugPrint('❌ POIsRepository: Error loading POIs: $e');
-      debugPrint('❌ StackTrace: $stackTrace');
+      debugPrint('[POI] ERROR loading: $e');
+      debugPrint('[POI] stackTrace: $stackTrace');
       rethrow;
     }
   }
@@ -103,11 +100,13 @@ class POIsRepository {
 
     return pois.where((poi) {
       // Search in both Portuguese and English name
-      final nameMatch = poi.name.pt.toLowerCase().contains(lowerQuery) ||
+      final nameMatch =
+          poi.name.pt.toLowerCase().contains(lowerQuery) ||
           poi.name.en.toLowerCase().contains(lowerQuery);
 
       // Search in both Portuguese and English description
-      final descMatch = poi.description.pt.toLowerCase().contains(lowerQuery) ||
+      final descMatch =
+          poi.description.pt.toLowerCase().contains(lowerQuery) ||
           poi.description.en.toLowerCase().contains(lowerQuery);
 
       return nameMatch || descMatch;

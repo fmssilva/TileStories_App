@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'history_entry.dart';
 import 'history_state.dart';
@@ -21,8 +22,92 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
   @override
   NavHistoryState build() => const NavHistoryState();
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // STAGED SAVES  (dispose-safe, no Riverpod state mutation)
+  // ═══════════════════════════════════════════════════════════════════════════
+  //
+  // LayoutManager.dispose() fires inside Flutter's buildScope. Riverpod (in
+  // debug mode) throws if `state =` is called during buildScope. To work around
+  // this we write the data into a plain Dart Map here (no `state` mutation),
+  // and flush it at the very start of push() / undoRedo(), which are always
+  // called from a postFrameCallback — safely outside buildScope.
+  //
+  // Key: history entry index.  Value: the data to save.
+  final Map<int, ({Map<String, double> scroll, Map<String, dynamic> pageState})>
+  _staged = {};
+
+  /// Save scroll + pageState data for [index].
+  ///
+  /// When dispose() fires during animation completion (outside Flutter's
+  /// buildScope), we can write directly to Riverpod state.
+  ///
+  /// When dispose() fires during buildScope (debug-mode immediate transitions,
+  /// e.g. Chrome), Riverpod throws an assertion — we catch it and fall back to
+  /// staging.  Staged data is flushed at the start of the next push()/undoRedo().
+  void stageSave(
+    int index,
+    Map<String, double> scrollPositions,
+    Map<String, dynamic> pageState,
+  ) {
+    if (index < 0) return;
+    try {
+      _doSave(index, scrollPositions, pageState);
+      debugPrint(
+        '[HIST] save idx=$index scroll=$scrollPositions pageState=$pageState',
+      );
+    } catch (_) {
+      _staged[index] = (scroll: scrollPositions, pageState: pageState);
+      debugPrint(
+        '[HIST] stage idx=$index scroll=$scrollPositions pageState=$pageState',
+      );
+    }
+  }
+
+  void _doSave(
+    int index,
+    Map<String, double> scroll,
+    Map<String, dynamic> pageState,
+  ) {
+    final currState = state;
+    if (index < 0 || index >= currState.entries.length) return;
+    final updated = List<HistoryEntry>.from(currState.entries);
+    updated[index] = updated[index]
+        .copyWithScrollPositions(scroll)
+        .copyWithPageState(pageState);
+    state = currState.copyWith(entries: updated);
+  }
+
+  void _flushStagedSaves() {
+    if (_staged.isEmpty) {
+      debugPrint('[HIST] flush (nothing staged)');
+      return;
+    }
+    final entries =
+        Map<
+          int,
+          ({Map<String, double> scroll, Map<String, dynamic> pageState})
+        >.from(_staged);
+    _staged.clear();
+
+    var currState = state;
+    for (final kv in entries.entries) {
+      final idx = kv.key;
+      if (idx < 0 || idx >= currState.entries.length) continue;
+      final updated = List<HistoryEntry>.from(currState.entries);
+      updated[idx] = updated[idx]
+          .copyWithScrollPositions(kv.value.scroll)
+          .copyWithPageState(kv.value.pageState);
+      currState = currState.copyWith(entries: updated);
+      debugPrint(
+        '[HIST] flush idx=$idx scroll=${kv.value.scroll} pageState=${kv.value.pageState}',
+      );
+    }
+    state = currState;
+  }
+
   // add a new entry with the given path to the history stack and update currentIndex
   void push(String path) {
+    _flushStagedSaves();
     final currHistState = state;
     final currIndex = currHistState.currentIndex;
 
@@ -49,6 +134,7 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
 
   // update currentIndex
   void undoRedo(String path) {
+    _flushStagedSaves();
     final currHistState = state;
 
     // Check if we want to UNDO (go back)
@@ -56,22 +142,34 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     // (e.g. A → B → A: pressing UNDO from the second A should go back to B, not forward)
     final prevEntry = currHistState.previous;
     if (prevEntry?.path == path) {
-      state = currHistState.copyWith(
-        currentIndex: currHistState.currentIndex - 1,
+      final newIdx = currHistState.currentIndex - 1;
+      debugPrint(
+        '[HIST] undoRedo UNDO idx=${currHistState.currentIndex}->$newIdx path=$path',
       );
+      state = currHistState.copyWith(currentIndex: newIdx);
       return;
     }
 
     // Check REDO (go forward) — only if UNDO didn't match
     final nextEntry = currHistState.next;
     if (nextEntry?.path == path) {
-      state = currHistState.copyWith(
-        currentIndex: currHistState.currentIndex + 1,
+      final newIdx = currHistState.currentIndex + 1;
+      debugPrint(
+        '[HIST] undoRedo REDO idx=${currHistState.currentIndex}->$newIdx path=$path',
+      );
+      state = currHistState.copyWith(currentIndex: newIdx);
+    } else {
+      debugPrint(
+        '[HIST] undoRedo NO-MATCH path=$path prev=${prevEntry?.path} next=${nextEntry?.path} idx=${currHistState.currentIndex}',
       );
     }
 
     return;
   }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // SCROLL POSITIONS
+  // ═══════════════════════════════════════════════════════════════════════════
 
   // Save scroll positions to a specific history entry by index.
   //
@@ -85,37 +183,68 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     if (index < 0 || index >= currHistState.entries.length) return;
 
     final updated = List<HistoryEntry>.from(currHistState.entries);
-    updated[index] = updated[index].addScrollPositions(positions);
+    updated[index] = updated[index].copyWithScrollPositions(positions);
     state = currHistState.copyWith(entries: updated);
   }
 
-  // Save scroll positions to the current entry
-  // @Pre: we must have already navigated to the new page (currentIndex updated) before saving positions
-  // No-ops silently if history is empty (first navigation not yet registered).
-  void saveScrollPositions(Map<String, double> positions) {
-    final currHistState = state;
-    // Guard: no entry to save to yet (cold start edge-case)
-    if (currHistState.currentIndex < 0) return;
-
-    final updated = List<HistoryEntry>.from(currHistState.entries);
-    updated[currHistState.currentIndex] = updated[currHistState.currentIndex]
-        .addScrollPositions(positions);
-
-    state = currHistState.copyWith(entries: updated);
-  }
-
-  // Get scroll positions of the current entry
-  // @Pre: we must have already navigated to the new page (currentIndex updated) before saving positions
-  // Returns null if history is empty (first navigation not yet registered).
+  // Get scroll positions for the current history entry.
+  // Merges any pending staged save so the restored page always sees the
+  // latest data even if the leaving page hasn't been flushed yet.
+  // Returns null if history is empty (cold-start edge-case).
   Map<String, double>? getScrollPositions() {
     final currHistState = state;
-    // On cold start the very first widget build may happen before redirect has
-    // had a chance to call push().  Return null (= no saved positions) so the
-    // page starts fresh rather than crashing.
-    if (currHistState.currentIndex < 0) return null;
+    final idx = currHistState.currentIndex;
+    if (idx < 0) return null;
+    final saved = currHistState.entries[idx].scrollPositions;
+    // Merge with any pending staged save for this index
+    final staged = _staged[idx]?.scroll;
+    final result = (staged != null && staged.isNotEmpty) ? staged : saved;
+    // Log the full entry paths so we can see what index maps to what route
+    final paths = currHistState.entries
+        .asMap()
+        .entries
+        .map((e) => '${e.key}:${e.value.path}')
+        .join(', ');
+    debugPrint(
+      '[HIST] getScroll idx=$idx => $result (staged=$staged) stack=[$paths]',
+    );
+    return result;
+  }
 
-    // An entry is created with empty scroll positions so we can safely return the scroll positions without null check
-    return currHistState.entries[currHistState.currentIndex].scrollPositions;
+  // ═══════════════════════════════════════════════════════════════════════════
+  // PAGE STATE
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  // Save arbitrary page state to a specific history entry by index.
+  //
+  // Used by LayoutManager.dispose() — same timing rationale as
+  // saveScrollPositionsAt: by dispose time currentIndex has moved forward.
+  //
+  // [state] can contain anything serialisable: tab indices, form values, etc.
+  // No-ops silently if the index is out of range.
+  void savePageStateAt(int index, Map<String, dynamic> pageState) {
+    final currHistState = state;
+    if (index < 0 || index >= currHistState.entries.length) return;
+
+    final updated = List<HistoryEntry>.from(currHistState.entries);
+    updated[index] = updated[index].copyWithPageState(pageState);
+    state = currHistState.copyWith(entries: updated);
+  }
+
+  // Get the page state of the current entry.
+  // Merges any pending staged save so the restored page always sees the
+  // latest data even if the leaving page hasn't been flushed yet.
+  // Returns null if history is empty (cold-start edge-case).
+  Map<String, dynamic>? getPageState() {
+    final currHistState = state;
+    final idx = currHistState.currentIndex;
+    if (idx < 0) return null;
+    final saved = currHistState.entries[idx].pageState;
+    // Merge with any pending staged save for this index
+    final staged = _staged[idx]?.pageState;
+    final result = (staged != null && staged.isNotEmpty) ? staged : saved;
+    debugPrint('[HIST] getPageState idx=$idx => $result (staged=$staged)');
+    return result;
   }
 
   // ═══════════════════════════════════════════════════════════════════════════

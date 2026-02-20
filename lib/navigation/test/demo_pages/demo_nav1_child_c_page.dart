@@ -6,6 +6,7 @@ import '../../../i18n/extensions/context_extensions.dart';
 import '../../../i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
+import '../../../navigation/navConfig/is_navigating_provider.dart';
 
 /// @demo-page navigation-child
 /// @description Standalone route for Child C to test breadcrumbs
@@ -14,7 +15,7 @@ class DemoNav1ChildCPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('🎯 DemoNav1ChildCPage: build - Rendering as standalone route');
+    debugPrint('[NAV1] ChildC build');
 
     return LayoutManager(
       slots: LayoutPresets.defaultPageBrowser(
@@ -86,7 +87,8 @@ class DemoNav1ChildCPage extends ConsumerWidget {
             // Back button
             ElevatedButton.icon(
               onPressed: () {
-                debugPrint('🎯 ChildC: Navigating back to parent /demo-nav1');
+                debugPrint('[NAV1] ChildC back');
+                ref.read(isNavigatingProvider.notifier).set(true);
                 context.go('/demo-nav1');
               },
               icon: const Icon(Icons.arrow_back),

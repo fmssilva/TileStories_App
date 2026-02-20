@@ -7,6 +7,8 @@ import '../../../i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/layout_slots.dart';
+import '../../../layout/pageState/page_state_registry_provider.dart';
+import '../../../navigation/navConfig/is_navigating_provider.dart';
 
 /// @demo-page navigation-test
 /// @description Parent demo page to test hierarchical navigation and breadcrumbs
@@ -19,6 +21,8 @@ import '../../../layout/layout_slots.dart';
 /// - Breadcrumb trail generation
 /// - Navigation between child pages
 /// - Tab-based navigation within a page
+/// - TAB STATE RESTORATION: the active tab index is saved via PageStateRegistry
+///   and restored when the user returns via UNDO/REDO.
 ///
 /// STRUCTURE:
 /// DemoNav1 (this page)
@@ -26,19 +30,17 @@ import '../../../layout/layout_slots.dart';
 ///   ├─ Child B (medium page)
 ///   └─ Child C (short page)
 ///
-/// STUDENT NOTE: This demonstrates how to create nested navigation
-/// using TabBar with explicit height to work within MainLayout's
-/// SliverFillRemaining constraints.
+/// ARCHITECTURE:
+/// DemoNav1Page (ConsumerWidget) → LayoutManager → _DemoNav1Body (StatefulWidget)
+/// The body sits INSIDE LayoutManager so it can access PageStateRegistryProvider.
 class DemoNav1Page extends ConsumerWidget {
   const DemoNav1Page({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('🎯 DemoNav1Page: build - Rendering parent demo page');
-
     final baseSlots = LayoutPresets.defaultPageBrowser(
       context: context,
-      body: _buildBody(context, ref),
+      body: const _DemoNav1Body(),
     );
 
     // Tabs handle their own scrolling, so disable outer scroll
@@ -48,7 +50,7 @@ class DemoNav1Page extends ConsumerWidget {
         header: baseSlots.header,
         footer: baseSlots.footer,
         fab: baseSlots.fab,
-        scrollable: false, // <-- Disable outer scroll
+        scrollable: false,
         safeArea: baseSlots.safeArea,
         resizeForKeyboard: baseSlots.resizeForKeyboard,
         backgroundColor: baseSlots.backgroundColor,
@@ -59,99 +61,150 @@ class DemoNav1Page extends ConsumerWidget {
       ),
     );
   }
+}
 
-  Widget _buildBody(BuildContext context, WidgetRef ref) {
+// ─────────────────────────────────────────────────────────────────────────────
+// BODY — StatefulWidget that lives INSIDE LayoutManager's subtree.
+// Can access PageStateRegistryProvider via didChangeDependencies.
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _DemoNav1Body extends ConsumerStatefulWidget {
+  const _DemoNav1Body();
+
+  @override
+  ConsumerState<_DemoNav1Body> createState() => _DemoNav1BodyState();
+}
+
+class _DemoNav1BodyState extends ConsumerState<_DemoNav1Body>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  // Guard: restore saved tab only once per mount.
+  bool _tabRestored = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_onTabChanged);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_tabRestored) return;
+    final saved = PageStateRegistryProvider.of(context).get('tab');
+    if (saved != null) {
+      final idx = (saved as int).clamp(0, 2);
+      _tabController.animateTo(idx);
+      _tabRestored = true;
+      debugPrint('[NAV1] restored tab=$idx');
+    }
+  }
+
+  void _onTabChanged() {
+    if (_tabController.indexIsChanging) return;
+    final idx = _tabController.index;
+    PageStateRegistryProvider.of(context).set('tab', idx);
+    debugPrint('[NAV1] saved tab=$idx');
+  }
+
+  @override
+  void dispose() {
+    _tabController.removeListener(_onTabChanged);
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    // STUDENT NOTE: DefaultTabController with Expanded works within
-    // LayoutManager's body. We don't need LayoutBuilder since
-    // the parent already provides proper constraints.
-    return DefaultTabController(
-      length: 3,
-      child: Column(
-        children: [
-          // Tab bar for switching between child page views
-          Container(
-            color: theme.colorScheme.surface,
-            child: TabBar(
-              labelColor: theme.colorScheme.primary,
-              unselectedLabelColor: theme.colorScheme.onSurface.withValues(
-                alpha: 0.6,
+    // Use the manually managed _tabController (instead of DefaultTabController)
+    // so we can save/restore the active tab via PageStateRegistry.
+    return Column(
+      children: [
+        // Tab bar for switching between child page views
+        Container(
+          color: theme.colorScheme.surface,
+          child: TabBar(
+            controller: _tabController,
+            labelColor: theme.colorScheme.primary,
+            unselectedLabelColor: theme.colorScheme.onSurface.withValues(
+              alpha: 0.6,
+            ),
+            indicatorColor: theme.colorScheme.primary,
+            tabs: [
+              Tab(
+                icon: const Icon(Icons.looks_one),
+                text: ref.tr(t(pt: 'Demo A', en: 'Demo A')),
               ),
-              indicatorColor: theme.colorScheme.primary,
-              tabs: [
-                Tab(
-                  icon: const Icon(Icons.looks_one),
-                  text: ref.tr(t(pt: 'Demo A', en: 'Demo A')),
-                ),
-                Tab(
-                  icon: const Icon(Icons.looks_two),
-                  text: ref.tr(t(pt: 'Demo B', en: 'Demo B')),
-                ),
-                Tab(
-                  icon: const Icon(Icons.looks_3),
-                  text: ref.tr(t(pt: 'Demo C', en: 'Demo C')),
-                ),
-              ],
-            ),
+              Tab(
+                icon: const Icon(Icons.looks_two),
+                text: ref.tr(t(pt: 'Demo B', en: 'Demo B')),
+              ),
+              Tab(
+                icon: const Icon(Icons.looks_3),
+                text: ref.tr(t(pt: 'Demo C', en: 'Demo C')),
+              ),
+            ],
           ),
+        ),
 
-          // Navigation buttons to test route-based navigation
-          Padding(
-            padding: const EdgeInsets.all(Spacing.lg),
-            child: Wrap(
-              spacing: Spacing.md,
-              runSpacing: Spacing.md,
-              alignment: WrapAlignment.center,
-              children: [
-                ElevatedButton.icon(
-                  onPressed: () {
-                    debugPrint('🎯 DemoNav1: Navigating to /demo-nav1/child-a');
-                    context.go('/demo-nav1/child-a');
-                  },
-                  icon: const Icon(Icons.route),
-                  label: Text(
-                    ref.tr(t(pt: 'Ir para Child A', en: 'Go to Child A')),
-                  ),
+        // Navigation buttons to test route-based navigation
+        Padding(
+          padding: const EdgeInsets.all(Spacing.lg),
+          child: Wrap(
+            spacing: Spacing.md,
+            runSpacing: Spacing.md,
+            alignment: WrapAlignment.center,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () {
+                  ref.read(isNavigatingProvider.notifier).set(true);
+                  context.go('/demo-nav1/child-a');
+                },
+                icon: const Icon(Icons.route),
+                label: Text(
+                  ref.tr(t(pt: 'Ir para Child A', en: 'Go to Child A')),
                 ),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    debugPrint('🎯 DemoNav1: Navigating to /demo-nav1/child-b');
-                    context.go('/demo-nav1/child-b');
-                  },
-                  icon: const Icon(Icons.route),
-                  label: Text(
-                    ref.tr(t(pt: 'Ir para Child B', en: 'Go to Child B')),
-                  ),
+              ),
+              ElevatedButton.icon(
+                onPressed: () {
+                  ref.read(isNavigatingProvider.notifier).set(true);
+                  context.go('/demo-nav1/child-b');
+                },
+                icon: const Icon(Icons.route),
+                label: Text(
+                  ref.tr(t(pt: 'Ir para Child B', en: 'Go to Child B')),
                 ),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    debugPrint('🎯 DemoNav1: Navigating to /demo-nav1/child-c');
-                    context.go('/demo-nav1/child-c');
-                  },
-                  icon: const Icon(Icons.route),
-                  label: Text(
-                    ref.tr(t(pt: 'Ir para Child C', en: 'Go to Child C')),
-                  ),
+              ),
+              ElevatedButton.icon(
+                onPressed: () {
+                  ref.read(isNavigatingProvider.notifier).set(true);
+                  context.go('/demo-nav1/child-c');
+                },
+                icon: const Icon(Icons.route),
+                label: Text(
+                  ref.tr(t(pt: 'Ir para Child C', en: 'Go to Child C')),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
+        ),
 
-          // Tab content with Expanded
-          // STUDENT NOTE: Expanded works correctly here because Column
-          // is within LayoutManager's properly bounded body
-          const Expanded(
-            child: TabBarView(
-              children: [
-                _DemoChildPageA(),
-                _DemoChildPageB(),
-                _DemoChildPageC(),
-              ],
-            ),
+        // Tab content
+        Expanded(
+          child: TabBarView(
+            controller: _tabController,
+            children: const [
+              _DemoChildPageA(),
+              _DemoChildPageB(),
+              _DemoChildPageC(),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -162,10 +215,6 @@ class _DemoChildPageA extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint(
-      '🎯 DemoChildPageA: build - Rendering TALL page for scroll testing',
-    );
-
     final theme = Theme.of(context);
 
     return SingleChildScrollView(
@@ -301,8 +350,6 @@ class _DemoChildPageB extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('🎯 DemoChildPageB: build - Rendering MEDIUM page');
-
     final theme = Theme.of(context);
 
     return SingleChildScrollView(
@@ -386,8 +433,6 @@ class _DemoChildPageC extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('🎯 DemoChildPageC: build - Rendering SHORT page');
-
     final theme = Theme.of(context);
 
     return SingleChildScrollView(

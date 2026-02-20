@@ -6,6 +6,7 @@ import '../../i18n/extensions/context_extensions.dart';
 import '../../i18n/models/translatable_string.dart';
 import '../../layout/layout_manager.dart';
 import '../../layout/layout_presets.dart';
+import '../../navigation/navConfig/is_navigating_provider.dart';
 
 ///
 /// Error Page
@@ -21,7 +22,7 @@ class ErrorPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('❌ ErrorPage: path=$path error=$error');
+    debugPrint('[ERR] path=$path error=$error');
     return LayoutManager(
       slots: LayoutPresets.defaultPageBrowser(
         context: context,
@@ -136,6 +137,7 @@ class ErrorPage extends ConsumerWidget {
                       context.pop();
                     } else {
                       // If can't go back, go home
+                      ref.read(isNavigatingProvider.notifier).set(true);
                       context.go('/');
                     }
                   },
@@ -153,7 +155,10 @@ class ErrorPage extends ConsumerWidget {
 
                 // Go Home button
                 ElevatedButton.icon(
-                  onPressed: () => context.go('/'),
+                  onPressed: () {
+                    ref.read(isNavigatingProvider.notifier).set(true);
+                    context.go('/');
+                  },
                   icon: const Icon(Icons.home),
                   label: Text(ref.tr(t(pt: 'Ir para Início', en: 'Go Home'))),
                   style: ElevatedButton.styleFrom(

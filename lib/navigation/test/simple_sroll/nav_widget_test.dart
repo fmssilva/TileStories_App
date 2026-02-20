@@ -38,6 +38,7 @@ import 'package:grande_panorama_ar/layout/layout_slots.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/history_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/route_observer.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/current_route_provider.dart';
+import 'package:grande_panorama_ar/navigation/navConfig/is_navigating_provider.dart';
 
 // =============================================================================
 // STUB PAGES
@@ -118,8 +119,9 @@ GoRouter _buildTestRouter(ProviderContainer container) {
     initialLocation: '/',
     redirect: (context, state) {
       final path = state.uri.toString();
-      final extra = state.extra;
-      final isNavigating = extra is Map && extra['isNavigating'] == true;
+      final isNavigating = container
+          .read(isNavigatingProvider.notifier)
+          .consume();
 
       // Mirror production: defer to addPostFrameCallback so Riverpod mutations
       // never fire during the widget-build phase.
@@ -249,7 +251,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(router, container));
       await tester.pumpAndSettle();
 
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       expect(find.text('__page-a__'), findsWidgets);
@@ -282,7 +285,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(router, container));
       await tester.pumpAndSettle();
 
-      router.go('/simple/child', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/simple/child');
       await tester.pumpAndSettle();
 
       expect(
@@ -324,7 +328,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(router, container));
       await tester.pumpAndSettle();
 
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       final history = container.read(navHistoryProvider);
@@ -345,7 +350,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(router, container));
       await tester.pumpAndSettle();
 
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       // Simulate browser back (no extra)
@@ -372,7 +378,8 @@ void main() {
       expect(container.read(canGoBackProvider), false);
       expect(container.read(canGoForwardProvider), false);
 
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
       expect(container.read(canGoBackProvider), true);
       expect(container.read(canGoForwardProvider), false);
@@ -392,9 +399,11 @@ void main() {
       await tester.pumpWidget(_buildTestApp(router, container));
       await tester.pumpAndSettle();
 
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
-      router.go('/page-b', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-b');
       await tester.pumpAndSettle();
       // History: [/, /page-a, /page-b], index=2
 
@@ -402,7 +411,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(container.read(navHistoryProvider).currentIndex, 1);
 
-      router.go('/page-b', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-b');
       await tester.pumpAndSettle();
 
       final history = container.read(navHistoryProvider);
@@ -443,7 +453,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Navigate to page-a
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       // Scroll down on page-a
@@ -454,7 +465,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Navigate away (back to home)
-      router.go('/', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/');
       await tester.pumpAndSettle();
 
       // Verify: page-a's scroll position is saved in history entry 1
@@ -482,7 +494,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Navigate to page-a
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       // Scroll down on page-a
@@ -503,7 +516,8 @@ void main() {
       );
 
       // Navigate to home (push)
-      router.go('/', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/');
       await tester.pumpAndSettle();
 
       // UNDO — go back to page-a (undoRedo, no extra)
@@ -536,20 +550,24 @@ void main() {
       await tester.pumpAndSettle();
 
       // Visit page-a, scroll, leave
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
       await tester.drag(
         find.byType(SingleChildScrollView),
         const Offset(0, -300),
       );
       await tester.pumpAndSettle();
-      router.go('/', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/');
       await tester.pumpAndSettle();
 
       // Navigate to page-b then to page-a (new push, not UNDO)
-      router.go('/page-b', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-b');
       await tester.pumpAndSettle();
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
 
       // This is a brand-new visit to page-a — scroll must start at 0
@@ -576,7 +594,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Visit page-a, scroll to ~300
-      router.go('/page-a', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/page-a');
       await tester.pumpAndSettle();
       await tester.drag(
         find.byType(SingleChildScrollView),
@@ -589,7 +608,8 @@ void main() {
           .offset;
 
       // Go home
-      router.go('/', extra: {'isNavigating': true});
+      container.read(isNavigatingProvider.notifier).set(true);
+      router.go('/');
       await tester.pumpAndSettle();
 
       // UNDO to page-a

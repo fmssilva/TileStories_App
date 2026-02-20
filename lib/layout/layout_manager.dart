@@ -7,6 +7,8 @@ import 'widgets/back_to_top_button.dart';
 import '../navigation/histConfig/history_provider.dart';
 import 'scrollController/scroll_registry.dart';
 import 'scrollController/scroll_registry_provider.dart';
+import 'pageState/page_state_registry.dart';
+import 'pageState/page_state_registry_provider.dart';
 
 /// Main layout orchestrator that renders a page based on [LayoutSlots] configuration.
 ///
@@ -16,16 +18,24 @@ import 'scrollController/scroll_registry_provider.dart';
 /// 3. Handle FAB positioning (corner vs. side in landscape app mode)
 /// 4. Wrap everything in a Scaffold with the configured header/footer
 /// 5. Manage the [ScrollRegistry] lifecycle for scroll position restoration
+/// 6. Manage the [PageStateRegistry] lifecycle for arbitrary page state restoration
 ///
 /// BODY PIPELINE ORDER (innermost → outermost):
 ///   body → SingleChildScrollView (if scrollable) → SafeArea (if safeArea)
 ///        → loading Stack (if isLoading) → FAB Stack (if landscape app)
-///        → back-to-top Stack (if showBackToTop) → ScrollRegistryProvider → Scaffold
+///        → back-to-top Stack (if showBackToTop)
+///        → PageStateRegistryProvider → ScrollRegistryProvider → Scaffold
 ///
 /// SCROLL RESTORATION:
 /// - [initState]: creates [ScrollRegistry] with saved positions from history
 /// - Widgets below use [ScrollRegistryProvider.of(context).controller(id)]
 /// - [dispose]: saves all cached positions back to history, then disposes registry
+///
+/// PAGE STATE RESTORATION:
+/// - [initState]: creates [PageStateRegistry] with saved state from history
+/// - Widgets below use [PageStateRegistryProvider.of(context)]
+///   to read initial values (get) and write updates (set)
+/// - [dispose]: saves the snapshot back to history
 ///
 class LayoutManager extends ConsumerStatefulWidget {
   final LayoutSlots slots;
@@ -42,6 +52,9 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
   // Scroll registry — created in initState once ref is available
   // ─────────────────────────────────────────────────────────────────────────
   late final ScrollRegistry _registry;
+
+  // Page state registry — created in initState once ref is available
+  late final PageStateRegistry _pageStateRegistry;
 
   // Captured in initState so dispose() can use them without ref.
   // ref is unsafe after the widget is unmounted / the ProviderContainer is disposed.
@@ -61,22 +74,42 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
     super.initState();
     _historyNotifier = ref.read(navHistoryProvider.notifier);
 
-    // Create the registry with no saved positions initially.
+    // Create both registries with empty saved state initially.
     // We cannot read history here: the redirect's push/undoRedo is deferred to
     // addPostFrameCallback, so history is not yet updated when initState runs.
     _registry = ScrollRegistry(savedPositions: const {});
+    _pageStateRegistry = PageStateRegistry();
 
     // After the first frame: the redirect's postFrameCallback has fired,
-    // history is updated. Now capture our index and restore scroll positions.
+    // history is updated (push/undoRedo ran, which also flushed any staged
+    // saves from the PREVIOUS page's dispose). Now:
+    //   1. Capture our own history index.
+    //   2. Restore scroll positions and page state for THIS page.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+
+      // Step 1: Capture our history index (now valid after redirect's push/undoRedo).
       _myHistoryIndex = ref.read(navHistoryProvider).currentIndex;
+
+      // Step 2: Restore scroll positions.
       final savedPositions = _historyNotifier.getScrollPositions() ?? {};
-      debugPrint(
-        '📜 LayoutManager init: index=$_myHistoryIndex savedPositions=$savedPositions',
-      );
       if (savedPositions.isNotEmpty) {
+        debugPrint('[LM] idx=$_myHistoryIndex RESTORE scroll=$savedPositions');
         _registry.restorePositions(savedPositions);
+      } else {
+        debugPrint('[LM] idx=$_myHistoryIndex fresh scroll');
+      }
+
+      // Step 3: Restore page state.
+      final savedPageState = _historyNotifier.getPageState() ?? {};
+      if (savedPageState.isNotEmpty) {
+        _pageStateRegistry.restore(savedPageState);
+        debugPrint(
+          '[LM] idx=$_myHistoryIndex RESTORE pageState=$savedPageState',
+        );
+        if (mounted) setState(() {});
+      } else {
+        debugPrint('[LM] idx=$_myHistoryIndex fresh pageState');
       }
     });
   }
@@ -86,29 +119,23 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
     // Save cached scroll positions to THIS page's history entry (not currentIndex,
     // which has already moved to the new page by the time dispose() runs).
     //
-    // We call saveScrollPositionsAt directly (no addPostFrameCallback) because
-    // using addPostFrameCallback would defer the save to the next handleDrawFrame.
-    // In widget tests, that fires during the next test's pumpWidget warmup frame,
-    // creating a Riverpod ProviderScheduler fake timer that outlives the test.
+    // TIMING: dispose() fires during Flutter's finalizeTree phase (inside buildScope).
+    // Riverpod (debug mode) throws AssertionError if `state =` is called here.
+    // Using addPostFrameCallback from dispose() leaves a pending callback at test
+    // teardown, causing "A Timer is still pending" failures.
     //
-    // In production, dispose() fires during finalizeTree which runs OUTSIDE of
-    // buildScope, so Riverpod's _debugCanModifyProviders does not trigger.
-    //
-    // In tests with page transitions, the Riverpod ref may be simultaneously
-    // disposed (UnmountedRefException). We guard with try-catch and silently skip
-    // saving: the scroll data is lost for this specific edge case only.
+    // SOLUTION: Call _historyNotifier.stageSave() — writes only to a plain Dart Map
+    // on the notifier object, not to Riverpod `state`. The staged data is then
+    // written into history state at the start of the NEXT push()/undoRedo() call,
+    // which always runs from a safe redirect postFrameCallback.
     final positions = _registry.cachedPositions;
+    final pageStateSnapshot = _pageStateRegistry.snapshot;
     final indexToSave = _myHistoryIndex;
     debugPrint(
-      '📜 LayoutManager dispose: saving scroll to index=$indexToSave positions=$positions',
+      '[LM] idx=$indexToSave DISPOSE scroll=$positions pageState=$pageStateSnapshot',
     );
-    try {
-      _historyNotifier.saveScrollPositionsAt(indexToSave, positions);
-    } catch (_) {
-      // Ref was disposed before we could save. This only happens during test
-      // widget-tree teardown when the container is disposed simultaneously.
-      // In production this path is not taken.
-    }
+
+    _historyNotifier.stageSave(indexToSave, positions, pageStateSnapshot);
 
     // Dispose all ScrollControllers in the registry (safe to do immediately)
     _registry.dispose();
@@ -216,7 +243,11 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
       );
     }
 
-    // STEP 6: Provide the ScrollRegistry to all descendant widgets
+    // STEP 6: Provide the PageStateRegistry and ScrollRegistry to all descendant widgets
+    bodyWidget = PageStateRegistryProvider(
+      registry: _pageStateRegistry,
+      child: bodyWidget,
+    );
     bodyWidget = ScrollRegistryProvider(registry: _registry, child: bodyWidget);
 
     // STEP 7: Assemble the Scaffold

@@ -6,6 +6,7 @@ import '../../../i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/layout_slots.dart';
+import '../../../layout/pageState/page_state_registry_provider.dart';
 
 /// @demo-page navigation-test scroll-restoration state-restoration
 /// @description Comprehensive demo page to test:
@@ -13,49 +14,19 @@ import '../../../layout/layout_slots.dart';
 /// - Tab state save/restore
 /// - Form state save/restore
 /// - Long scrollable content
-class DemoNav4Page extends ConsumerStatefulWidget {
+///
+/// ARCHITECTURE:
+/// DemoNav4Page (ConsumerWidget) → LayoutManager → _DemoNav4Body (StatefulWidget)
+/// The body sits INSIDE LayoutManager so it can access PageStateRegistryProvider
+/// via didChangeDependencies, which fires after LayoutManager calls restore().
+class DemoNav4Page extends ConsumerWidget {
   const DemoNav4Page({super.key});
 
   @override
-  ConsumerState<DemoNav4Page> createState() => _DemoNav4PageState();
-}
-
-class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
-    with SingleTickerProviderStateMixin {
-  // Tab controller
-  late TabController _tabController;
-
-  // Form controllers
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _messageController = TextEditingController();
-
-  // Form state
-  bool _subscribeNewsletter = false;
-  String _selectedCountry = 'portugal';
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    _nameController.dispose();
-    _emailController.dispose();
-    _messageController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    debugPrint('🎯 DemoNav4Page: build - Rendering comprehensive demo page');
-
+  Widget build(BuildContext context, WidgetRef ref) {
     final baseSlots = LayoutPresets.defaultPageBrowser(
       context: context,
-      body: _buildBody(context, ref),
+      body: const _DemoNav4Body(),
     );
 
     // Tabs handle their own scrolling, so disable outer scroll
@@ -65,7 +36,7 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
         header: baseSlots.header,
         footer: baseSlots.footer,
         fab: baseSlots.fab,
-        scrollable: false, // <-- Disable outer scroll
+        scrollable: false,
         safeArea: baseSlots.safeArea,
         resizeForKeyboard: baseSlots.resizeForKeyboard,
         backgroundColor: baseSlots.backgroundColor,
@@ -76,8 +47,105 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
       ),
     );
   }
+}
 
-  Widget _buildBody(BuildContext context, WidgetRef ref) {
+// ─────────────────────────────────────────────────────────────────────────────
+// BODY — StatefulWidget that lives INSIDE LayoutManager's subtree.
+// Can access PageStateRegistryProvider via didChangeDependencies.
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _DemoNav4Body extends ConsumerStatefulWidget {
+  const _DemoNav4Body();
+
+  @override
+  ConsumerState<_DemoNav4Body> createState() => _DemoNav4BodyState();
+}
+
+class _DemoNav4BodyState extends ConsumerState<_DemoNav4Body>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _messageController = TextEditingController();
+
+  bool _subscribeNewsletter = false;
+  String _selectedCountry = 'portugal';
+
+  // Guard: restore saved state only once per mount.
+  bool _stateRestored = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_onTabChanged);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_stateRestored) return;
+    final reg = PageStateRegistryProvider.of(context);
+    final savedTab = reg.get('tab');
+    final savedName = reg.get('name');
+    final savedEmail = reg.get('email');
+    final savedMessage = reg.get('message');
+    final savedCountry = reg.get('country');
+    final savedNewsletter = reg.get('newsletter');
+    if (savedTab != null ||
+        savedName != null ||
+        savedEmail != null ||
+        savedMessage != null ||
+        savedCountry != null ||
+        savedNewsletter != null) {
+      if (savedTab != null) {
+        _tabController.animateTo((savedTab as int).clamp(0, 2));
+      }
+      if (savedName != null) {
+        _nameController.text = savedName as String;
+      }
+      if (savedEmail != null) {
+        _emailController.text = savedEmail as String;
+      }
+      if (savedMessage != null) {
+        _messageController.text = savedMessage as String;
+      }
+      if (savedCountry != null) {
+        setState(() => _selectedCountry = savedCountry as String);
+      }
+      if (savedNewsletter != null) {
+        setState(() => _subscribeNewsletter = savedNewsletter as bool);
+      }
+      _stateRestored = true;
+      debugPrint(
+        '[NAV4] restored tab=${savedTab ?? "-"} name="${savedName ?? "-"} country=${savedCountry ?? "-"}',
+      );
+    }
+  }
+
+  void _onTabChanged() {
+    if (_tabController.indexIsChanging) return;
+    PageStateRegistryProvider.of(context).set('tab', _tabController.index);
+    debugPrint('[NAV4] saved tab=${_tabController.index}');
+  }
+
+  void _saveField(String key, dynamic value) {
+    PageStateRegistryProvider.of(context).set(key, value);
+  }
+
+  @override
+  void dispose() {
+    _tabController.removeListener(_onTabChanged);
+    _tabController.dispose();
+    _nameController.dispose();
+    _emailController.dispose();
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Column(
@@ -287,6 +355,7 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
               prefixIcon: const Icon(Icons.person),
               border: const OutlineInputBorder(),
             ),
+            onChanged: (v) => _saveField('name', v),
           ),
           TextField(
             controller: _emailController,
@@ -299,6 +368,7 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
               border: const OutlineInputBorder(),
             ),
             keyboardType: TextInputType.emailAddress,
+            onChanged: (v) => _saveField('email', v),
           ),
 
           const SizedBox(height: Spacing.lg),
@@ -331,9 +401,8 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
             ],
             onChanged: (value) {
               if (value != null) {
-                setState(() {
-                  _selectedCountry = value;
-                });
+                setState(() => _selectedCountry = value);
+                _saveField('country', value);
               }
             },
           ),
@@ -352,6 +421,7 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
               border: const OutlineInputBorder(),
             ),
             maxLines: 5,
+            onChanged: (v) => _saveField('message', v),
           ),
 
           const SizedBox(height: Spacing.lg),
@@ -369,9 +439,8 @@ class _DemoNav4PageState extends ConsumerState<DemoNav4Page>
             value: _subscribeNewsletter,
             onChanged: (value) {
               if (value != null) {
-                setState(() {
-                  _subscribeNewsletter = value;
-                });
+                setState(() => _subscribeNewsletter = value);
+                _saveField('newsletter', value);
               }
             },
             controlAffinity: ListTileControlAffinity.leading,

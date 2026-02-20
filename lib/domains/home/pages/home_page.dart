@@ -7,6 +7,7 @@ import '../../../i18n/models/translatable_string.dart';
 import '../../../design/branding/branding.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
+import '../../../navigation/navConfig/is_navigating_provider.dart';
 import '../widgets/increment_fab.dart';
 
 /// @index-page home
@@ -190,7 +191,8 @@ class HomePage extends ConsumerWidget {
         // CTA Button
         ElevatedButton.icon(
           onPressed: () {
-            context.go('/panorama', extra: {'isNavigating': true});
+            ref.read(isNavigatingProvider.notifier).set(true);
+            context.go('/panorama');
           },
           icon: const Icon(Icons.explore),
           label: Text(ref.tr(t(pt: 'Ver Panorama', en: 'View Panorama'))),
@@ -212,7 +214,8 @@ class HomePage extends ConsumerWidget {
         // Alternative navigation hint
         TextButton(
           onPressed: () {
-            context.go('/explore', extra: {'isNavigating': true});
+            ref.read(isNavigatingProvider.notifier).set(true);
+            context.go('/explore');
           },
           child: Text(
             ref.tr(

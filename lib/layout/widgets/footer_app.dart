@@ -33,7 +33,7 @@ class FooterApp extends StatelessWidget {
         BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
       ],
       onTap: (int index) {
-        debugPrint('📱 Footer tab $index clicked');
+        debugPrint('[UI] footer tab $index clicked');
       },
     );
   }

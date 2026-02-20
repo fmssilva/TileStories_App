@@ -46,6 +46,7 @@ import 'package:grande_panorama_ar/layout/layout_slots.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/current_route_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/history_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/route_observer.dart';
+import 'package:grande_panorama_ar/navigation/navConfig/is_navigating_provider.dart';
 
 // =============================================================================
 // STUB PAGES
@@ -101,8 +102,9 @@ GoRouter _buildRouter(ProviderContainer container) {
     initialLocation: '/',
     redirect: (context, state) {
       final path = state.uri.toString();
-      final extra = state.extra;
-      final isNavigating = extra is Map && extra['isNavigating'] == true;
+      final isNavigating = container
+          .read(isNavigatingProvider.notifier)
+          .consume();
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final notifier = container.read(navHistoryProvider.notifier);
@@ -202,10 +204,12 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/explore', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/explore');
       await tester.pumpAndSettle();
 
-      router.go('/gallery', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/gallery');
       await tester.pumpAndSettle();
 
       final hist = c.read(navHistoryProvider);
@@ -226,11 +230,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(c.read(currentRouteProvider), '/');
 
-      router.go('/explore', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/explore');
       await tester.pumpAndSettle();
       expect(c.read(currentRouteProvider), '/explore');
 
-      router.go('/gallery', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/gallery');
       await tester.pumpAndSettle();
       expect(c.read(currentRouteProvider), '/gallery');
     });
@@ -253,10 +259,12 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/explore', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/explore');
       await tester.pumpAndSettle();
 
-      router.go('/gallery', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/gallery');
       await tester.pumpAndSettle();
       // history: [/, /explore, /gallery] index=2
 
@@ -280,7 +288,8 @@ void main() {
         await tester.pumpWidget(_buildApp(router, c));
         await tester.pumpAndSettle();
 
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
 
         // UNDO back to /
@@ -312,7 +321,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Step 1: Navigate to /explore
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
         expect(find.text('__explore__'), findsWidgets);
 
@@ -334,7 +344,8 @@ void main() {
         );
 
         // Step 3: Navigate to /gallery (forward)
-        router.go('/gallery', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/gallery');
         await tester.pumpAndSettle();
         expect(find.text('__gallery__'), findsWidgets);
 
@@ -378,18 +389,21 @@ void main() {
         await tester.pumpAndSettle();
 
         // Visit /explore, scroll, leave
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
         await tester.drag(
           find.byType(SingleChildScrollView),
           const Offset(0, -300),
         );
         await tester.pumpAndSettle();
-        router.go('/', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/');
         await tester.pumpAndSettle();
 
         // Fresh push to /explore again (not UNDO)
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
 
         // Scroll must be at 0 — this is a NEW visit, not UNDO
@@ -419,9 +433,11 @@ void main() {
         await tester.pumpWidget(_buildApp(router, c));
         await tester.pumpAndSettle();
 
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
-        router.go('/gallery', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/gallery');
         await tester.pumpAndSettle();
         // history: [/, /explore, /gallery], index=2
 
@@ -431,7 +447,8 @@ void main() {
         expect(c.read(navHistoryProvider).currentIndex, 1);
 
         // Push new page from /explore
-        router.go('/about', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/about');
         await tester.pumpAndSettle();
 
         final hist = c.read(navHistoryProvider);
@@ -500,7 +517,8 @@ void main() {
         expect(homeOffset, greaterThan(0));
 
         // Navigate to /explore
-        router.go('/explore', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/explore');
         await tester.pumpAndSettle();
 
         // Scroll /explore more
@@ -516,7 +534,8 @@ void main() {
         expect(exploreOffset, greaterThan(homeOffset));
 
         // Navigate to /gallery
-        router.go('/gallery', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/gallery');
         await tester.pumpAndSettle();
 
         // Verify both home and explore have saved their positions
@@ -578,12 +597,14 @@ void main() {
       expect(c.read(canGoBackProvider), false);
       expect(c.read(canGoForwardProvider), false);
 
-      router.go('/explore', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/explore');
       await tester.pumpAndSettle();
       expect(c.read(canGoBackProvider), true); // can go back to /
       expect(c.read(canGoForwardProvider), false);
 
-      router.go('/gallery', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/gallery');
       await tester.pumpAndSettle();
       expect(c.read(canGoBackProvider), true);
       expect(c.read(canGoForwardProvider), false);
@@ -621,7 +642,8 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/explore', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/explore');
       await tester.pumpAndSettle();
       expect(c.read(currentRouteProvider), '/explore');
       expect(c.read(canGoBackProvider), true);

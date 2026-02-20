@@ -107,9 +107,7 @@ class ShowHamburgerNotifier extends Notifier<bool> {
   /// Update hamburger visibility
   void setVisible(bool visible) {
     if (state != visible) {
-      debugPrint(
-        '🍔 ShowHamburgerProvider: Changing state from $state to $visible',
-      );
+      debugPrint('[NAV] hamburger state -> $visible');
       state = visible;
     }
   }

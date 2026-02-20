@@ -284,6 +284,6 @@ class ColorSchemeBuilder {
       'Error: ${_calculateContrast(scheme.error, scheme.onError).toStringAsFixed(2)}:1',
     );
     debugPrint('WCAG AA minimum: 4.5:1 for normal text, 3:1 for large text');
-    debugPrint('Validation: ${validateContrast(scheme) ? "✅ PASS" : "❌ FAIL"}');
+    debugPrint('Validation: ${validateContrast(scheme) ? "PASS" : "FAIL"}');
   }
 }

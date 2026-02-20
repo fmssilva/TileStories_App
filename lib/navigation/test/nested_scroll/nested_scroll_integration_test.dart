@@ -45,6 +45,7 @@ import 'package:grande_panorama_ar/layout/scrollController/scroll_registry_provi
 import 'package:grande_panorama_ar/navigation/histConfig/current_route_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/history_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/route_observer.dart';
+import 'package:grande_panorama_ar/navigation/navConfig/is_navigating_provider.dart';
 
 // =============================================================================
 // STUB PAGES
@@ -142,8 +143,9 @@ GoRouter _buildRouter(ProviderContainer container) {
     initialLocation: '/',
     redirect: (context, state) {
       final path = state.uri.toString();
-      final extra = state.extra;
-      final isNavigating = extra is Map && extra['isNavigating'] == true;
+      final isNavigating = container
+          .read(isNavigatingProvider.notifier)
+          .consume();
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final notifier = container.read(navHistoryProvider.notifier);
@@ -229,7 +231,8 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       expect(find.text('__nested__'), findsWidgets);
@@ -245,7 +248,8 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       final hist = c.read(navHistoryProvider);
@@ -272,7 +276,8 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       await tester.drag(
@@ -305,7 +310,8 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       await tester.drag(
@@ -351,7 +357,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Go to nested page
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       // Scroll both inners
@@ -370,7 +377,8 @@ void main() {
       final savedNest2 = _innerOffset(tester, const ValueKey('nest_2_list'));
 
       // Navigate away
-      router.go('/other', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/other');
       await tester.pumpAndSettle();
 
       final hist = c.read(navHistoryProvider);
@@ -398,11 +406,13 @@ void main() {
       await tester.pumpWidget(_buildApp(router, c));
       await tester.pumpAndSettle();
 
-      router.go('/nested', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/nested');
       await tester.pumpAndSettle();
 
       // No scrolling at all
-      router.go('/other', extra: {'isNavigating': true});
+      c.read(isNavigatingProvider.notifier).set(true);
+      router.go('/other');
       await tester.pumpAndSettle();
 
       final hist = c.read(navHistoryProvider);
@@ -444,7 +454,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Step 1: Go to nested page
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
 
         // Step 2: Scroll both inner areas
@@ -472,7 +483,8 @@ void main() {
         expect(scrolledNest2, greaterThan(0));
 
         // Step 3: Navigate away
-        router.go('/other', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/other');
         await tester.pumpAndSettle();
 
         // Step 4: UNDO back to /nested
@@ -515,7 +527,8 @@ void main() {
         await tester.pumpWidget(_buildApp(router, c));
         await tester.pumpAndSettle();
 
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
 
         // Only scroll nest_1
@@ -531,7 +544,8 @@ void main() {
         );
         expect(scrolledNest1, greaterThan(0));
 
-        router.go('/other', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/other');
         await tester.pumpAndSettle();
 
         router.go('/nested');
@@ -570,7 +584,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // First visit: scroll both inners, then leave
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
         await tester.drag(
           find.byKey(const ValueKey('nest_1_list')),
@@ -582,11 +597,13 @@ void main() {
           const Offset(0, -150),
         );
         await tester.pumpAndSettle();
-        router.go('/', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/');
         await tester.pumpAndSettle();
 
         // Second visit via fresh push (isNavigating=true) — NOT an UNDO
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
 
         expect(
@@ -622,7 +639,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Visit /nested, scroll nest_1 a lot
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
         await tester.drag(
           find.byKey(const ValueKey('nest_1_list')),
@@ -633,7 +651,8 @@ void main() {
         expect(nestedNest1, greaterThan(0));
 
         // Navigate to /nested-b, scroll nest_1 a different amount
-        router.go('/nested-b', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested-b');
         await tester.pumpAndSettle();
         await tester.drag(
           find.byKey(const ValueKey('nest_1_list')),
@@ -654,7 +673,8 @@ void main() {
         );
 
         // Navigate away so /nested-b saves its positions
-        router.go('/other', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/other');
         await tester.pumpAndSettle();
 
         // Verify history has both pages' positions saved
@@ -717,7 +737,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // Scroll nested page
-        router.go('/nested', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/nested');
         await tester.pumpAndSettle();
         await tester.drag(
           find.byKey(const ValueKey('nest_1_list')),
@@ -733,7 +754,8 @@ void main() {
         final origNest2 = _innerOffset(tester, const ValueKey('nest_2_list'));
 
         // Leave
-        router.go('/other', extra: {'isNavigating': true});
+        c.read(isNavigatingProvider.notifier).set(true);
+        router.go('/other');
         await tester.pumpAndSettle();
 
         // First UNDO

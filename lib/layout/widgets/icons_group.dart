@@ -36,7 +36,7 @@ class IconsGroup extends ConsumerWidget {
     final showHamburger = ref.watch(showHamburgerProvider);
 
     // Debug log rebuild
-    debugPrint('🔸 Icons: showHamburger=$showHamburger');
+    debugPrint('[UI] hamburger=$showHamburger');
 
     return Row(
       mainAxisSize: MainAxisSize.min,

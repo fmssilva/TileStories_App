@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../design/design_system.dart';
 import '../../../i18n/extensions/context_extensions.dart';
 import '../../navConfig/nav_item.dart';
+import '../../navConfig/is_navigating_provider.dart';
 // =============================================================================
 // BASE ACCORDION - SINGLE SOURCE OF TRUTH FOR ALL ACCORDIONS
 // =============================================================================
@@ -407,11 +408,10 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
 
   /// Handle tap on an item - Navigate to the page
   void _handleItemNavigation(NavItem item) {
-    debugPrint('🍔 BaseAccordion: Navigating to ${item.path}');
-
-    // Navigate with isNavigating flag so the observer pushes to history
-    context.go(item.path, extra: {'isNavigating': true});
-
+    debugPrint('[NAV] menu -> ${item.path}');
+    // Set the flag BEFORE context.go so the router redirect sees it
+    ref.read(isNavigatingProvider.notifier).set(true);
+    context.go(item.path);
     // Call onNavigate callback (to close drawer/menu)
     widget.onNavigate?.call();
   }
@@ -425,10 +425,10 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
       setState(() {
         if (_expandedIds.contains(item.path)) {
           _expandedIds.remove(item.path);
-          debugPrint('🍔 BaseAccordion: Collapsed ${item.path}');
+          debugPrint('[NAV] menu collapsed ${item.path}');
         } else {
           _expandedIds.add(item.path);
-          debugPrint('🍔 BaseAccordion: Expanded ${item.path}');
+          debugPrint('[NAV] menu expanded ${item.path}');
         }
       });
     }
@@ -450,11 +450,10 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
       });
     } else {
       // Navigate to item if it has no children
-      debugPrint('🍔 BaseAccordion: Navigating to ${item.path}');
-
-      // Navigate with isNavigating flag so the observer pushes to history
-      context.go(item.path, extra: {'isNavigating': true});
-
+      debugPrint('[NAV] menu -> ${item.path}');
+      // Set the flag BEFORE context.go so the router redirect sees it
+      ref.read(isNavigatingProvider.notifier).set(true);
+      context.go(item.path);
       // Call onNavigate callback (to close drawer/menu)
       widget.onNavigate?.call();
     }

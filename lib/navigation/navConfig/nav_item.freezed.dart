@@ -411,7 +411,7 @@ extension NavItemPatterns on NavItem {
 
 /// @nodoc
 
-class _NavItem extends NavItem {
+class _NavItem implements NavItem {
   const _NavItem({
     required this.id,
     required this.path,
@@ -421,8 +421,7 @@ class _NavItem extends NavItem {
     this.parent,
     final List<NavItem> children = const [],
     this.metadata,
-  }) : _children = children,
-       super._();
+  }) : _children = children;
 
   @override
   final String id;

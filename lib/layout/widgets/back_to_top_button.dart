@@ -14,7 +14,7 @@ class BackToTopButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FloatingActionButton.small(
       onPressed: () {
-        debugPrint('📜 Back to top clicked');
+        debugPrint('[UI] back to top clicked');
         onPressed();
       },
       tooltip: 'Back to top',

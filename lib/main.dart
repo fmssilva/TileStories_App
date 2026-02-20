@@ -1,12 +1,15 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'design/theme/app_theme.dart';
 import 'design/theme/theme_provider.dart';
 import 'navigation/navConfig/router_config.dart';
+import 'testing/test_tasks_floating.dart';
 
 /// App entry point - runs when app starts
 void main() {
-  debugPrint('🚀 App starting');
+  debugPrint('[APP] starting');
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -17,17 +20,31 @@ void main() {
 /// 2. Routing system (go_router for navigation)
 /// 3. Navigation observers (for history tracking)
 ///
-/// WHY ConsumerWidget?
+/// WHY ConsumerStatefulWidget?
 /// - Gives access to ref for watching Riverpod providers
 /// - Can reactively rebuild when theme changes
-/// - Type-safe alternative to Consumer wrapper
-class MyApp extends ConsumerWidget {
+/// - Router is created ONCE in initState, not recreated on every rebuild
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> {
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    // Create the router ONCE. Recreating it on every build causes go_router
+    // to reset navigation state, which misclassifies browser back as a push.
+    _router = createRouter(ref);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
-    final router = createRouter(ref);
 
     // =========================================================================
     // ZOOM STRATEGY
@@ -62,8 +79,10 @@ class MyApp extends ConsumerWidget {
       // STUDENT NOTE: MaterialApp.router() is the modern way to use go_router
       // It replaces the old MaterialApp(routes: {...}) pattern
 
-      // Router configuration (handles URL parsing and navigation)
-      routerConfig: router,
+      // Router configuration (handles URL parsing and navigation).
+      // Created once in initState — recreating on every build would cause
+      // go_router to misclassify browser back as a new push navigation.
+      routerConfig: _router,
 
       // =========================================================================
       // THEME CONFIGURATION
@@ -76,8 +95,28 @@ class MyApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
 
       // Theme mode from provider (light/dark/system)
-      // User can switch themes using the theme toggle button
+      // User can switch switches themes using the theme toggle button
       themeMode: themeMode,
+
+      // =========================================================================
+      // DEBUG OVERLAY
+      // =========================================================================
+      // Wraps the router's child inside a Stack so the floating checklist
+      // sits inside MaterialApp's Directionality/MediaQuery ancestors.
+      // The builder is a no-op in release mode (TestTasksFloating returns
+      // SizedBox.shrink when !kDebugMode).
+      builder: kDebugMode
+          ? (context, child) => Stack(
+              children: [
+                child ?? const SizedBox.shrink(),
+                const Positioned(
+                  bottom: 16,
+                  right: 16,
+                  child: TestTasksFloating(),
+                ),
+              ],
+            )
+          : null,
     );
   }
 }

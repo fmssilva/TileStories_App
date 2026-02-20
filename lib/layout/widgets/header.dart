@@ -5,6 +5,7 @@ import '../../design/design_system.dart';
 import '../../design/branding/app_logo.dart';
 import '../../design/branding/app_name.dart';
 import '../../navigation/navigation.dart';
+import '../../navigation/navConfig/is_navigating_provider.dart';
 import 'icons_group.dart';
 
 /// @index-widget layout-header
@@ -109,14 +110,16 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
                     AppLogo(
                       size: 48.0,
                       onTap: () {
-                        context.go('/', extra: {'isNavigating': true});
+                        ref.read(isNavigatingProvider.notifier).set(true);
+                        context.go('/');
                       },
                     ),
                     const SizedBox(width: Spacing.sm), // 8px
                     AppName(
                       style: Theme.of(context).textTheme.titleLarge,
                       onTap: () {
-                        context.go('/', extra: {'isNavigating': true});
+                        ref.read(isNavigatingProvider.notifier).set(true);
+                        context.go('/');
                       },
                     ),
                     const SizedBox(width: Spacing.md), // 16px
@@ -171,7 +174,7 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.arrow_back, size: 20),
             onPressed: canGoBack && backPath != null
                 ? () {
-                    debugPrint('⬅️ UNDO: navigating back to $backPath');
+                    debugPrint('[NAV] UNDO back to $backPath');
                     // No extra flag → redirect detects UNDO and calls undoRedo()
                     context.go(backPath);
                   }
@@ -192,7 +195,7 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.arrow_forward, size: 20),
             onPressed: canGoForward && forwardPath != null
                 ? () {
-                    debugPrint('➡️ REDO: navigating forward to $forwardPath');
+                    debugPrint('[NAV] REDO forward to $forwardPath');
                     // No extra flag → redirect detects REDO and calls undoRedo()
                     context.go(forwardPath);
                   }

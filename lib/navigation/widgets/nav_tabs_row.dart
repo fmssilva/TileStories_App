@@ -6,6 +6,7 @@ import '../../design/design_system.dart';
 import '../../i18n/extensions/context_extensions.dart';
 import '../navConfig/nav_config.dart';
 import '../navConfig/nav_item.dart';
+import '../navConfig/is_navigating_provider.dart';
 import '../histConfig/current_route_provider.dart';
 import 'hamburger/show_hamburger_provider.dart';
 import 'hamburger/base_accordion.dart';
@@ -232,6 +233,10 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
       return _TabFitsCalculation(visibleCount: 0, needsMore: false);
     }
 
+    // Subtract the container's own horizontal padding so tab estimates
+    // don't cause a layout overflow (padding: Spacing.sm * 2 = 16px).
+    final usableWidth = availableWidth - (Spacing.sm * 2);
+
     // Estimate width for each tab
     double usedWidth = 0;
     int visibleCount = 0;
@@ -239,13 +244,12 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
     for (final item in items) {
       final estimatedWidth = _estimateTabWidth(context, item);
 
-      if (usedWidth + estimatedWidth <= availableWidth) {
+      if (usedWidth + estimatedWidth <= usableWidth) {
         usedWidth += estimatedWidth;
         visibleCount++;
       } else {
         // Check if we can fit "More" button with at least 2 visible tabs
-        if (visibleCount >= 2 &&
-            usedWidth + moreButtonWidth <= availableWidth) {
+        if (visibleCount >= 2 && usedWidth + moreButtonWidth <= usableWidth) {
           return _TabFitsCalculation(
             visibleCount: visibleCount,
             needsMore: true,
@@ -402,8 +406,9 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
       // Show dropdown with children
       _showTabDropdown(context, item);
     } else {
-      // Navigate with isNavigating flag so the observer pushes to history
-      context.go(item.path, extra: {'isNavigating': true});
+      // Set the flag BEFORE context.go so the router redirect sees it
+      ref.read(isNavigatingProvider.notifier).set(true);
+      context.go(item.path);
     }
   }
 
@@ -420,8 +425,9 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
           });
 
     if (visibleChildren.isEmpty) {
-      // Navigate with isNavigating flag so the observer pushes to history
-      context.go(item.path, extra: {'isNavigating': true});
+      // Set the flag BEFORE context.go so the router redirect sees it
+      ref.read(isNavigatingProvider.notifier).set(true);
+      context.go(item.path);
       return;
     }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'nav_item.dart';
 import 'nav_config.dart';
+import 'is_navigating_provider.dart';
 import '../../components/feedback/error_page.dart';
 import '../histConfig/route_observer.dart';
 import '../histConfig/history_provider.dart';
@@ -51,21 +52,32 @@ GoRouter createRouter(WidgetRef ref) {
     // AFTER history has been updated.
     redirect: (context, state) {
       final path = state.uri.toString();
-      final extra = state.extra;
-      final isNavigating = extra is Map && extra['isNavigating'] == true;
+
+      // Read + consume the isNavigating flag from Riverpod.
+      // Nav widgets set this to true before calling context.go().
+      // Browser BACK/FORWARD never sets it, so it arrives as false.
+      // We consume (read + reset to false) atomically to prevent stale state.
+      final isNavigating = ref.read(isNavigatingProvider.notifier).consume();
+
+      // Sync log: fires immediately when router resolves the route (before pfcb)
+      debugPrint('[NAV] redirect path=$path isNavigating=$isNavigating');
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final historyNotifier = ref.read(navHistoryProvider.notifier);
         final historyState = ref.read(navHistoryProvider);
 
         if (historyState.currentIndex < 0) {
-          debugPrint('🧭 INIT  $path → push');
+          debugPrint('[NAV] INIT $path');
           historyNotifier.push(path);
         } else if (isNavigating) {
-          debugPrint('🧭 NAV   $path → push');
+          debugPrint(
+            '[NAV] PUSH $path [from idx=${historyState.currentIndex}]',
+          );
           historyNotifier.push(path);
         } else {
-          debugPrint('🧭 BACK  $path → undoRedo');
+          debugPrint(
+            '[NAV] BACK $path [from idx=${historyState.currentIndex}] prev=${historyState.previous?.path} next=${historyState.next?.path}',
+          );
           historyNotifier.undoRedo(path);
         }
       });
@@ -101,7 +113,7 @@ GoRouter createRouter(WidgetRef ref) {
     // ERROR PAGE — shown when user navigates to an unknown route
     // ─────────────────────────────────────────────────────────────────────
     errorBuilder: (context, state) {
-      debugPrint('❌ ErrorPage: path=${state.uri} error=${state.error}');
+      debugPrint('[NAV] ERROR path=${state.uri} error=${state.error}');
       return ErrorPage(
         error: state.error.toString(),
         path: state.uri.toString(),
@@ -131,7 +143,7 @@ List<GoRoute> _generateGoRoutes(
     return GoRoute(
       path: relativePath,
       builder: (context, state) {
-        debugPrint('🧭 Route: ${item.path}');
+        debugPrint('[NAV] route=${item.path}');
         return item.builder(context);
       },
       routes: item.children.isNotEmpty

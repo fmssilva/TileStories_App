@@ -6,7 +6,6 @@ import '../../../i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/scrollController/scroll_registry_provider.dart';
-import '../../histConfig/history_provider.dart';
 
 /// @demo-page navigation-test nested-scroll-test
 /// @description Demo page to test nested scrolling (outer + inner scrolls)
@@ -36,23 +35,6 @@ class DemoNav2Page extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // "isRestoring" = we arrived here via UNDO/REDO (entry has saved scroll positions)
-    final isRestoring =
-        ref.watch(navHistoryProvider).current?.scrollPositions.isNotEmpty ??
-        false;
-    final currentPath = ref.watch(navHistoryProvider).current?.path;
-
-    debugPrint('');
-    debugPrint('═══════════════════════════════════════════════════════════');
-    debugPrint('🎯 DemoNav2Page: BUILD');
-    debugPrint('   Path: $currentPath');
-    debugPrint('   isRestoringFromHistory: $isRestoring');
-    debugPrint(
-      '   (isRestoring=true means UNDO/REDO, false means normal navigation)',
-    );
-    debugPrint('═══════════════════════════════════════════════════════════');
-    debugPrint('');
-
     // Use LayoutManager with preset (outer scroll enabled)
     // IMPORTANT: Wrap body in Builder to access ScrollRegistryProvider
     // which is provided by LayoutManager AROUND the body
@@ -70,20 +52,14 @@ class DemoNav2Page extends ConsumerWidget {
 
     // Get scroll registry from context (provided by LayoutManager via InheritedWidget)
     final registry = ScrollRegistryProvider.of(context);
-    debugPrint('📝 DemoNav2Page: Got scroll registry');
 
-    // Request scroll controllers by ID - that's it! No manual lifecycle management!
-    debugPrint('📝 DemoNav2Page: Requesting inner scroll controllers...');
+    // Request scroll controllers by ID
     final innerScroll1 = registry.controller('demo_nav2_inner_1');
-    debugPrint('   ✓ Got innerScroll1 (hasClients=${innerScroll1.hasClients})');
-
     final innerScroll2 = registry.controller('demo_nav2_inner_2');
-    debugPrint('   ✓ Got innerScroll2 (hasClients=${innerScroll2.hasClients})');
-
     final innerScroll3 = registry.controller('demo_nav2_inner_3');
-    debugPrint('   ✓ Got innerScroll3 (hasClients=${innerScroll3.hasClients})');
-
-    debugPrint('📝 DemoNav2Page: All 3 inner scrolls ready');
+    debugPrint(
+      '[NAV2] controllers (inner1=${innerScroll1.initialScrollOffset}, inner2=${innerScroll2.initialScrollOffset}, inner3=${innerScroll3.initialScrollOffset})',
+    );
 
     return Container(
       padding: const EdgeInsets.all(Spacing.xl),

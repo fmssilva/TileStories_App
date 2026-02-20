@@ -44,22 +44,22 @@ void main() {
       expect(e.scrollPositions, isEmpty);
     });
 
-    test('addScrollPositions merges maps', () {
+    test('copyWithScrollPositions merges maps', () {
       const e = HistoryEntry(path: '/home', scrollPositions: {'a': 10.0});
-      final updated = e.addScrollPositions({'b': 20.0});
+      final updated = e.copyWithScrollPositions({'b': 20.0});
       expect(updated.scrollPositions, {'a': 10.0, 'b': 20.0});
       expect(updated.path, '/home'); // path unchanged
     });
 
-    test('addScrollPositions overwrites existing key', () {
+    test('copyWithScrollPositions overwrites existing key', () {
       const e = HistoryEntry(path: '/home', scrollPositions: {'a': 10.0});
-      final updated = e.addScrollPositions({'a': 99.0});
+      final updated = e.copyWithScrollPositions({'a': 99.0});
       expect(updated.scrollPositions['a'], 99.0);
     });
 
-    test('getScrollPositions returns same map', () {
+    test('scrollPositions field returns same map', () {
       const e = HistoryEntry(path: '/x', scrollPositions: {'k': 5.0});
-      expect(e.getScrollPositions(), {'k': 5.0});
+      expect(e.scrollPositions, {'k': 5.0});
     });
 
     test('toString includes path', () {
@@ -333,32 +333,38 @@ void main() {
   // ---------------------------------------------------------------------------
 
   group('NavHistoryNotifier — scroll positions', () {
-    test('saveScrollPositions() stores on current entry', () {
+    test('saveScrollPositionsAt() stores on current entry', () {
       final c = makeContainer();
       addTearDown(c.dispose);
       final n = c.read(navHistoryProvider.notifier);
 
       n.push('/home');
-      n.saveScrollPositions({'page': 300.0, 'sidebar': 50.0});
+      n.saveScrollPositionsAt(0, {'page': 300.0, 'sidebar': 50.0});
 
       final entry = c.read(navHistoryProvider).current!;
       expect(entry.scrollPositions['page'], 300.0);
       expect(entry.scrollPositions['sidebar'], 50.0);
     });
 
-    test('saveScrollPositions() merges with existing positions', () {
-      final c = makeContainer();
-      addTearDown(c.dispose);
-      final n = c.read(navHistoryProvider.notifier);
+    test(
+      'saveScrollPositionsAt() overwrites existing positions for that index',
+      () {
+        final c = makeContainer();
+        addTearDown(c.dispose);
+        final n = c.read(navHistoryProvider.notifier);
 
-      n.push('/home');
-      n.saveScrollPositions({'page': 100.0});
-      n.saveScrollPositions({'sidebar': 50.0}); // second call merges
+        n.push('/home');
+        n.saveScrollPositionsAt(0, {'page': 100.0});
+        n.saveScrollPositionsAt(0, {
+          'page': 100.0,
+          'sidebar': 50.0,
+        }); // second call with full map
 
-      final entry = c.read(navHistoryProvider).current!;
-      expect(entry.scrollPositions['page'], 100.0);
-      expect(entry.scrollPositions['sidebar'], 50.0);
-    });
+        final entry = c.read(navHistoryProvider).current!;
+        expect(entry.scrollPositions['page'], 100.0);
+        expect(entry.scrollPositions['sidebar'], 50.0);
+      },
+    );
 
     test('getScrollPositions() returns current entry positions', () {
       final c = makeContainer();
@@ -366,7 +372,7 @@ void main() {
       final n = c.read(navHistoryProvider.notifier);
 
       n.push('/explore');
-      n.saveScrollPositions({'main': 250.0});
+      n.saveScrollPositionsAt(0, {'main': 250.0});
 
       expect(n.getScrollPositions(), {'main': 250.0});
     });
@@ -378,11 +384,11 @@ void main() {
 
       // Navigate to /home and scroll
       n.push('/home');
-      n.saveScrollPositions({'page': 400.0});
+      n.saveScrollPositionsAt(0, {'page': 400.0});
 
       // Navigate forward
       n.push('/explore');
-      n.saveScrollPositions({'page': 100.0});
+      n.saveScrollPositionsAt(1, {'page': 100.0});
 
       // UNDO back to /home
       n.undoRedo('/home');
@@ -399,13 +405,13 @@ void main() {
         final n = c.read(navHistoryProvider.notifier);
 
         n.push('/a');
-        n.saveScrollPositions({'p': 10.0});
+        n.saveScrollPositionsAt(0, {'p': 10.0});
 
         n.push('/b');
-        n.saveScrollPositions({'p': 20.0});
+        n.saveScrollPositionsAt(1, {'p': 20.0});
 
         n.push('/c');
-        n.saveScrollPositions({'p': 30.0});
+        n.saveScrollPositionsAt(2, {'p': 30.0});
 
         final entries = c.read(navHistoryProvider).entries;
         expect(entries[0].scrollPositions['p'], 10.0);
@@ -576,10 +582,10 @@ void main() {
       final n = c.read(navHistoryProvider.notifier);
 
       n.push('/home');
-      n.saveScrollPositions({'page': 500.0});
+      n.saveScrollPositionsAt(0, {'page': 500.0});
 
       n.push('/explore');
-      n.saveScrollPositions({'page': 200.0});
+      n.saveScrollPositionsAt(1, {'page': 200.0});
 
       // UNDO
       n.undoRedo('/home');
@@ -696,7 +702,7 @@ void main() {
         final pages = ['/a', '/b', '/c', '/d', '/e'];
         for (int i = 0; i < pages.length; i++) {
           n.push(pages[i]);
-          n.saveScrollPositions({'main': (i + 1) * 10.0});
+          n.saveScrollPositionsAt(i, {'main': (i + 1) * 10.0});
         }
         // State: [/a=10, /b=20, /c=30, /d=40, /e=50], index=4
 
@@ -751,13 +757,13 @@ void main() {
         final n = c.read(navHistoryProvider.notifier);
 
         n.push('/a');
-        n.saveScrollPositions({'main': 10.0});
+        n.saveScrollPositionsAt(0, {'main': 10.0});
         n.push('/b');
-        n.saveScrollPositions({'main': 20.0});
+        n.saveScrollPositionsAt(1, {'main': 20.0});
         n.push('/c');
-        n.saveScrollPositions({'main': 30.0});
+        n.saveScrollPositionsAt(2, {'main': 30.0});
         n.push('/d');
-        n.saveScrollPositions({'main': 40.0});
+        n.saveScrollPositionsAt(3, {'main': 40.0});
 
         // Undo twice (to /b)
         n.undoRedo('/c');
@@ -811,9 +817,9 @@ void main() {
     });
 
     test(
-      'saveScrollPositions is no-op before first push (cold start guard)',
+      'saveScrollPositionsAt is no-op before first push (cold start guard)',
       () {
-        // getScrollPositions and saveScrollPositions must not crash when
+        // getScrollPositions and saveScrollPositionsAt must not crash when
         // called before any push() (cold-start timing edge-case).
 
         final c = makeContainer();
@@ -821,12 +827,12 @@ void main() {
         final n = c.read(navHistoryProvider.notifier);
 
         // Both should silently do nothing / return null
-        expect(() => n.saveScrollPositions({'x': 1.0}), returnsNormally);
+        expect(() => n.saveScrollPositionsAt(-1, {'x': 1.0}), returnsNormally);
         expect(n.getScrollPositions(), isNull);
 
         // After the first push everything works normally
         n.push('/home');
-        n.saveScrollPositions({'x': 99.0});
+        n.saveScrollPositionsAt(0, {'x': 99.0});
         expect(n.getScrollPositions()?['x'], 99.0);
       },
     );
@@ -898,13 +904,11 @@ void main() {
       final n = c.read(navHistoryProvider.notifier);
 
       n.push('/home');
-      n.saveScrollPositions({
-        'page': 100.0,
-      }); // existing via saveScrollPositions
+      n.saveScrollPositionsAt(0, {'page': 100.0}); // first save for index 0
 
       n.push('/explore');
-      // Now save an extra key to index 0 via saveScrollPositionsAt
-      n.saveScrollPositionsAt(0, {'sidebar': 50.0});
+      // Save an additional key to index 0 — must merge, not replace
+      n.saveScrollPositionsAt(0, {'page': 100.0, 'sidebar': 50.0});
 
       final entry = c.read(navHistoryProvider).entries[0];
       expect(entry.scrollPositions['page'], 100.0); // existing preserved

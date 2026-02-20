@@ -29,23 +29,6 @@ sealed class NavItem with _$NavItem {
     @Default([]) List<NavItem> children,
     NavMetadata? metadata,
   }) = _NavItem;
-
-  // Private constructor for custom methods
-  const NavItem._();
-
-  /// Get the appropriate label based on available space
-  ///
-  /// Returns [labelShort] if available and [preferShort] is true,
-  /// otherwise returns [label].
-  ///
-  /// USAGE: Adaptive navigation uses this to show shorter labels
-  /// when space is limited (e.g., mobile navigation tabs).
-  TranslatableString getLabel({bool preferShort = true}) {
-    if (preferShort && labelShort != null) {
-      return labelShort!;
-    }
-    return label;
-  }
 }
 
 /// Navigation metadata for filtering and configuration of this Navigation Item
