@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../tokens/breakpoints.dart';
+import '../tokens/spacing_tokens.dart';
 
 /// Responsive Padding - Atomic Layout Component
 ///
@@ -27,23 +29,17 @@ class ResponsivePadding extends StatelessWidget {
   final Widget child;
   final EdgeInsets? padding;
 
-  const ResponsivePadding({
-    super.key,
-    required this.child,
-    this.padding,
-  });
+  const ResponsivePadding({super.key, required this.child, this.padding});
 
   @override
   Widget build(BuildContext context) {
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         EdgeInsets.all(
           LayoutConfig.getPaddingForWidth(MediaQuery.of(context).size.width),
         );
 
-    return Padding(
-      padding: effectivePadding,
-      child: child,
-    );
+    return Padding(padding: effectivePadding, child: child);
   }
 }
 
@@ -58,19 +54,23 @@ class ResponsivePadding extends StatelessWidget {
 class LayoutConfig {
   LayoutConfig._();
 
-  /// Mobile padding (< 600px): 16px
-  static const double mobilePadding = 16.0;
+  /// Mobile padding (< 600px): 16px — maps to Spacing.lg
+  static const double mobilePadding = Spacing.lg;
 
-  /// Tablet padding (600-840px): 24px
-  static const double tabletPadding = 24.0;
+  /// Tablet padding (600-840px): 24px — maps to Spacing.xl2
+  static const double tabletPadding = Spacing.xl2;
 
-  /// Desktop padding (840-1600px): 32px
-  static const double desktopPadding = 32.0;
+  /// Desktop padding (840-1600px): 32px — maps to Spacing.xl3
+  static const double desktopPadding = Spacing.xl3;
 
-  /// Ultra-wide padding (> 1600px): 48px
-  static const double ultraWidePadding = 48.0;
+  /// Ultra-wide padding (> 1600px): 48px — maps to Spacing.xl5
+  static const double ultraWidePadding = Spacing.xl5;
 
-  /// Get responsive padding based on screen width
+  /// Get responsive padding based on screen width.
+  ///
+  /// Breakpoint thresholds use [Breakpoints] constants so there is a single
+  /// source of truth — changing a breakpoint value propagates here
+  /// automatically.
   ///
   /// Usage:
   /// ```dart
@@ -80,9 +80,9 @@ class LayoutConfig {
   /// )
   /// ```
   static double getPaddingForWidth(double width) {
-    if (width < 600) return mobilePadding;
-    if (width < 840) return tabletPadding;
-    if (width < 1600) return desktopPadding;
+    if (width < Breakpoints.mobile) return mobilePadding;
+    if (width < Breakpoints.desktop) return tabletPadding;
+    if (width < Breakpoints.wide) return desktopPadding;
     return ultraWidePadding;
   }
 }

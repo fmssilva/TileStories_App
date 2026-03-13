@@ -1,4 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Camera permission for AR Live mode -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+
+    <!-- ARCore requires internet access to download the ARCore library if not already installed -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="grande_panorama_ar"
         android:name="${applicationName}"
@@ -25,6 +32,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <!-- ARCore: marks this app as requiring ARCore (optional = app works without it) -->
+        <!-- Use "required" if AR is the core feature; "optional" if AR is a bonus feature -->
+        <meta-data android:name="com.google.ar.core" android:value="optional"/>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -4,36 +4,38 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Theme mode state provider
 ///
-/// Manages app theme mode (light/dark/system) with persistence
+/// Manages app theme mode (light/dark/system) with persistence.
+///
+/// The initial value is supplied by [main] (pre-loaded before runApp) to
+/// prevent the startup flicker that would occur if we read from
+/// SharedPreferences asynchronously inside [build].
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
   ThemeModeNotifier.new,
 );
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
-  static const String _key = 'theme_mode';
+  /// SharedPreferences key — public so [main] can read the same value
+  /// during pre-loading to avoid a startup flicker.
+  static const String prefsKey = 'theme_mode';
+
   static final SharedPreferencesAsync _asyncPrefs = SharedPreferencesAsync();
+  // NOTE: `_asyncPrefs` is `static final` for simplicity — one instance shared
+  // across all notifier instances (there is only ever one in production).
+  // If you need to test persistence in isolation, supply a mock via
+  // `ProviderScope(overrides: [themeModeProvider.overrideWith(...)])` instead
+  // of injecting the SharedPreferences instance directly.
+
+  /// Optional initial mode injected at construction time (set by [main]
+  /// via `overrideWith` so the first frame shows the correct theme).
+  final ThemeMode? initialMode;
+
+  ThemeModeNotifier({this.initialMode});
 
   @override
   ThemeMode build() {
-    // Load theme mode asynchronously
-    _loadThemeMode();
-    return ThemeMode.system;
-  }
-
-  /// Load theme mode from SharedPreferencesAsync
-  Future<void> _loadThemeMode() async {
-    try {
-      final themeModeString = await _asyncPrefs.getString(_key);
-
-      if (themeModeString != null) {
-        state = ThemeMode.values.firstWhere(
-          (mode) => mode.name == themeModeString,
-          orElse: () => ThemeMode.system,
-        );
-      }
-    } catch (e) {
-      // Error loading theme mode - keep default
-    }
+    // Use the pre-loaded value when provided; otherwise fall back to system.
+    // No async call here means no flicker — the initial value is already known.
+    return initialMode ?? ThemeMode.system;
   }
 
   /// Set theme mode and persist to storage
@@ -41,7 +43,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     state = mode;
 
     try {
-      await _asyncPrefs.setString(_key, mode.name);
+      await _asyncPrefs.setString(prefsKey, mode.name);
     } catch (e) {
       // Error saving theme mode
     }

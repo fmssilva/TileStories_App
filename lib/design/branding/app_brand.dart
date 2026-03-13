@@ -64,37 +64,51 @@ class AppBrand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      AppLogo(
-        size: logoSize,
-        semanticLabel: null, // Handled by parent
-      ),
-      SizedBox(
-        width: direction == Axis.horizontal ? spacing : 0,
-        height: direction == Axis.vertical ? spacing : 0,
-      ),
-      AppName(
-        style: nameStyle,
-        textAlign:
-            direction == Axis.vertical ? TextAlign.center : TextAlign.start,
-      ),
-    ];
-
-    final flexWidget = Flex(
-      direction: direction,
-      mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: crossAxisAlignment,
-      mainAxisSize: MainAxisSize.min,
-      children: children,
-    );
+    // Row.spacing / Column.spacing (Flutter 3.27+) replaces the manual
+    // SizedBox gap, keeping the children list clean.
+    final flexWidget = direction == Axis.horizontal
+        ? Row(
+            mainAxisAlignment: mainAxisAlignment,
+            crossAxisAlignment: crossAxisAlignment,
+            mainAxisSize: MainAxisSize.min,
+            spacing: spacing,
+            children: _buildChildren(),
+          )
+        : Column(
+            mainAxisAlignment: mainAxisAlignment,
+            crossAxisAlignment: crossAxisAlignment,
+            mainAxisSize: MainAxisSize.min,
+            spacing: spacing,
+            children: _buildChildren(),
+          );
 
     if (onTap != null) {
-      return GestureDetector(
-        onTap: onTap,
-        child: flexWidget,
+      return Semantics(
+        button: true,
+        label: 'TileStories — go to home',
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8),
+            child: flexWidget,
+          ),
+        ),
       );
     }
 
     return flexWidget;
+  }
+
+  List<Widget> _buildChildren() {
+    return [
+      AppLogo(size: logoSize, semanticLabel: null), // label handled by parent
+      AppName(
+        style: nameStyle,
+        textAlign: direction == Axis.vertical
+            ? TextAlign.center
+            : TextAlign.start,
+      ),
+    ];
   }
 }

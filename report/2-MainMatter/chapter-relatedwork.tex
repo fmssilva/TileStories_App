@@ -1,0 +1,236 @@
+%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% chapter-relatedwork.tex
+%% Grande Panorama de Lisboa — AR Companion App
+%% Chapter 2: Related Work
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE chapter-relatedwork.tex}%
+
+\chapter{Related Work}
+\label{cha:relatedwork}
+
+% ===================================================================
+\section{Augmented Reality in Cultural Heritage}
+\label{sec:rw-ar-heritage}
+% ===================================================================
+
+% TODO (Francisco): ~1 page. Survey the main applications of AR to
+% museums, archaeological sites, and historic buildings.
+
+\begin{itemize}
+
+  \item \textbf{The Reality–Virtuality continuum.}
+        Milgram and Kishino~\cite{milgram1994taxonomy} defined the
+        Reality–Virtuality continuum in 1994, placing \gls{ar}
+        (real environment enriched with virtual objects) and \gls{mr} at
+        intermediate positions.
+        This taxonomy underpins how \gls{ar} heritage applications are
+        classified: they enhance, rather than replace, the physical artefact.
+
+  \item \textbf{Survey of AR in cultural heritage (2018).}
+        Bekele et al.~\cite{bekele2018survey} reviewed 45 AR heritage projects,
+        categorising them by tracking technique, content type, and interaction
+        paradigm.
+        Key finding: marker-based \gls{ar} on smartphones dominates;
+        large-scale flat artworks remain under-studied.
+
+  \item \textbf{Historic building reconstruction.}
+        Several outdoor AR systems overlay 3-D building reconstructions on
+        archaeological ruins (e.g., the Acropolis, Pompeii).
+        % [CITE: Wojciechowski et al. 2004; Papagiannakis 2005 — if citing]
+        These works highlight trade-offs between model fidelity and real-time
+        rendering performance on mobile devices.
+
+  \item \textbf{Disaster and temporal change visualisation.}
+        AR has been applied to visualise tsunami damage~\cite{bekele2018survey}
+        and wartime destruction.
+        The Grande Panorama project extends this line of research to
+        pre-disaster documentation of an entire urban waterfront.
+
+  \item \textbf{Scale challenge.}
+        Most AR heritage works target objects or rooms;
+        applying AR to a 23-metre painting introduces non-trivial tracking
+        challenges (viewing distance, partial occlusion, perspective distortion)
+        that have not been directly addressed in the literature.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Interactive Museum Experiences and Mobile Applications}
+\label{sec:rw-museum-apps}
+% ===================================================================
+
+% TODO (Francisco): ~1 page. Cover museum app research, visitor studies,
+% and digital companion systems.
+
+\begin{itemize}
+
+  \item \textbf{The mobile museum guide.}
+        Smartphone audio and multimedia guides were first studied in the early
+        2000s.~\cite{proctor2010}
+        They reduced the need for physical signage and allowed personalised
+        routes, but remained passive (no AR; no interactivity beyond playback).
+
+  \item \textbf{Children and interactive exhibits.}
+        Druin~\cite{druin1999} established child-centred design principles for
+        interactive museum exhibits.
+        Nacher et al.~\cite{nacher2015} applied these to tablet-based museum
+        content for young children, reporting improvements in engagement.
+
+  \item \textbf{Engagement metrics in digital museum tools.}
+        Dwell time, circuit completion rate, and voluntary return visits are
+        the most widely used engagement proxies.
+        % [CITE: vom Lehn, D. & Heath, C. 2005 — exhibit engagement; or similar]
+        The current project adopts these metrics to enable comparison with
+        prior art.
+
+  \item \textbf{AR-specific museum studies.}
+        Chung et al.~\cite{chung2015} found that AR museum labels increased
+        perceived informativeness and satisfaction.
+        Yoon et al. (2012) reported improved knowledge retention in a
+        palaeontology AR exhibit.
+        % [CITE: Yoon, S.A. et al. (2012). IJSE.]
+
+\end{itemize}
+
+% -------------------------------------------------------------------
+% TABLE: Comparison of selected AR museum applications
+% [TABLE PLACEHOLDER — populate before submission]
+% -------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of selected \gls{ar}-enhanced museum applications.}
+  \label{tab:ar-museum-comparison}
+  \begin{tabular}{lllll}
+    \hline
+    \textbf{Work} & \textbf{Platform} & \textbf{Tracking} & \textbf{Scale} & \textbf{Personalisation} \\
+    \hline
+    Chung et al.\ \cite{chung2015}       & iOS tablet   & Marker    & Object  & None \\
+    Nacher et al.\ \cite{nacher2015}     & Android tab. & Touch     & Room    & Age group \\
+    Bekele et al.\ \cite{bekele2018survey} & HMD/phone  & Marker+GPS& Site    & None \\
+    % [TODO: add 3–4 more rows from literature]
+    \textbf{This work}                   & iOS + Android & Image   & 23 m panel & Visitor profile \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+% ===================================================================
+\section{Temporal and Layered Visualisation}
+\label{sec:rw-temporal}
+% ===================================================================
+
+% TODO (Francisco): ~0.5 page. Focus on time-lapse, epoch overlay,
+% and historical reconstruction approaches.
+
+\begin{itemize}
+
+  \item \textbf{4-D GIS and historical city models.}
+        GIS research has long modelled temporal change of cities;
+        AR companion apps have begun exporting this concept to field use.
+
+  \item \textbf{Before/after sliders.}
+        Web-based before/after slider tools are widely used for disaster
+        photography comparisons (e.g., Copernicus Emergency Management Service).
+        The temporal slider in this project brings this paradigm to a mobile
+        \gls{ar} context with spatial registration.
+
+  \item \textbf{Epoch-based narrative.}
+        Falk and Dierking~\cite{falk2012museum} emphasise that museum visitors
+        construct personal narratives during visits.
+        A clearly structured temporal narrative (4 labelled epochs) supports
+        this construction and aligns with pedagogic goals.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Personalisation and Visitor Profiling}
+\label{sec:rw-personalisation}
+% ===================================================================
+
+% TODO (Francisco): ~0.5–0.75 page.
+
+\begin{itemize}
+
+  \item \textbf{Identity-based visitor typology.}
+        Falk~\cite{falk2009identity} proposes five visitor identities
+        (Explorer, Facilitator, Experience Seeker, Professional/Hobbyist,
+        Recharger).
+        This work is widely cited in museum UX design as a basis for
+        audience segmentation.
+
+  \item \textbf{Adaptive museum guides.}
+        Ardissono et al.~\cite{ardissono2012} studied personalised museum guides
+        for art museums; adaptive systems increased satisfaction and reduced
+        information overload.
+
+  \item \textbf{Design implications for this project.}
+        The visitor profile onboarding in the Grande Panorama app
+        borrows from both identity typology research and adaptive guide
+        literature: visitors declare a role (tourist, student, researcher, family)
+        and content depth is adjusted accordingly.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Technical Infrastructure: AR SDKs and Cross-Platform Frameworks}
+\label{sec:rw-technical}
+% ===================================================================
+
+% TODO (Francisco): ~0.5 page.
+
+\begin{itemize}
+
+  \item \textbf{ARCore and ARKit.}
+        Google ARCore~\cite{google2023arcore} (Android) and
+        Apple ARKit~\cite{apple2023arkit} (iOS) provide hardware-accelerated
+        6-DoF tracking, plane detection, and image recognition on consumer
+        smartphones.
+        Image-tracking mode (relevant to this project) triggers a 3-D anchor
+        when a known 2-D image is detected in the camera feed.
+
+  \item \textbf{Flutter as a cross-platform AR host.}
+        Flutter~\cite{flutter2023} allows a single Dart codebase to compile to
+        Android and iOS.
+        The \texttt{ar\_flutter\_plugin} library bridges Flutter to ARCore/ARKit,
+        allowing the AR session to be embedded inside a standard Flutter
+        widget tree.
+
+  \item \textbf{AR tracking of large flat surfaces.}
+        Image tracking is typically tuned for poster- or book-sized images
+        (30–60~cm).
+        For a 23-metre panel the reference image must be down-sampled;
+        the impact of resolution reduction on tracking robustness is
+        a key engineering challenge addressed in \Cref{cha:proposed-solution}.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Summary and Research Gap}
+\label{sec:rw-summary}
+% ===================================================================
+
+% TODO (Francisco): 0.5 page. Synthesise the above into a clear
+% statement of what is still missing in the literature.
+
+\begin{itemize}
+
+  \item Related work establishes that \gls{ar} enhances heritage visits,
+        mobile guides benefit from personalisation, and temporal overlay
+        is a useful visualisation paradigm.
+
+  \item However, no existing system combines all of the following:
+        (a) large-scale flat-artwork AR tracking (>5 m),
+        (b) multi-epoch temporal overlay,
+        (c) visitor profile–driven content personalisation, and
+        (d) real-world deployment at a public museum with empirical evaluation.
+
+  \item This project addresses this gap through the design and deployment
+        of the Grande Panorama \gls{ar} companion app at the \gls{mnaz}.
+
+\end{itemize}

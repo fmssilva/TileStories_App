@@ -49,6 +49,10 @@ class Spacing {
   /// All spacing values are multiples of this unit
   static const double unit = 4.0;
 
+  /// Zero: 0px
+  /// Use for: Removing spacing explicitly or as a named no-op
+  static const double zero = 0.0;
+
   // ==========================================================================
   // CORE SPACING SCALE
   // ==========================================================================
@@ -126,6 +130,14 @@ class Spacing {
   /// Page-level vertical padding (top/bottom screen edges)
   /// Value: 24px (xl2)
   static const double pageVertical = xl2;
+
+  /// Screen header horizontal padding — wider than pageHorizontal
+  /// Value: 24px (xl2) — used by LuxuryScaffold header rows
+  static const double headerPaddingH = xl2;
+
+  /// Section header-to-list gap
+  /// Value: 14px — between section title and first list item
+  static const double sectionGap = 14.0;
 
   // ==========================================================================
   // COMPONENT-SPECIFIC SPACING
@@ -237,19 +249,22 @@ class Spacing {
   static const EdgeInsets insetsXl3 = EdgeInsets.all(xl3);
 
   /// Horizontal only: 16px (lg)
-  static const EdgeInsets insetsHorizontalLg =
-      EdgeInsets.symmetric(horizontal: lg);
+  static const EdgeInsets insetsHorizontalLg = EdgeInsets.symmetric(
+    horizontal: lg,
+  );
 
   /// Vertical only: 16px (lg)
   static const EdgeInsets insetsVerticalLg = EdgeInsets.symmetric(vertical: lg);
 
   /// Horizontal only: 24px (xl2)
-  static const EdgeInsets insetsHorizontalXl2 =
-      EdgeInsets.symmetric(horizontal: xl2);
+  static const EdgeInsets insetsHorizontalXl2 = EdgeInsets.symmetric(
+    horizontal: xl2,
+  );
 
   /// Vertical only: 24px (xl2)
-  static const EdgeInsets insetsVerticalXl2 =
-      EdgeInsets.symmetric(vertical: xl2);
+  static const EdgeInsets insetsVerticalXl2 = EdgeInsets.symmetric(
+    vertical: xl2,
+  );
 
   /// Button padding: horizontal 24px, vertical 16px
   static const EdgeInsets insetsButton = EdgeInsets.symmetric(

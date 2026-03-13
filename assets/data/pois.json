@@ -3,150 +3,782 @@
     "id": "1",
     "name": {
       "pt": "Castelo de São Jorge",
-      "en": "St. George's Castle"
+      "en": "St. George's Castle",
+      "es": "Castillo de San Jorge"
     },
-    "category": "power",
+    "category": "military",
     "x": 0.72,
     "y": 0.35,
+    "priority": 1,
+    "destructionLevel": 0,
     "description": {
-      "pt": "Fortificação moura do século XI, símbolo de Lisboa.",
-      "en": "Moorish fortification from 11th century, symbol of Lisbon."
+      "pt": "Fortificação moura do século XI, símbolo de Lisboa. Resistiu ao terramoto de 1755 e manteve-se habitado durante séculos.",
+      "en": "Moorish fortification from the 11th century, symbol of Lisbon. It withstood the 1755 earthquake and remained inhabited for centuries.",
+      "es": "Fortificación mora del siglo XI, símbolo de Lisboa. Resistió el terremoto de 1755 y permaneció habitado durante siglos."
     },
-    "survived1755": true
+    "survivalStatus": "intact",
+    "currentPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Castelo_de_Sao_Jorge_2.jpg/1200px-Castelo_de_Sao_Jorge_2.jpg"
   },
   {
     "id": "2",
     "name": {
       "pt": "Sé de Lisboa",
-      "en": "Lisbon Cathedral"
+      "en": "Lisbon Cathedral",
+      "es": "Catedral de Lisboa"
     },
     "category": "religious",
     "x": 0.68,
     "y": 0.42,
+    "priority": 1,
+    "destructionLevel": 20,
     "description": {
-      "pt": "Catedral gótica de 1147, igreja mais antiga de Lisboa.",
-      "en": "Gothic cathedral from 1147, oldest church in Lisbon."
+      "pt": "Catedral românica de 1147, igreja mais antiga de Lisboa. Sobreviveu ao terramoto, embora com danos estruturais.",
+      "en": "Romanesque cathedral from 1147, oldest church in Lisbon. Survived the earthquake, though with structural damage.",
+      "es": "Catedral románica de 1147, la iglesia más antigua de Lisboa. Sobrevivió al terremoto con daños estructurales."
     },
-    "survived1755": true
+    "survivalStatus": "intact",
+    "currentPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Lisboa_-_S%C3%A9_Cathedral_%2814361098279%29.jpg/1200px-Lisboa_-_S%C3%A9_Cathedral_%2814361098279%29.jpg"
   },
   {
     "id": "3",
     "name": {
       "pt": "Paço da Ribeira",
-      "en": "Ribeira Palace"
+      "en": "Ribeira Palace",
+      "es": "Palacio de la Ribera"
     },
-    "category": "power",
+    "category": "royal",
     "x": 0.50,
     "y": 0.60,
+    "priority": 1,
+    "destructionLevel": 100,
     "description": {
-      "pt": "Palácio Real à beira-Tejo. Destruído no terramoto de 1755.",
-      "en": "Royal Palace by the Tagus. Destroyed in 1755 earthquake."
+      "pt": "Palácio Real à beira do Tejo, sede da monarquia portuguesa. Completamente destruído no terramoto de 1755 e nunca reconstruído.",
+      "en": "Royal Palace by the Tagus, seat of the Portuguese monarchy. Completely destroyed in the 1755 earthquake and never rebuilt.",
+      "es": "Palacio Real a orillas del Tajo, sede de la monarquía portuguesa. Completamente destruido en el terremoto de 1755 y nunca reconstruido."
     },
-    "survived1755": false
+    "survivalStatus": "destroyed"
   },
   {
     "id": "4",
     "name": {
       "pt": "Mosteiro dos Jerónimos",
-      "en": "Jerónimos Monastery"
+      "en": "Jerónimos Monastery",
+      "es": "Monasterio de los Jerónimos"
     },
     "category": "religious",
     "x": 0.15,
     "y": 0.50,
+    "priority": 1,
+    "destructionLevel": 0,
     "description": {
-      "pt": "Obra-prima manuelina de 1501. Sobreviveu ao terramoto.",
-      "en": "Manueline masterpiece from 1501. Survived the earthquake."
+      "pt": "Obra-prima do estilo manuelino, iniciado em 1501. Sobreviveu ao terramoto de 1755 e é hoje Património Mundial da UNESCO.",
+      "en": "Masterpiece of Manueline style, started in 1501. Survived the 1755 earthquake and is today a UNESCO World Heritage Site.",
+      "es": "Obra maestra del estilo manuelino, iniciado en 1501. Sobrevivió al terremoto de 1755 y es hoy Patrimonio Mundial de la UNESCO."
     },
-    "survived1755": true
+    "survivalStatus": "intact"
   },
   {
     "id": "5",
     "name": {
       "pt": "Torre de Belém",
-      "en": "Belém Tower"
+      "en": "Belém Tower",
+      "es": "Torre de Belém"
     },
-    "category": "maritime",
+    "category": "military",
     "x": 0.08,
     "y": 0.55,
+    "priority": 1,
+    "destructionLevel": 0,
     "description": {
-      "pt": "Torre defensiva de 1519, Património Mundial UNESCO.",
-      "en": "Defensive tower from 1519, UNESCO World Heritage."
+      "pt": "Torre defensiva de 1519, símbolo da Era dos Descobrimentos. Sobreviveu ao terramoto e é Património Mundial da UNESCO.",
+      "en": "Defensive tower from 1519, symbol of the Age of Discoveries. Survived the earthquake and is a UNESCO World Heritage Site.",
+      "es": "Torre defensiva de 1519, símbolo de la Era de los Descubrimientos. Sobrevivió al terremoto y es Patrimonio Mundial de la UNESCO."
     },
-    "survived1755": true
+    "survivalStatus": "intact",
+    "currentPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Torre_de_Belem_April_2009-1.jpg/800px-Torre_de_Belem_April_2009-1.jpg"
   },
   {
     "id": "6",
     "name": {
       "pt": "Convento do Carmo",
-      "en": "Carmo Convent"
+      "en": "Carmo Convent",
+      "es": "Convento do Carmo"
     },
     "category": "religious",
     "x": 0.58,
     "y": 0.38,
+    "priority": 2,
+    "destructionLevel": 80,
     "description": {
-      "pt": "Convento gótico de 1389. Destruído, ficou em ruínas.",
-      "en": "Gothic convent from 1389. Destroyed, left in ruins."
+      "pt": "Convento gótico de 1389. Destruído pelo terramoto e pelo incêndio que se seguiu. As ruínas são hoje um museu arqueológico.",
+      "en": "Gothic convent from 1389. Destroyed by the earthquake and subsequent fire. The ruins are today an archaeological museum.",
+      "es": "Convento gótico de 1389. Destruido por el terremoto y el incendio posterior. Las ruinas son hoy un museo arqueológico."
     },
-    "survived1755": false
+    "survivalStatus": "destroyed"
   },
   {
     "id": "7",
     "name": {
       "pt": "Igreja de São Vicente de Fora",
-      "en": "St. Vincent Outside the Walls"
+      "en": "St. Vincent Outside the Walls",
+      "es": "Iglesia de San Vicente de Fora"
     },
     "category": "religious",
     "x": 0.78,
     "y": 0.40,
+    "priority": 2,
+    "destructionLevel": 0,
     "description": {
-      "pt": "Mosteiro maneirista de 1582, panteão real português.",
-      "en": "Mannerist monastery from 1582, Portuguese royal pantheon."
+      "pt": "Mosteiro maneirista de 1582, panteão dos reis da Casa de Bragança. Sobreviveu ao terramoto de 1755.",
+      "en": "Mannerist monastery from 1582, pantheon of kings of the House of Bragança. Survived the 1755 earthquake.",
+      "es": "Monasterio manierista de 1582, panteón de los reyes de la Casa de Braganza. Sobrevivió al terremoto de 1755."
     },
-    "survived1755": true
+    "survivalStatus": "intact"
   },
   {
     "id": "8",
     "name": {
       "pt": "Terreiro do Paço",
-      "en": "Commerce Square"
+      "en": "Commerce Square",
+      "es": "Plaza del Comercio"
     },
-    "category": "civil",
+    "category": "civic",
     "x": 0.52,
     "y": 0.65,
+    "priority": 2,
+    "destructionLevel": 100,
     "description": {
-      "pt": "Praça principal de Lisboa, em frente ao Paço da Ribeira.",
-      "en": "Lisbon's main square, in front of Ribeira Palace."
+      "pt": "Praça principal de Lisboa, em frente ao Paço da Ribeira. Devastada em 1755 e reconstruída por Pombal como símbolo da nova Lisboa.",
+      "en": "Lisbon's main square, in front of Ribeira Palace. Devastated in 1755 and rebuilt by Pombal as a symbol of the new Lisbon.",
+      "es": "La plaza principal de Lisboa, frente al Palacio de la Ribera. Devastada en 1755 y reconstruida por Pombal como símbolo de la nueva Lisboa."
     },
-    "survived1755": false
+    "survivalStatus": "destroyed"
   },
   {
     "id": "9",
     "name": {
       "pt": "Igreja de Santa Engrácia",
-      "en": "Santa Engrácia Church"
+      "en": "Santa Engrácia Church",
+      "es": "Iglesia de Santa Engrácia"
     },
     "category": "religious",
     "x": 0.82,
     "y": 0.48,
+    "priority": 2,
+    "destructionLevel": 0,
     "description": {
-      "pt": "Igreja barroca iniciada em 1682, atual Panteão Nacional.",
-      "en": "Baroque church started 1682, now National Pantheon."
+      "pt": "Igreja barroca cujas obras iniciaram em 1682 e só terminaram em 1966. Sobreviveu ao terramoto e é hoje o Panteão Nacional.",
+      "en": "Baroque church whose construction began in 1682 and only finished in 1966. Survived the earthquake and is now the National Pantheon.",
+      "es": "Iglesia barroca cuya construcción comenzó en 1682 y solo terminó en 1966. Sobrevivió al terremoto y es hoy el Panteón Nacional."
     },
-    "survived1755": true
+    "survivalStatus": "intact"
   },
   {
     "id": "10",
     "name": {
       "pt": "Alfândega",
-      "en": "Customs House"
+      "en": "Customs House",
+      "es": "Casa de la Aduana"
     },
-    "category": "maritime",
+    "category": "commerce",
     "x": 0.48,
     "y": 0.62,
+    "priority": 2,
+    "destructionLevel": 100,
     "description": {
-      "pt": "Casa da Alfândega junto ao Tejo. Destruída em 1755.",
-      "en": "Customs House by the Tagus. Destroyed in 1755."
+      "pt": "Casa da Alfândega junto ao Tejo, centro do comércio marítimo. Destruída no terramoto de 1755.",
+      "en": "Customs House by the Tagus, centre of maritime trade. Destroyed in the 1755 earthquake.",
+      "es": "Casa de la Aduana junto al Tajo, centro del comercio marítimo. Destruida en el terremoto de 1755."
     },
-    "survived1755": false
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "11",
+    "name": {
+      "pt": "Palácio dos Duques de Bragança",
+      "en": "Palace of the Dukes of Bragança",
+      "es": "Palacio de los Duques de Braganza"
+    },
+    "category": "royal",
+    "x": 0.64,
+    "y": 0.38,
+    "priority": 3,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Palácio nobre da família real portuguesa antes de ascenderem ao trono. Danificado em 1755 mas parcialmente restaurado.",
+      "en": "Noble palace of the Portuguese royal family before they ascended to the throne. Damaged in 1755 but partially restored.",
+      "es": "Palacio noble de la familia real portuguesa antes de ascender al trono. Dañado en 1755 pero parcialmente restaurado."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "12",
+    "name": {
+      "pt": "Igreja de São Domingos",
+      "en": "St. Dominic's Church",
+      "es": "Iglesia de Santo Domingo"
+    },
+    "category": "religious",
+    "x": 0.60,
+    "y": 0.44,
+    "priority": 3,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Igreja dominicana do século XIII. Sobreviveu ao terramoto mas foi gravemente destruída por um incêndio em 1959.",
+      "en": "Dominican church from the 13th century. Survived the earthquake but was severely destroyed by a fire in 1959.",
+      "es": "Iglesia dominicana del siglo XIII. Sobrevivió al terremoto pero fue gravemente destruida por un incendio en 1959."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "13",
+    "name": {
+      "pt": "Palácio da Inquisição",
+      "en": "Palace of the Inquisition",
+      "es": "Palacio de la Inquisición"
+    },
+    "category": "civic",
+    "x": 0.61,
+    "y": 0.43,
+    "priority": 3,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Sede do Tribunal do Santo Ofício em Lisboa. Destruído no terramoto de 1755, nunca foi reconstruído.",
+      "en": "Headquarters of the Holy Office Tribunal in Lisbon. Destroyed in the 1755 earthquake, never rebuilt.",
+      "es": "Sede del Tribunal del Santo Oficio en Lisboa. Destruido en el terremoto de 1755, nunca fue reconstruido."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "14",
+    "name": {
+      "pt": "Convento de São Francisco",
+      "en": "St. Francis Convent",
+      "es": "Convento de San Francisco"
+    },
+    "category": "religious",
+    "x": 0.55,
+    "y": 0.55,
+    "priority": 3,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Grande convento franciscano de Lisboa. Destruído em 1755, no seu local ergueu-se depois a Academia de Belas-Artes.",
+      "en": "Large Franciscan convent in Lisbon. Destroyed in 1755, later replaced by the Academy of Fine Arts.",
+      "es": "Gran convento franciscano de Lisboa. Destruido en 1755, más tarde reemplazado por la Academia de Bellas Artes."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "15",
+    "name": {
+      "pt": "Igreja da Graça",
+      "en": "Graça Church",
+      "es": "Iglesia de la Gracia"
+    },
+    "category": "religious",
+    "x": 0.80,
+    "y": 0.36,
+    "priority": 3,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Um dos conventos mais antigos de Lisboa, fundado no século XIII. Sobreviveu ao terramoto de 1755.",
+      "en": "One of Lisbon's oldest convents, founded in the 13th century. Survived the 1755 earthquake.",
+      "es": "Uno de los conventos más antiguos de Lisboa, fundado en el siglo XIII. Sobrevivió al terremoto de 1755."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "16",
+    "name": {
+      "pt": "Casa dos Bicos",
+      "en": "House of Spikes",
+      "es": "Casa de los Picos"
+    },
+    "category": "royal",
+    "x": 0.56,
+    "y": 0.58,
+    "priority": 3,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Edifício do século XVI com fachada de pedras pontiagudas. Parcialmente destruído em 1755, os andares superiores ruíram.",
+      "en": "16th-century building with a facade of pointed stones. Partially destroyed in 1755, the upper floors collapsed.",
+      "es": "Edificio del siglo XVI con fachada de piedras puntiagudas. Parcialmente destruido en 1755, los pisos superiores se derrumbaron."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "17",
+    "name": {
+      "pt": "Palácio dos Condes de Alvor",
+      "en": "Palace of the Counts of Alvor",
+      "es": "Palacio de los Condes de Alvor"
+    },
+    "category": "royal",
+    "x": 0.44,
+    "y": 0.45,
+    "priority": 3,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Palácio nobre da aristocracia lisboeta. Destruído no terramoto de 1755.",
+      "en": "Noble palace of the Lisbon aristocracy. Destroyed in the 1755 earthquake.",
+      "es": "Palacio noble de la aristocracia lisboeta. Destruido en el terremoto de 1755."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "18",
+    "name": {
+      "pt": "Igreja de São Roque",
+      "en": "St. Roch Church",
+      "es": "Iglesia de San Roque"
+    },
+    "category": "religious",
+    "x": 0.53,
+    "y": 0.40,
+    "priority": 3,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Uma das primeiras igrejas jesuítas da Europa, fundada em 1553. Sobreviveu ao terramoto, famosa pela Capela de São João Baptista.",
+      "en": "One of the first Jesuit churches in Europe, founded in 1553. Survived the earthquake, famous for the Chapel of St. John the Baptist.",
+      "es": "Una de las primeras iglesias jesuitas de Europa, fundada en 1553. Sobrevivió al terremoto, famosa por la Capilla de San Juan Bautista."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "19",
+    "name": {
+      "pt": "Palácio Pombal",
+      "en": "Pombal Palace",
+      "es": "Palacio Pombal"
+    },
+    "category": "royal",
+    "x": 0.40,
+    "y": 0.42,
+    "priority": 3,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Residência do Marquês de Pombal, o homem que reconstruiu Lisboa após o terramoto. O próprio edificio sobreviveu.",
+      "en": "Residence of the Marquis of Pombal, the man who rebuilt Lisbon after the earthquake. The building itself survived.",
+      "es": "Residencia del Marqués de Pombal, el hombre que reconstruyó Lisboa tras el terremoto. El propio edificio sobrevivió."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "20",
+    "name": {
+      "pt": "Igreja dos Mártires",
+      "en": "Church of the Martyrs",
+      "es": "Iglesia de los Mártires"
+    },
+    "category": "religious",
+    "x": 0.57,
+    "y": 0.47,
+    "priority": 3,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Fundada em 1147 pelos cruzados que ajudaram a conquistar Lisboa. Destruída em 1755 e reconstruída no estilo pombalino.",
+      "en": "Founded in 1147 by the Crusaders who helped conquer Lisbon. Destroyed in 1755 and rebuilt in Pombaline style.",
+      "es": "Fundada en 1147 por los cruzados que ayudaron a conquistar Lisboa. Destruida en 1755 y reconstruida en estilo pombalino."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "21",
+    "name": {
+      "pt": "Arsenais do Exército",
+      "en": "Army Arsenal",
+      "es": "Arsenal del Ejército"
+    },
+    "category": "military",
+    "x": 0.46,
+    "y": 0.64,
+    "priority": 4,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Arsenal militar da coroa portuguesa, junto ao Tejo. Danificado pelo terramoto de 1755 e pelo tsunami subsequente.",
+      "en": "Military arsenal of the Portuguese crown, by the Tagus. Damaged by the 1755 earthquake and the subsequent tsunami.",
+      "es": "Arsenal militar de la corona portuguesa, junto al Tajo. Dañado por el terremoto de 1755 y el posterior tsunami."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "22",
+    "name": {
+      "pt": "Igreja de Nossa Senhora da Conceição Velha",
+      "en": "Church of Our Lady of the Old Conception",
+      "es": "Iglesia de Nuestra Señora de la Concepción Vieja"
+    },
+    "category": "religious",
+    "x": 0.51,
+    "y": 0.60,
+    "priority": 4,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Igreja manuelina do século XVI junto ao Tejo. O portal manuelino sobreviveu ao terramoto e foi integrado na reconstrução.",
+      "en": "16th-century Manueline church by the Tagus. The Manueline portal survived the earthquake and was integrated into the reconstruction.",
+      "es": "Iglesia manuelina del siglo XVI junto al Tajo. El portal manuelino sobrevivió al terremoto y fue integrado en la reconstrucción."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "23",
+    "name": {
+      "pt": "Palácio da Ega",
+      "en": "Ega Palace",
+      "es": "Palacio de Ega"
+    },
+    "category": "royal",
+    "x": 0.45,
+    "y": 0.48,
+    "priority": 4,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Solar da família dos Condes de Ega, uma das mais proeminentes da nobreza portuguesa. Destruído no terramoto de 1755.",
+      "en": "Manor house of the Counts of Ega family, one of the most prominent in the Portuguese nobility. Destroyed in the 1755 earthquake.",
+      "es": "Solar de la familia de los Condes de Ega, una de las más prominentes de la nobleza portuguesa. Destruido en el terremoto de 1755."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "24",
+    "name": {
+      "pt": "Estaus da Misericórdia",
+      "en": "Misericórdia Hospice",
+      "es": "Hospicio de la Misericordia"
+    },
+    "category": "civic",
+    "x": 0.59,
+    "y": 0.46,
+    "priority": 4,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Hospital e hospedaria da Santa Casa da Misericórdia de Lisboa. Destruído no terramoto de 1755.",
+      "en": "Hospital and hospice of the Holy House of Mercy of Lisbon. Destroyed in the 1755 earthquake.",
+      "es": "Hospital y hospicio de la Santa Casa de la Misericordia de Lisboa. Destruido en el terremoto de 1755."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "25",
+    "name": {
+      "pt": "Palácio dos Marqueses de Fronteira",
+      "en": "Palace of the Marquises of Fronteira",
+      "es": "Palacio de los Marqueses de Fronteira"
+    },
+    "category": "royal",
+    "x": 0.30,
+    "y": 0.40,
+    "priority": 4,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Palácio e jardins do século XVII, famosos pelos painéis de azulejos. Sobreviveu ao terramoto de 1755.",
+      "en": "17th-century palace and gardens, famous for azulejo tile panels. Survived the 1755 earthquake.",
+      "es": "Palacio y jardines del siglo XVII, famosos por los paneles de azulejos. Sobrevivió al terremoto de 1755."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "26",
+    "name": {
+      "pt": "Igreja de Santa Catarina",
+      "en": "St. Catherine's Church",
+      "es": "Iglesia de Santa Catalina"
+    },
+    "category": "religious",
+    "x": 0.50,
+    "y": 0.44,
+    "priority": 5,
+    "destructionLevel": 20,
+    "description": {
+      "pt": "Igreja paroquial do Bairro Alto, do século XVII. Sobreviveu ao terramoto de 1755 com danos menores.",
+      "en": "Parish church of the Bairro Alto neighborhood, from the 17th century. Survived the 1755 earthquake with minor damage.",
+      "es": "Iglesia parroquial del barrio del Bairro Alto, del siglo XVII. Sobrevivió al terremoto de 1755 con daños menores."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "27",
+    "name": {
+      "pt": "Câmara Municipal de Lisboa",
+      "en": "Lisbon City Hall",
+      "es": "Ayuntamiento de Lisboa"
+    },
+    "category": "civic",
+    "x": 0.62,
+    "y": 0.41,
+    "priority": 5,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Edifício da administração camarária de Lisboa. Destruído em 1755 e substituído pelo actual Paços do Concelho.",
+      "en": "Building of Lisbon's municipal administration. Destroyed in 1755 and later replaced by the current Paços do Concelho.",
+      "es": "Edificio de la administración municipal de Lisboa. Destruido en 1755 y sustituido por el actual Ayuntamiento."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "28",
+    "name": {
+      "pt": "Palácio do Alvito",
+      "en": "Alvito Palace",
+      "es": "Palacio de Alvito"
+    },
+    "category": "royal",
+    "x": 0.66,
+    "y": 0.36,
+    "priority": 5,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Residência dos Barões do Alvito, importantes fidalgos da corte portuguesa. Danificado em 1755 mas reconstruído.",
+      "en": "Residence of the Barons of Alvito, important nobles of the Portuguese court. Damaged in 1755 but rebuilt.",
+      "es": "Residencia de los Barones de Alvito, importantes nobles de la corte portuguesa. Dañado en 1755 pero reconstruido."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "29",
+    "name": {
+      "pt": "Ribeira das Naus",
+      "en": "Ribeira das Naus Shipyards",
+      "es": "Astilleros de la Ribeira das Naus"
+    },
+    "category": "maritime",
+    "x": 0.45,
+    "y": 0.68,
+    "priority": 5,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Estaleiros reais onde se construíam as naus da carreira da Índia. Devastados pelo terramoto e pelo tsunami de 1755.",
+      "en": "Royal shipyards where the India trade ships were built. Devastated by the earthquake and tsunami of 1755.",
+      "es": "Astilleros reales donde se construían las naves de la carrera de India. Devastados por el terremoto y el tsunami de 1755."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "30",
+    "name": {
+      "pt": "Igreja da Madalena",
+      "en": "St. Mary Magdalene Church",
+      "es": "Iglesia de la Magdalena"
+    },
+    "category": "religious",
+    "x": 0.65,
+    "y": 0.50,
+    "priority": 5,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Igreja medieval na encosta do castelo. Sobreviveu ao terramoto de 1755, sendo um dos raros edifícios da Baixa a resistir.",
+      "en": "Medieval church on the castle hillside. Survived the 1755 earthquake, being one of the rare buildings in the Baixa to resist.",
+      "es": "Iglesia medieval en la ladera del castillo. Sobrevivió al terremoto de 1755, siendo uno de los raros edificios de la Baixa en resistir."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "31",
+    "name": {
+      "pt": "Aqueduto das Águas Livres",
+      "en": "Águas Livres Aqueduct",
+      "es": "Acueducto de Aguas Libres"
+    },
+    "category": "infrastructure",
+    "x": 0.10,
+    "y": 0.30,
+    "priority": 2,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "Grande aqueduto construído entre 1731 e 1799 para abastecer Lisboa de água potável. Sobreviveu ao terramoto de 1755 intacto.",
+      "en": "Grand aqueduct built between 1731 and 1799 to supply Lisbon with drinking water. Survived the 1755 earthquake intact.",
+      "es": "Gran acueducto construido entre 1731 y 1799 para abastecer a Lisboa de agua potable. Sobrevivió al terremoto de 1755 intacto."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "32",
+    "name": {
+      "pt": "Portas de Santa Catarina",
+      "en": "Gate of Santa Catarina",
+      "es": "Puerta de Santa Catarina"
+    },
+    "category": "infrastructure",
+    "x": 0.33,
+    "y": 0.55,
+    "priority": 4,
+    "destructionLevel": 100,
+    "description": {
+      "pt": "Porta da muralha fernandina medieval que dava acesso à colina de Santa Catarina. Destruída completamente em 1755 e nunca reconstruída.",
+      "en": "Gate of the medieval Fernandine wall giving access to the Santa Catarina hill. Completely destroyed in 1755 and never rebuilt.",
+      "es": "Puerta de la muralla fernandina medieval que daba acceso a la colina de Santa Catarina. Completamente destruida en 1755 y nunca reconstruida."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "33",
+    "name": {
+      "pt": "Fonte de Neptuno",
+      "en": "Neptune Fountain",
+      "es": "Fuente de Neptuno"
+    },
+    "category": "infrastructure",
+    "x": 0.52,
+    "y": 0.65,
+    "priority": 3,
+    "destructionLevel": 60,
+    "description": {
+      "pt": "Fonte ornamental do Terreiro do Paço, símbolo da grandeza da praça ribeirinha. Gravemente danificada pelo terramoto e pelo tsunami.",
+      "en": "Ornamental fountain of Terreiro do Paço, symbol of the grandeur of the riverside square. Heavily damaged by the earthquake and tsunami.",
+      "es": "Fuente ornamental del Terreiro do Paço, símbolo de la grandeza de la plaza ribereña. Gravemente dañada por el terremoto y el tsunami."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "34",
+    "name": {
+      "pt": "Colina do Castelo",
+      "en": "Castle Hill",
+      "es": "Colina del Castillo"
+    },
+    "category": "landscape",
+    "x": 0.70,
+    "y": 0.28,
+    "priority": 3,
+    "destructionLevel": 0,
+    "description": {
+      "pt": "A mais proeminente das sete colinas de Lisboa, coroada pelo Castelo de São Jorge. Define a silhueta da cidade no panorama.",
+      "en": "The most prominent of Lisbon's seven hills, crowned by Castelo de São Jorge. Defines the city's silhouette in the panorama.",
+      "es": "La más prominente de las siete colinas de Lisboa, coronada por el Castelo de São Jorge. Define la silueta de la ciudad en el panorama."
+    },
+    "survivalStatus": "intact"
+  },
+  {
+    "id": "35",
+    "name": {
+      "pt": "Ribeira de Alcântara",
+      "en": "Alcântara Stream",
+      "es": "Ribera de Alcántara"
+    },
+    "category": "landscape",
+    "x": 0.15,
+    "y": 0.60,
+    "priority": 4,
+    "destructionLevel": 20,
+    "description": {
+      "pt": "Vale e curso de água que desce em direção ao Tejo na zona de Alcântara. Parte do vale foi parcialmente alterada após o terramoto.",
+      "en": "Valley and watercourse descending toward the Tagus in the Alcântara area. Part of the valley was partially altered after the earthquake.",
+      "es": "Valle y curso de agua que desciende hacia el Tajo en la zona de Alcántara. Parte del valle fue parcialmente alterada tras el terremoto."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "36",
+    "name": {
+      "pt": "Miradouro de Santa Catarina",
+      "en": "Santa Catarina Viewpoint",
+      "es": "Mirador de Santa Catarina"
+    },
+    "category": "landscape",
+    "x": 0.35,
+    "y": 0.40,
+    "priority": 4,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Ponto alto sobre o rio Tejo com vista privilegiada para a barra do Tejo e o estuário. Parcialmente alterado pela reconstrução pombalina.",
+      "en": "High vantage point over the Tagus with a privileged view of the Tagus bar and estuary. Partially altered by Pombaline reconstruction.",
+      "es": "Punto alto sobre el Tajo con vista privilegiada a la barra del Tajo y el estuario. Parcialmente alterado por la reconstrucción pombalina."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "37",
+    "name": {
+      "pt": "Cais do Sodré",
+      "en": "Cais do Sodré Wharf",
+      "es": "Muelle Cais do Sodré"
+    },
+    "category": "maritime",
+    "x": 0.40,
+    "y": 0.72,
+    "priority": 2,
+    "destructionLevel": 60,
+    "description": {
+      "pt": "Principal cais de passageiros da frente ribeirinha de Lisboa, centro da actividade comercial marítima. Gravemente danificado pelo tsunami de 1755.",
+      "en": "Main passenger wharf of Lisbon's riverfront, centre of maritime commercial activity. Heavily damaged by the 1755 tsunami.",
+      "es": "Principal muelle de pasajeros del frente ribereño de Lisboa, centro de la actividad comercial marítima. Gravemente dañado por el tsunami de 1755."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "38",
+    "name": {
+      "pt": "Praia de Belém",
+      "en": "Belém Beach",
+      "es": "Playa de Belém"
+    },
+    "category": "maritime",
+    "x": 0.08,
+    "y": 0.75,
+    "priority": 5,
+    "destructionLevel": 80,
+    "description": {
+      "pt": "Pequena aldeia piscatória na margem do Tejo junto a Belém. Varrida pelo tsunami de 1755, a comunidade piscatória desapareceu quase por completo.",
+      "en": "Small fishing village on the Tagus bank near Belém. Swept away by the 1755 tsunami, the fishing community almost entirely vanished.",
+      "es": "Pequeño pueblo pesquero en la orilla del Tajo junto a Belém. Arrasado por el tsunami de 1755, la comunidad pesquera desapareció casi por completo."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "39",
+    "name": {
+      "pt": "Tenda dos Especieiros",
+      "en": "Spice Merchants Row",
+      "es": "Fila de Comerciantes de Especias"
+    },
+    "category": "commerce",
+    "x": 0.50,
+    "y": 0.67,
+    "priority": 5,
+    "destructionLevel": 60,
+    "description": {
+      "pt": "Zona de lojas e armazéns de especiarias na Ribeira, junto à Casa da Índia. Destruída pelo terramoto e pelo incêndio subsequente de 1755.",
+      "en": "Area of spice shops and warehouses in Ribeira, near Casa da Índia. Destroyed by the earthquake and subsequent fire of 1755.",
+      "es": "Zona de tiendas y almacenes de especias en la Ribeira, junto a la Casa da Índia. Destruida por el terremoto y el incendio posterior de 1755."
+    },
+    "survivalStatus": "destroyed"
+  },
+  {
+    "id": "40",
+    "name": {
+      "pt": "Mercado da Ribeira",
+      "en": "Ribeira Market",
+      "es": "Mercado de la Ribeira"
+    },
+    "category": "commerce",
+    "x": 0.42,
+    "y": 0.70,
+    "priority": 4,
+    "destructionLevel": 20,
+    "description": {
+      "pt": "Mercado ribeirinho onde se vendiam peixe, frutas e produtos coloniais. Danificado em 1755, foi reconstruído e hoje sobrevive como Mercado da Ribeira.",
+      "en": "Riverside market selling fish, fruit and colonial goods. Damaged in 1755, it was rebuilt and survives today as the Ribeira Market.",
+      "es": "Mercado ribereño donde se vendían pescado, frutas y productos coloniales. Dañado en 1755, fue reconstruido y hoy sobrevive como Mercado de la Ribeira."
+    },
+    "survivalStatus": "damaged"
+  },
+  {
+    "id": "41",
+    "name": {
+      "pt": "Olaria do Mocambo",
+      "en": "Mocambo Pottery Workshop",
+      "es": "Taller de Alfarería del Mocambo"
+    },
+    "category": "commerce",
+    "x": 0.28,
+    "y": 0.58,
+    "priority": 5,
+    "destructionLevel": 40,
+    "description": {
+      "pt": "Oficinas de cerâmica que produziram os azulejos do Grande Panorama de Lisboa. Visíveis pelas chaminés no bairro do Mocambo. Parcialmente destruídas em 1755.",
+      "en": "Pottery workshops that produced the azulejo tiles of the Grande Panorama de Lisboa. Visible by their chimneys in the Mocambo neighbourhood. Partially destroyed in 1755.",
+      "es": "Talleres de cerámica que produjeron los azulejos del Grande Panorama de Lisboa. Visibles por sus chimeneas en el barrio del Mocambo. Parcialmente destruidos en 1755."
+    },
+    "survivalStatus": "damaged"
   }
 ]

@@ -81,11 +81,6 @@ class ScrollRegistry {
       final ctrl = _controllers[entry.key];
       if (ctrl != null && ctrl.hasClients) {
         ctrl.jumpTo(entry.value);
-        debugPrint('[SR] jumpTo ${entry.key}=${entry.value} OK');
-      } else {
-        debugPrint(
-          '[SR] skip ${entry.key}=${entry.value} ctrl=${ctrl == null ? "null" : "no clients"}',
-        );
       }
     }
   }

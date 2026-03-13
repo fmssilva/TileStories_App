@@ -85,6 +85,12 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
     // saves from the PREVIOUS page's dispose). Now:
     //   1. Capture our own history index.
     //   2. Restore scroll positions and page state for THIS page.
+    //
+    // WHY postFrameCallback (not inside initState directly)?
+    // initState runs BEFORE the router's redirect postFrameCallback, so history
+    // isn't updated yet when initState runs. We must wait for the same frame
+    // boundary the router uses. Both callbacks fire after the same frame build,
+    // but redirect's callback was scheduled first so it runs first.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
@@ -94,22 +100,14 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
       // Step 2: Restore scroll positions.
       final savedPositions = _historyNotifier.getScrollPositions() ?? {};
       if (savedPositions.isNotEmpty) {
-        debugPrint('[LM] idx=$_myHistoryIndex RESTORE scroll=$savedPositions');
         _registry.restorePositions(savedPositions);
-      } else {
-        debugPrint('[LM] idx=$_myHistoryIndex fresh scroll');
       }
 
       // Step 3: Restore page state.
       final savedPageState = _historyNotifier.getPageState() ?? {};
       if (savedPageState.isNotEmpty) {
         _pageStateRegistry.restore(savedPageState);
-        debugPrint(
-          '[LM] idx=$_myHistoryIndex RESTORE pageState=$savedPageState',
-        );
         if (mounted) setState(() {});
-      } else {
-        debugPrint('[LM] idx=$_myHistoryIndex fresh pageState');
       }
     });
   }
@@ -131,9 +129,6 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
     final positions = _registry.cachedPositions;
     final pageStateSnapshot = _pageStateRegistry.snapshot;
     final indexToSave = _myHistoryIndex;
-    debugPrint(
-      '[LM] idx=$indexToSave DISPOSE scroll=$positions pageState=$pageStateSnapshot',
-    );
 
     _historyNotifier.stageSave(indexToSave, positions, pageStateSnapshot);
 
@@ -180,7 +175,9 @@ class _LayoutManagerState extends ConsumerState<LayoutManager> {
     // STEP 3: Build the body with progressive wrapping
     Widget bodyWidget = slots.body;
 
-    //Add the controller of the LayoutManager to the main-page
+    // Add the main-page scroll controller so scroll position is tracked.
+    // Other scrollable widgets (inner lists, panels) register their own
+    // controllers via ScrollRegistryProvider.of(context).controller('my-id').
     if (slots.scrollable) {
       bodyWidget = SingleChildScrollView(
         controller: _registry.controller(_pageScrollId),

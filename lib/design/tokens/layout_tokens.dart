@@ -1,8 +1,7 @@
-/// Layout Tokens - Max-Width Constants
-///
-/// Defines maximum width constraints for different content types.
-/// Prevents ultra-wide layouts and maintains optimal readability.
-library;
+// Layout Tokens - Max-Width Constants
+//
+// Defines maximum width constraints for different content types.
+// Prevents ultra-wide layouts and maintains optimal readability.
 
 /// Max-width constants for layout constraints
 class LayoutTokens {
@@ -14,6 +13,8 @@ class LayoutTokens {
   static const double formWidth = 600.0; // Forms, login, signup
   static const double narrowFormWidth = 400.0; // OTP, quick inputs
   static const double dashboardWidth = 1400.0; // Data tables, analytics
+  /// Same as [Breakpoints.wide] — intentional: ultra-wide layouts start at
+  /// the wide desktop breakpoint (1600px) for hero / marketing sections.
   static const double ultraWideWidth = 1600.0; // Marketing, hero sections
 }
 

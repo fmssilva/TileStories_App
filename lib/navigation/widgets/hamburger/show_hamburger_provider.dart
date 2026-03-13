@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // =============================================================================
@@ -107,7 +106,6 @@ class ShowHamburgerNotifier extends Notifier<bool> {
   /// Update hamburger visibility
   void setVisible(bool visible) {
     if (state != visible) {
-      debugPrint('[NAV] hamburger state -> $visible');
       state = visible;
     }
   }

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 /// Design Tokens - Responsive Breakpoints
 ///
 /// Defines screen size categories for responsive layouts.
@@ -106,7 +104,9 @@ class Breakpoints {
   /// Check if current width is mobile (<600px)
   static bool isMobile(double width) => width < mobile;
 
-  /// Check if current width is tablet (600-839px)
+  /// Check if current width is tablet (600–1199px)
+  /// Note: covers both "medium" (600–839px) and "expanded" (840–1199px) Material 3 ranges.
+  /// Use [getLayoutType] to distinguish between medium and expanded when needed.
   static bool isTablet(double width) => width >= mobile && width < desktop;
 
   /// Check if current width is desktop (840-1199px)
@@ -162,11 +162,11 @@ class Breakpoints {
   /// Get recommended column count for grid layouts
   /// Returns appropriate number of columns based on screen width
   static int getColumnCount(double width, {int min = 1, int max = 4}) {
-    if (width < mobile) return 1; // Mobile: 1 column
-    if (width < tablet) return 2; // Small tablet: 2 columns
-    if (width < desktop) return 2; // Large tablet: 2-3 columns
-    if (width < wide) return 3; // Desktop: 3 columns
-    return 4.clamp(min, max); // Wide: 4 columns (respecting max)
+    if (width < mobile) return 1.clamp(min, max); // Mobile: 1 column
+    if (width < tablet) return 2.clamp(min, max); // Small tablet: 2 columns
+    if (width < desktop) return 2.clamp(min, max); // Large tablet: 2-3 columns
+    if (width < wide) return 3.clamp(min, max); // Desktop: 3 columns
+    return 4.clamp(min, max); // Wide: 4 columns
   }
 
   /// Get responsive grid column count for card layouts
@@ -239,23 +239,8 @@ extension LayoutTypeExtension on LayoutType {
   }
 }
 
-/// BuildContext extension for breakpoint queries
-extension BreakpointContext on BuildContext {
-  /// Get screen width
-  double get screenWidth => MediaQuery.of(this).size.width;
-
-  /// Get screen height
-  double get screenHeight => MediaQuery.of(this).size.height;
-
-  /// Check if mobile (< 600px)
-  bool get isMobile => Breakpoints.isMobile(screenWidth);
-
-  /// Check if tablet (600-839px)
-  bool get isTablet => Breakpoints.isTablet(screenWidth);
-
-  /// Check if desktop (≥ 840px)
-  bool get isDesktop => Breakpoints.isDesktopOrWider(screenWidth);
-
-  /// Get layout type
-  LayoutType get layoutType => Breakpoints.getLayoutType(screenWidth);
-}
+// NOTE: BuildContext extension for breakpoint queries is defined in
+// lib/design/theme/theme_extensions.dart (ThemeExtensions on BuildContext).
+// Use context.isMobile, context.isTablet, context.isDesktop, context.layoutType
+// from there. A single extension prevents the ambiguous-member compile error
+// that would occur if two extensions on BuildContext defined the same getters.

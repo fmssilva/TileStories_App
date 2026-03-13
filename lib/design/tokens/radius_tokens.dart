@@ -82,31 +82,35 @@ class RadiusTokens {
   // ==========================================================================
   // BORDER RADIUS OBJECTS
   // ==========================================================================
-  // Pre-built BorderRadius objects for convenience
+  // Pre-built BorderRadius objects for convenience.
+  // Uses BorderRadius.all(Radius.circular(x)) which IS a const constructor,
+  // avoiding a new allocation on every call.
 
   /// No border radius (sharp corners)
   static const BorderRadius radiusNone = BorderRadius.zero;
 
   /// All corners: 4px
-  static BorderRadius get radiusXs => BorderRadius.circular(xs);
+  static const BorderRadius radiusXs = BorderRadius.all(Radius.circular(xs));
 
   /// All corners: 8px
-  static BorderRadius get radiusSm => BorderRadius.circular(sm);
+  static const BorderRadius radiusSm = BorderRadius.all(Radius.circular(sm));
 
   /// All corners: 12px
-  static BorderRadius get radiusMd => BorderRadius.circular(md);
+  static const BorderRadius radiusMd = BorderRadius.all(Radius.circular(md));
 
   /// All corners: 16px
-  static BorderRadius get radiusLg => BorderRadius.circular(lg);
+  static const BorderRadius radiusLg = BorderRadius.all(Radius.circular(lg));
 
   /// All corners: 20px
-  static BorderRadius get radiusXl => BorderRadius.circular(xl);
+  static const BorderRadius radiusXl = BorderRadius.all(Radius.circular(xl));
 
   /// All corners: 24px
-  static BorderRadius get radiusXl2 => BorderRadius.circular(xl2);
+  static const BorderRadius radiusXl2 = BorderRadius.all(Radius.circular(xl2));
 
   /// Fully rounded (pill shape)
-  static BorderRadius get radiusFull => BorderRadius.circular(full);
+  static const BorderRadius radiusFull = BorderRadius.all(
+    Radius.circular(full),
+  );
 
   // ==========================================================================
   // COMPONENT-SPECIFIC RADIUS
@@ -116,73 +120,90 @@ class RadiusTokens {
 
   /// Button border radius
   /// Value: 8px (sm) - Friendly, approachable
-  static BorderRadius get buttonRadius => radiusSm;
+  static const BorderRadius buttonRadius = radiusSm;
 
   /// Small button border radius
   /// Value: 8px (sm)
-  static BorderRadius get buttonSmallRadius => radiusSm;
+  static const BorderRadius buttonSmallRadius = radiusSm;
 
   /// Card border radius
-  /// Value: 12px (md) - Professional, modern
-  static BorderRadius get cardRadius => radiusMd;
+  /// Value: 16px (lg) — refined, luxury-appropriate card shape
+  /// NOTE: Updated from md=12 → lg=16 in Stone & Gold redesign.
+  static const BorderRadius cardRadius = radiusLg;
 
   /// Small card border radius
   /// Value: 8px (sm)
-  static BorderRadius get cardSmallRadius => radiusSm;
+  static const BorderRadius cardSmallRadius = radiusSm;
+
+  /// Hero card border radius — AR scan CTA card
+  /// Value: 20px (xl) — prominent, feature-area card
+  static const BorderRadius heroCardRadius = radiusXl;
+
+  /// Grid cell border radius — icon cells inside feature cards
+  /// Value: 8px (sm)
+  static const BorderRadius gridCellRadius = radiusSm;
+
+  /// Pill button border radius — fully rounded (back/action overlays)
+  /// Value: 9999px (full)
+  static const BorderRadius pillButtonRadius = radiusFull;
 
   /// Input field border radius
   /// Value: 8px (sm) - Clean, standard form look
-  static BorderRadius get inputRadius => radiusSm;
+  static const BorderRadius inputRadius = radiusSm;
 
   /// Dialog border radius
   /// Value: 20px (xl) - Prominent, friendly
-  static BorderRadius get dialogRadius => radiusXl;
+  static const BorderRadius dialogRadius = radiusXl;
 
   /// Bottom sheet border radius (top corners only)
   /// Value: 20px (xl) on top corners
-  static BorderRadius get bottomSheetRadius => const BorderRadius.vertical(
-        top: Radius.circular(xl),
-      );
+  static const BorderRadius bottomSheetRadius = BorderRadius.vertical(
+    top: Radius.circular(xl),
+  );
 
   /// Modal border radius
   /// Value: 16px (lg)
-  static BorderRadius get modalRadius => radiusLg;
+  static const BorderRadius modalRadius = radiusLg;
 
   /// Chip border radius
   /// Value: 8px (sm)
-  static BorderRadius get chipRadius => radiusSm;
+  static const BorderRadius chipRadius = radiusSm;
 
   /// Badge border radius (fully rounded)
   /// Value: 9999px (full)
-  static BorderRadius get badgeRadius => radiusFull;
+  static const BorderRadius badgeRadius = radiusFull;
 
   /// Avatar border radius (fully rounded)
   /// Value: 9999px (full)
-  static BorderRadius get avatarRadius => radiusFull;
+  static const BorderRadius avatarRadius = radiusFull;
 
   /// Image thumbnail radius
   /// Value: 8px (sm)
-  static BorderRadius get thumbnailRadius => radiusSm;
+  static const BorderRadius thumbnailRadius = radiusSm;
 
   /// Tooltip border radius
   /// Value: 8px (sm)
-  static BorderRadius get tooltipRadius => radiusSm;
+  static const BorderRadius tooltipRadius = radiusSm;
 
   /// App bar bottom radius (when elevated/floating)
   /// Value: 0px (none) - Typically flush with edges
-  static BorderRadius get appBarRadius => radiusNone;
+  static const BorderRadius appBarRadius = radiusNone;
 
   /// Navigation rail radius
   /// Value: 12px (md)
-  static BorderRadius get navRailRadius => radiusMd;
+  static const BorderRadius navRailRadius = radiusMd;
 
   /// FAB (Floating Action Button) radius
   /// Value: 16px (lg) - Material 3 standard
-  static BorderRadius get fabRadius => radiusLg;
+  static const BorderRadius fabRadius = radiusLg;
 
   /// Snackbar radius
   /// Value: 8px (sm)
-  static BorderRadius get snackbarRadius => radiusSm;
+  static const BorderRadius snackbarRadius = radiusSm;
+
+  /// Rounded container radius: 24px
+  /// Use for: Rounded sheets, feature cards, decorative containers.
+  static const BorderRadius roundedRadius = radiusXl2;
 
   // ==========================================================================
   // RADIUS OBJECTS (Directional)
@@ -191,42 +212,42 @@ class RadiusTokens {
 
   /// Top corners only - 12px
   /// Use for: Bottom sheets, modals appearing from bottom
-  static BorderRadius get radiusTopMd => const BorderRadius.vertical(
-        top: Radius.circular(md),
-      );
+  static const BorderRadius radiusTopMd = BorderRadius.vertical(
+    top: Radius.circular(md),
+  );
 
   /// Top corners only - 16px
-  static BorderRadius get radiusTopLg => const BorderRadius.vertical(
-        top: Radius.circular(lg),
-      );
+  static const BorderRadius radiusTopLg = BorderRadius.vertical(
+    top: Radius.circular(lg),
+  );
 
   /// Top corners only - 20px
-  static BorderRadius get radiusTopXl => const BorderRadius.vertical(
-        top: Radius.circular(xl),
-      );
+  static const BorderRadius radiusTopXl = BorderRadius.vertical(
+    top: Radius.circular(xl),
+  );
 
   /// Bottom corners only - 12px
   /// Use for: Dropdowns, menus appearing from top
-  static BorderRadius get radiusBottomMd => const BorderRadius.vertical(
-        bottom: Radius.circular(md),
-      );
+  static const BorderRadius radiusBottomMd = BorderRadius.vertical(
+    bottom: Radius.circular(md),
+  );
 
   /// Bottom corners only - 16px
-  static BorderRadius get radiusBottomLg => const BorderRadius.vertical(
-        bottom: Radius.circular(lg),
-      );
+  static const BorderRadius radiusBottomLg = BorderRadius.vertical(
+    bottom: Radius.circular(lg),
+  );
 
   /// Left corners only - 12px
   /// Use for: Side panels, drawers from right
-  static BorderRadius get radiusLeftMd => const BorderRadius.horizontal(
-        left: Radius.circular(md),
-      );
+  static const BorderRadius radiusLeftMd = BorderRadius.horizontal(
+    left: Radius.circular(md),
+  );
 
   /// Right corners only - 12px
   /// Use for: Side panels, drawers from left
-  static BorderRadius get radiusRightMd => const BorderRadius.horizontal(
-        right: Radius.circular(md),
-      );
+  static const BorderRadius radiusRightMd = BorderRadius.horizontal(
+    right: Radius.circular(md),
+  );
 
   // ==========================================================================
   // RADIUS OBJECTS (Asymmetric)
@@ -235,22 +256,22 @@ class RadiusTokens {
 
   /// Top-left only - 12px
   /// Use for: Special layouts, card variations
-  static BorderRadius get radiusTopLeftMd => const BorderRadius.only(
-        topLeft: Radius.circular(md),
-      );
+  static const BorderRadius radiusTopLeftMd = BorderRadius.only(
+    topLeft: Radius.circular(md),
+  );
 
   /// Top-right only - 12px
-  static BorderRadius get radiusTopRightMd => const BorderRadius.only(
-        topRight: Radius.circular(md),
-      );
+  static const BorderRadius radiusTopRightMd = BorderRadius.only(
+    topRight: Radius.circular(md),
+  );
 
   /// Bottom-left only - 12px
-  static BorderRadius get radiusBottomLeftMd => const BorderRadius.only(
-        bottomLeft: Radius.circular(md),
-      );
+  static const BorderRadius radiusBottomLeftMd = BorderRadius.only(
+    bottomLeft: Radius.circular(md),
+  );
 
   /// Bottom-right only - 12px
-  static BorderRadius get radiusBottomRightMd => const BorderRadius.only(
-        bottomRight: Radius.circular(md),
-      );
+  static const BorderRadius radiusBottomRightMd = BorderRadius.only(
+    bottomRight: Radius.circular(md),
+  );
 }

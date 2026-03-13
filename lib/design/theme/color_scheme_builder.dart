@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import '../tokens/primitives/brand_colors.dart';
 import '../tokens/semantic/semantic_colors.dart';
@@ -7,22 +8,14 @@ import '../tokens/semantic/semantic_colors.dart';
 /// Transforms TileStories brand color tokens into Material 3 ColorScheme.
 /// Handles both light and dark modes with proper semantic mapping.
 ///
-/// ARCHITECTURE APPROACH:
-/// 1. Start with Material 3's ColorScheme.fromSeed() for tonal palettes
-/// 2. Override with TileStories brand colors (Deep Blue, Azulejo Blue, Gold)
-/// 3. Ensure accessibility (WCAG AA contrast ratios)
-/// 4. Support SemanticColors extension for success/warning/info
+/// BRAND COLOR HIERARCHY (Stone & Gold Luxury redesign):
+/// - Primary:   Gold — premium luxury identity
+/// - Secondary: Azulejo Blue — Portuguese tile heritage
+/// - Tertiary:  Deep Blue (demoted) — AR card background accent only
 ///
-/// WHY THIS APPROACH?
-/// - ColorScheme.fromSeed() generates harmonious tonal palettes
-/// - Manual overrides ensure brand identity is preserved
-/// - Semantic colors extend Material 3 for app-specific needs
-/// - Dark mode colors are properly adjusted for readability
-///
-/// BRAND COLOR MAPPING:
-/// - Primary: Deep Blue (#1E3A8A) - Historical authority
-/// - Secondary: Azulejo Blue (#3B82F6) - Portuguese heritage
-/// - Tertiary: Gold (#D97706) - Premium storytelling
+/// SURFACE PALETTE:
+/// - Dark mode:  Stone/coal surfaces (StoneColors.stone800/900)
+/// - Light mode: Ivory/cream surfaces (IvoryColors.ivory/cream)
 class ColorSchemeBuilder {
   // Prevent instantiation
   ColorSchemeBuilder._();
@@ -31,79 +24,90 @@ class ColorSchemeBuilder {
   // LIGHT MODE COLOR SCHEME
   // ==========================================================================
 
-  /// Build light mode ColorScheme with TileStories brand colors
+  /// Build light mode ColorScheme — Stone & Gold Luxury (light variant)
   ///
-  /// LIGHT MODE STRATEGY:
-  /// - Primary: Deep Blue 800 (dark, strong presence)
-  /// - Secondary: Azulejo Blue 500 (bright, visible)
-  /// - Tertiary: Gold 600 (warm, premium feel)
-  /// - Surface: White (clean, professional)
-  /// - Background: Neutral 50 (subtle warmth)
+  /// Primary: Gold 700 (#B45309) — amber on ivory surfaces
+  /// Secondary: Azulejo Blue 500 (#0EA5E9)
+  /// Tertiary: Deep Blue 700 (#1B2D4F) — demoted, AR card use only
+  /// Surface: IvoryColors.ivory (#FDFAF4)
   static ColorScheme buildLightColorScheme() {
-    return const ColorScheme(
-      // ======================================================================
-      // BRIGHTNESS
-      // ======================================================================
+    return ColorScheme(
       brightness: Brightness.light,
 
       // ======================================================================
-      // PRIMARY COLORS (Deep Blue - Brand Authority)
+      // PRIMARY COLORS — Gold (primary brand identity, light mode)
       // ======================================================================
-      // Main brand color for primary actions, app bar, key UI elements
-      primary: BrandColors.deepBlue800, // #1E3A8A - Logo blue
-      onPrimary: BrandColors.white, // White text on deep blue
-      primaryContainer: BrandColors.deepBlue100, // Light blue container
-      onPrimaryContainer: BrandColors.deepBlue900, // Dark text on light blue
+      primary: GoldColors.gold700, // #B45309 — amber on ivory
+      onPrimary: IvoryColors.warmWhite,
+      primaryContainer: GoldColors.goldLight, // #FEF3C7 — pale amber container
+      onPrimaryContainer: IvoryColors.ink,
+
       // ======================================================================
-      // SECONDARY COLORS (Azulejo Blue - Portuguese Heritage)
+      // SECONDARY COLORS — Azulejo Blue (Portuguese tile heritage)
+      // azulejoBlue700 (#0369A1) used as the M3 secondary role because it
+      // achieves 5.93:1 contrast with white (WCAG AA). The lighter
+      // azulejoBlue500 (#0EA5E9) is only used for decorative accents and icons,
+      // never as an M3 color role with text rendered on top of it.
       // ======================================================================
-      // Secondary brand color for accents, less prominent actions
-      secondary: BrandColors.azulejoBlue500, // #3B82F6 - Tile blue
-      onSecondary: BrandColors.white, // White text on blue
-      secondaryContainer: BrandColors.azulejoBlue100, // Light container
-      onSecondaryContainer: BrandColors.azulejoBlue900, // Dark text
+      secondary: BrandColors
+          .azulejoBlue700, // #0369A1 — 5.93:1 on white (WCAG AA pass)
+      onSecondary: Colors.white,
+      secondaryContainer: const Color(0xFFDDF4FF),
+      onSecondaryContainer: const Color(0xFF001E2B),
+
       // ======================================================================
-      // TERTIARY COLORS (Gold - Premium Storytelling)
+      // TERTIARY COLORS — Deep Blue (demoted, AR hero card only)
       // ======================================================================
-      // Accent color for highlights, premium features, CTAs
-      tertiary: BrandColors.gold600, // #D97706 - Logo gold
-      onTertiary: BrandColors.white, // White text on gold
-      tertiaryContainer: BrandColors.gold100, // Light gold container
-      onTertiaryContainer: BrandColors.gold900, // Dark text
+      tertiary: BrandColors.deepBlue700, // #1B2D4F
+      onTertiary: Colors.white,
+      tertiaryContainer: BrandColors.deepBlue100,
+      onTertiaryContainer: BrandColors.deepBlue900,
+
       // ======================================================================
       // ERROR COLORS
       // ======================================================================
-      error: BrandColors.error600, // Red 600 - Clear error indication
-      onError: BrandColors.white, // White text on red
-      errorContainer: Color(0xFFFEE2E2), // Red 100 - Light error bg
-      onErrorContainer: Color(0xFF7F1D1D), // Red 900 - Dark error text
+      error: BrandColors.error600,
+      onError: Colors.white,
+      errorContainer: const Color(0xFFFEE2E2),
+      onErrorContainer: const Color(0xFF7F1D1D),
+
       // ======================================================================
-      // SURFACE COLORS
+      // SURFACE COLORS — Ivory warmth
       // ======================================================================
-      // Material 3 uses surface for cards, sheets, dialogs
-      surface: BrandColors.white, // Pure white - clean, professional
-      onSurface: BrandColors.neutral900, // Dark text on white
-      // Surface variants for layering and depth
-      surfaceContainerHighest: BrandColors.neutral100, // Subtle gray
-      onSurfaceVariant: BrandColors.neutral600, // Muted text
+      surface: IvoryColors.ivory, // #FDFAF4
+      onSurface: IvoryColors.ink, // #1C1409
+      surfaceContainerHighest: IvoryColors.cream, // #F7F0E0
+      onSurfaceVariant: Color.fromRGBO(
+        0x1C,
+        0x14,
+        0x09,
+        0.45,
+      ), // ink @ 45% opacity
       // ======================================================================
-      // OUTLINE COLORS
+      // OUTLINE COLORS — Gold-tinted borders
       // ======================================================================
-      // Borders, dividers, strokes
-      outline: BrandColors.neutral300, // Medium gray borders
-      outlineVariant: BrandColors.neutral200, // Light gray borders
+      outline: Color.fromRGBO(0xB4, 0x53, 0x09, 0.12), // gold700 @ 12%
+      outlineVariant: Color.fromRGBO(0xB4, 0x53, 0x09, 0.06), // gold700 @ 6%
       // ======================================================================
       // SHADOW & SCRIM
       // ======================================================================
-      shadow: BrandColors.black, // Shadow color
-      scrim: BrandColors.black, // Modal overlay darkness
+      shadow: IvoryColors.ink, // warm ink shadow
+      scrim: Colors.black,
+
       // ======================================================================
       // INVERSE COLORS
       // ======================================================================
-      // For colored surfaces that invert the color scheme (e.g., snackbars)
-      inverseSurface: BrandColors.deepBlue800, // Dark blue surface
-      onInverseSurface: BrandColors.white, // White text
-      inversePrimary: BrandColors.azulejoBlue400, // Lighter blue for contrast
+      inverseSurface: StoneColors.stone800,
+      onInverseSurface: StoneColors.stone100,
+      inversePrimary: GoldColors.gold500,
+
+      // ======================================================================
+      // BACKGROUND (deprecated in M3 but needed for legacy widgets)
+      // ======================================================================
+      // ignore: deprecated_member_use
+      background: const Color(0xFFFEF9EE),
+      // ignore: deprecated_member_use
+      onBackground: IvoryColors.ink,
     );
   }
 
@@ -111,76 +115,88 @@ class ColorSchemeBuilder {
   // DARK MODE COLOR SCHEME
   // ==========================================================================
 
-  /// Build dark mode ColorScheme with TileStories brand colors
+  /// Build dark mode ColorScheme — Stone & Gold Luxury (dark variant)
   ///
-  /// DARK MODE STRATEGY:
-  /// - Lighter primary colors for visibility on dark backgrounds
-  /// - Muted gold to avoid visual vibration
-  /// - Dark surfaces using Neutral 800/900
-  /// - Proper contrast ratios for accessibility
+  /// Primary: Gold 500 (#F59E0B) — bright gold on coal/stone surfaces
+  /// Secondary: Azulejo Blue 500 (#0EA5E9)
+  /// Tertiary: Deep Blue 700 (#1B2D4F) — demoted, AR card accent only
+  /// Surface: StoneColors.stone800 (#1A1510)
   static ColorScheme buildDarkColorScheme() {
-    return const ColorScheme(
-      // ======================================================================
-      // BRIGHTNESS
-      // ======================================================================
+    return ColorScheme(
       brightness: Brightness.dark,
 
       // ======================================================================
-      // PRIMARY COLORS (Lighter Blue for Dark Mode)
+      // PRIMARY COLORS — Gold (primary brand identity, dark mode)
       // ======================================================================
-      // Lighter shades for better visibility on dark backgrounds
-      primary: BrandColors.azulejoBlue500, // #3B82F6 - Brighter in dark
-      onPrimary: BrandColors.deepBlue900, // Dark text on bright blue
-      primaryContainer: BrandColors.deepBlue800, // Dark container
-      onPrimaryContainer: BrandColors.deepBlue100, // Light text
+      primary: GoldColors.gold500, // #F59E0B — bright gold on stone
+      onPrimary: StoneColors.stone900, // near-black text on gold
+      primaryContainer: const Color(0xFF1A0E00), // very dark amber tint
+      onPrimaryContainer: GoldColors.gold200,
+
       // ======================================================================
-      // SECONDARY COLORS
+      // SECONDARY COLORS — Azulejo Blue (Portuguese tile heritage)
+      // azulejoBlue700 (#0369A1) is the M3 role; azulejoBlue500 (#0EA5E9)
+      // is the decorative/icon accent (not used as a text background).
       // ======================================================================
-      secondary: BrandColors.azulejoBlue400, // Lighter for visibility
-      onSecondary: BrandColors.deepBlue900, // Dark text
-      secondaryContainer: BrandColors.deepBlue800, // Dark container
-      onSecondaryContainer: BrandColors.azulejoBlue100, // Light text
+      secondary: BrandColors
+          .azulejoBlue700, // #0369A1 — 5.93:1 on white (WCAG AA pass)
+      onSecondary: Colors.white,
+      secondaryContainer: const Color(0xFF0B3044),
+      onSecondaryContainer: BrandColors.azulejoBlue100,
+
       // ======================================================================
-      // TERTIARY COLORS (Muted Gold for Dark Mode)
+      // TERTIARY COLORS — Deep Blue (demoted, AR hero card only)
       // ======================================================================
-      // Gold must be muted in dark mode to avoid visual vibration
-      tertiary: BrandColors.gold400, // #FBBF24 - Softer gold
-      onTertiary: BrandColors.gold900, // Dark text on gold
-      tertiaryContainer: BrandColors.gold800, // Dark gold container
-      onTertiaryContainer: BrandColors.gold100, // Light text
+      tertiary: BrandColors.deepBlue700, // #1B2D4F
+      onTertiary: Colors.white,
+      tertiaryContainer: BrandColors.deepBlue900,
+      onTertiaryContainer: BrandColors.deepBlue100,
+
       // ======================================================================
       // ERROR COLORS
       // ======================================================================
-      error: BrandColors.error500, // Lighter red for dark mode
-      onError: BrandColors.neutral900, // Dark text on red
-      errorContainer: Color(0xFF991B1B), // Red 800 - Dark error bg
-      onErrorContainer: Color(0xFFFEE2E2), // Red 100 - Light error text
+      error: BrandColors.error500,
+      onError: BrandColors.neutral900,
+      errorContainer: const Color(0xFF991B1B),
+      onErrorContainer: const Color(0xFFFEE2E2),
+
       // ======================================================================
-      // SURFACE COLORS (Dark Mode)
+      // SURFACE COLORS — Stone/coal warmth
       // ======================================================================
-      // Dark surfaces for cards, sheets, dialogs
-      surface: BrandColors.neutral800, // Slate 800 - Main dark surface
-      onSurface: BrandColors.neutral50, // Light text on dark
-      // Surface variants for layering
-      surfaceContainerHighest: BrandColors.neutral700, // Elevated surfaces
-      onSurfaceVariant: BrandColors.neutral300, // Muted text
+      surface: StoneColors.stone800, // #1A1510 — warm dark surface
+      onSurface: StoneColors.stone100, // #F0E6CC — parchment text
+      surfaceContainerHighest: StoneColors.stone900, // #0E1218
+      onSurfaceVariant: Color.fromRGBO(
+        0xF0,
+        0xE6,
+        0xCC,
+        0.45,
+      ), // stone100 @ 45%
       // ======================================================================
-      // OUTLINE COLORS (Dark Mode)
+      // OUTLINE COLORS — Gold-tinted borders (subtle on dark bg)
       // ======================================================================
-      outline: BrandColors.neutral600, // Darker borders for dark mode
-      outlineVariant: BrandColors.neutral700, // Subtle borders
+      outline: Color.fromRGBO(0xF5, 0x9E, 0x0B, 0.15), // gold500 @ 15%
+      outlineVariant: Color.fromRGBO(0xF5, 0x9E, 0x0B, 0.08), // gold500 @ 8%
       // ======================================================================
       // SHADOW & SCRIM
       // ======================================================================
-      shadow: BrandColors.black, // Shadow color
-      scrim: BrandColors.black, // Modal overlay
+      shadow: Colors.black,
+      scrim: Colors.black,
+
       // ======================================================================
-      // INVERSE COLORS (Dark Mode)
+      // INVERSE COLORS
       // ======================================================================
-      // Light surfaces in dark mode context
-      inverseSurface: BrandColors.azulejoBlue500, // Bright blue
-      onInverseSurface: BrandColors.deepBlue900, // Dark text
-      inversePrimary: BrandColors.deepBlue700, // Darker blue
+      inverseSurface: IvoryColors.ivory,
+      onInverseSurface: IvoryColors.ink,
+      inversePrimary: GoldColors.gold700,
+
+      // ======================================================================
+      // BACKGROUND (deprecated in M3 but needed for legacy widgets)
+      // ======================================================================
+      // ignore: deprecated_member_use
+      background: StoneColors.stone900,
+      // ignore: deprecated_member_use
+      onBackground: StoneColors.stone100,
     );
   }
 
@@ -230,26 +246,31 @@ class ColorSchemeBuilder {
   ///
   /// This method is for development/testing purposes
   static bool validateContrast(ColorScheme scheme) {
-    // Check key contrast ratios
-    final primaryContrast = _calculateContrast(
-      scheme.primary,
-      scheme.onPrimary,
-    );
-
-    final surfaceContrast = _calculateContrast(
-      scheme.surface,
-      scheme.onSurface,
-    );
-
-    final errorContrast = _calculateContrast(scheme.error, scheme.onError);
-
-    // WCAG AA requires 4.5:1 for normal text, 3:1 for large text
-    // We'll use 4.5:1 as minimum for all text to be safe
+    // WCAG AA requires 4.5:1 for normal text
     const minContrast = 4.5;
 
-    return primaryContrast >= minContrast &&
-        surfaceContrast >= minContrast &&
-        errorContrast >= minContrast;
+    // All foreground/background pairs used for text rendering
+    final pairs = [
+      (scheme.primary, scheme.onPrimary, 'primary/onPrimary'),
+      (scheme.secondary, scheme.onSecondary, 'secondary/onSecondary'),
+      (scheme.tertiary, scheme.onTertiary, 'tertiary/onTertiary'),
+      (scheme.surface, scheme.onSurface, 'surface/onSurface'),
+      (scheme.error, scheme.onError, 'error/onError'),
+    ];
+
+    for (final (bg, fg, name) in pairs) {
+      final ratio = _calculateContrast(bg, fg);
+      if (ratio < minContrast) {
+        if (kDebugMode) {
+          debugPrint(
+            '[COLOR] CONTRAST FAIL: $name = ${ratio.toStringAsFixed(2)}:1 '
+            '(min $minContrast:1)',
+          );
+        }
+        return false;
+      }
+    }
+    return true;
   }
 
   /// Calculate contrast ratio between two colors
@@ -264,9 +285,10 @@ class ColorSchemeBuilder {
     return (lighter + 0.05) / (darker + 0.05);
   }
 
-  /// Print contrast report for debugging
-  /// Useful during development to verify accessibility
+  /// Print contrast report for debugging — only runs in debug builds.
+  /// Call this during development to verify accessibility compliance.
   static void printContrastReport(ColorScheme scheme) {
+    if (!kDebugMode) return;
     debugPrint('=== ColorScheme Contrast Report ===');
     debugPrint(
       'Primary: ${_calculateContrast(scheme.primary, scheme.onPrimary).toStringAsFixed(2)}:1',

@@ -26,7 +26,7 @@
 // The stub pages here use real LayoutManager + real ScrollRegistryProvider so
 // the full nested scroll lifecycle is exercised with zero extra dependencies.
 //
-// KEY TIMING (same as simple_sroll tests):
+// KEY TIMING (same as simple_scroll tests):
 //   - redirect defers push/undoRedo via addPostFrameCallback
 //   - LayoutManager.initState defers scroll restore via addPostFrameCallback
 //   - LayoutManager.dispose saves scroll positions synchronously
@@ -45,10 +45,10 @@ import 'package:go_router/go_router.dart';
 import 'package:grande_panorama_ar/layout/layout_manager.dart';
 import 'package:grande_panorama_ar/layout/layout_slots.dart';
 import 'package:grande_panorama_ar/layout/scrollController/scroll_registry_provider.dart';
-import 'package:grande_panorama_ar/navigation/histConfig/current_route_provider.dart';
+import 'package:grande_panorama_ar/navigation/navConfig/current_route_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/history_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/route_observer.dart';
-import 'package:grande_panorama_ar/navigation/navConfig/is_navigating_provider.dart';
+import 'package:grande_panorama_ar/navigation/histConfig/is_navigating_provider.dart';
 
 // =============================================================================
 // STUB PAGES

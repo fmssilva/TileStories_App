@@ -1,0 +1,70 @@
+%% aidisclose.tex --- Generative AI disclosure checklist and statements
+%%
+%% Copyright (C) 2025 by João M. Lourenço
+%%
+%% This file may be distributed and/or modified under the conditions of
+%% the LaTeX Project Public License, either version 1.3c of this license
+%% or (at your option) any later version. The latest version of this
+%% license is in:
+%%
+%%    http://www.latex-project.org/lppl.txt
+%%
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2006/05/20 or later.
+%%
+
+%—————————————————————————————————————————————————————————————————
+% AI Disclosure Customization — Grande Panorama AR Companion App
+% Author: Francisco Silva (70698)
+%
+% This configuration describes the use of Generative AI tools
+% during this dissertation project.
+%
+% For the full taxonomy and to regenerate this snippet, visit:
+%   https://aidisclose.org  (select "Generate Only Snippet")
+%—————————————————————————————————————————————————————————————————
+
+% 4 — Software Development and Automation
+\AIDactivate{s:debug}       % Debugging and Repair (LaTeX + Flutter)
+\AIDactivate{s:gen}         % Code Generation (UI widgets, provider scaffolding)
+\AIDactivate{s:auto}        % Test automation (widget tests, AR mock tests)
+\AIDactivate{s:doc}         % Code documentation and comment generation
+
+% 6 — Visuals and Multimedia
+\AIDactivate{v:gen}         % Synthetic Asset Generation (epoch overlay images)
+\AIDactivate{v:edit}        % Image Enhancement and Editing (reference image crop/resize)
+
+% 7 — Writing and Editing
+\AIDactivate{w:poly}        % Polishing and Editing (dissertation text improvement)
+
+% 9 — Quality Assurance
+\AIDactivate{sup:qa}        % Simulated Peer Review (feedback on chapter drafts)
+
+% --- GAI tools used ---
+\AIDtoolsUsed{GitHub Copilot, ChatGPT (GPT-4o), Claude (Anthropic)}
+
+% --- Scope note ---
+\begin{AIDcomment}
+Generative AI tools were used in four distinct ways during this project:
+(1) GitHub Copilot assisted with Flutter/Dart code completion, widget
+scaffolding, and generating unit/widget test stubs — all AI-generated code
+was reviewed, tested, and modified by the author before integration;
+(2) ChatGPT (GPT-4o) and Claude were used for LaTeX formatting assistance,
+debugging compilation errors, and polishing English prose in the dissertation
+text — all final text reflects the author's own ideas and analysis;
+(3) AI image generation tools (DALL-E~3, Stable Diffusion) were used to
+produce prototype epoch overlay images for the AR app — these images are
+clearly marked as placeholders and will be replaced with museum-approved
+assets or original illustrations before deployment;
+(4) ChatGPT was used for simulated peer review of dissertation chapter drafts,
+helping to identify gaps in argumentation — all reviewer comments were
+evaluated critically and selectively incorporated by the author.
+In no case was AI used to generate research ideas, formulate research questions,
+or produce the empirical results and analysis.
+\end{AIDcomment}
+
+%—————————————————————————————————————————————————————————————————
+% End-of AI Disclosure Customization
+%—————————————————————————————————————————————————————————————————
+
+

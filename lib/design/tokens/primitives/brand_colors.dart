@@ -70,49 +70,54 @@ class BrandColors {
 
   /// Deep Blue 800 - BRAND CORE COLOR
   /// Use for: Main brand identity, primary dark, logo color
-  static const Color deepBlue800 = Color(0xFF1E3A8A); // blue-800 (LOGO)
+  static const Color deepBlue800 = Color(
+    0xFF1E40AF,
+  ); // blue-800 (Tailwind blue-800)
 
-  /// Deep Blue 900 - Darkest shade
-  /// Use for: Text on light backgrounds, maximum contrast
-  static const Color deepBlue900 = Color(0xFF1E40AF); // blue-900
+  /// Deep Blue 900 - Darkest shade — LOGO COLOR (#1E3A8A)
+  /// Use for: Text on light backgrounds, maximum contrast, primary in ColorScheme
+  static const Color deepBlue900 = Color(
+    0xFF1E3A8A,
+  ); // blue-900 (LOGO — darkest)
 
   // ============================================================================
   // AZULEJO BLUE PALETTE
   // ============================================================================
-  // Secondary brand color representing Portuguese tile heritage
-  // From logo: Decorative tile border patterns
-  // Core value: #3B82F6 (Blue 500)
+  // Secondary brand color representing Portuguese tile (azulejo) heritage.
+  // Inspired by the vivid cerulean-to-sky tones found in traditional azulejo tiles.
+  // Uses Tailwind CSS sky palette — clearly distinct from the deepBlue (blue) palette.
+  // Core value: #0EA5E9 (sky-500)
 
   /// Azulejo Blue 50 - Lightest tint
-  static const Color azulejoBlue50 = Color(0xFFEFF6FF);
+  static const Color azulejoBlue50 = Color(0xFFF0F9FF); // sky-50
 
   /// Azulejo Blue 100
-  static const Color azulejoBlue100 = Color(0xFFDBEAFE);
+  static const Color azulejoBlue100 = Color(0xFFE0F2FE); // sky-100
 
   /// Azulejo Blue 200
-  static const Color azulejoBlue200 = Color(0xFFBFDBFE);
+  static const Color azulejoBlue200 = Color(0xFFBAE6FD); // sky-200
 
   /// Azulejo Blue 300
-  static const Color azulejoBlue300 = Color(0xFF93C5FD);
+  static const Color azulejoBlue300 = Color(0xFF7DD3FC); // sky-300
 
   /// Azulejo Blue 400
-  static const Color azulejoBlue400 = Color(0xFF60A5FA);
+  static const Color azulejoBlue400 = Color(0xFF38BDF8); // sky-400
 
   /// Azulejo Blue 500 - BRAND CORE COLOR
-  /// Use for: Secondary brand identity, tile-inspired elements
-  static const Color azulejoBlue500 = Color(0xFF3B82F6); // blue-500 (LOGO)
+  /// Use for: Secondary brand identity, tile-inspired elements, links
+  static const Color azulejoBlue500 = Color(0xFF0EA5E9); // sky-500 (CORE)
 
   /// Azulejo Blue 600
-  static const Color azulejoBlue600 = Color(0xFF2563EB);
+  static const Color azulejoBlue600 = Color(0xFF0284C7); // sky-600
 
   /// Azulejo Blue 700
-  static const Color azulejoBlue700 = Color(0xFF1D4ED8);
+  static const Color azulejoBlue700 = Color(0xFF0369A1); // sky-700
 
   /// Azulejo Blue 800
-  static const Color azulejoBlue800 = Color(0xFF1E3A8A);
+  static const Color azulejoBlue800 = Color(0xFF075985); // sky-800
 
   /// Azulejo Blue 900 - Darkest shade
-  static const Color azulejoBlue900 = Color(0xFF1E40AF);
+  static const Color azulejoBlue900 = Color(0xFF0C4A6E); // sky-900
 
   // ============================================================================
   // GOLD PALETTE
@@ -245,13 +250,14 @@ class BrandColors {
 
   /// Warning 400 - Light backgrounds
   /// Use for: Warning messages, caution states, pending actions
-  static const Color warning400 = Color(0xFFFBBF24); // amber-400
+  static const Color warning400 = Color(0xFFFB923C); // orange-400
 
   /// Warning 500
-  static const Color warning500 = Color(0xFFF59E0B); // amber-500
+  static const Color warning500 = Color(0xFFF97316); // orange-500
 
   /// Warning 600 - Primary warning
-  static const Color warning600 = Color(0xFFD97706); // amber-600
+  /// NOTE: Uses orange (not amber) to stay visually distinct from brand gold (amber-600).
+  static const Color warning600 = Color(0xFFEA580C); // orange-600
 
   /// Error 500 - Light mode
   /// Use for: Error messages, destructive actions, alerts
@@ -272,4 +278,119 @@ class BrandColors {
 
   /// Info 600 - Primary info
   static const Color info600 = Color(0xFF0284C7); // sky-600
+}
+
+// =============================================================================
+// GOLD COLORS — Primary brand color (luxury / premium)
+// =============================================================================
+// Gold (Amber scale) — THE primary brand color.
+// Dark mode primary: gold500 (#F59E0B)
+// Light mode primary: gold700 (#B45309)
+//
+// These mirror the BrandColors.gold* constants but are grouped here
+// as a dedicated class for clarity in ColorScheme construction.
+//
+// USAGE: Use GoldColors in ColorScheme builders only.
+// In widgets, use context.gold / context.primary via ThemeExtensions.
+class GoldColors {
+  GoldColors._();
+
+  /// Gold 50 — very pale amber tint
+  static const Color gold50 = Color(0xFFFFFBEB);
+
+  /// Gold 100 — pale amber container
+  static const Color gold100 = Color(0xFFFEF3C7);
+
+  /// Gold 200 — light amber
+  static const Color gold200 = Color(0xFFFDE68A);
+
+  /// Gold 300 — medium-light amber
+  static const Color gold300 = Color(0xFFFCD34D);
+
+  /// Gold 400 — medium amber
+  static const Color gold400 = Color(0xFFFBBF24);
+
+  /// Gold 500 — dark mode primary (#F59E0B)
+  static const Color gold500 = Color(0xFFF59E0B);
+
+  /// Gold 600 — accent, logo core (#D97706)
+  static const Color gold600 = Color(0xFFD97706);
+
+  /// Gold 700 — light mode primary (#B45309)
+  static const Color gold700 = Color(0xFFB45309);
+
+  /// Gold 800 — pressed/hover emphasis
+  static const Color gold800 = Color(0xFF92400E);
+
+  /// Gold 900 — maximum contrast
+  static const Color gold900 = Color(0xFF78350F);
+
+  /// Alias: goldLight (pale amber) — used in light primaryContainer
+  static const Color goldLight = gold100;
+}
+
+// =============================================================================
+// STONE COLORS — Dark surface palette
+// =============================================================================
+// Warm charcoal tones for dark mode surfaces and backgrounds.
+// Conveys depth, luxury, and the warmth of old stone architecture.
+//
+// USAGE: Use in dark ColorScheme surface/background values.
+class StoneColors {
+  StoneColors._();
+
+  /// Stone 50 — near white warm stone
+  static const Color stone50 = Color(0xFFFAF9F7);
+
+  /// Stone 100 — parchment text (#F0E6CC)
+  /// Use for: body text on dark surfaces, parchment reading tone
+  static const Color stone100 = Color(0xFFF0E6CC);
+
+  /// Stone 200 — warm beige
+  static const Color stone200 = Color(0xFFE8D8B4);
+
+  /// Stone 700 — warm dark brown
+  static const Color stone700 = Color(0xFF3A2E1A);
+
+  /// Stone 800 — main dark surface (#1A1510)
+  /// Use for: card backgrounds, containers in dark mode
+  static const Color stone800 = Color(0xFF1A1510);
+
+  /// Stone 900 — dark background (#0E1218)
+  /// Use for: page background in dark mode
+  static const Color stone900 = Color(0xFF0E1218);
+
+  /// Stone 950 — deepest dark (#0A0A0A)
+  /// Use for: shadow tones, absolute darkest surfaces
+  static const Color stone950 = Color(0xFF0A0A0A);
+}
+
+// =============================================================================
+// IVORY COLORS — Light surface palette
+// =============================================================================
+// Warm cream and ivory tones for light mode surfaces.
+// Conveys warmth, luxury, and a parchment/manuscript feel.
+//
+// USAGE: Use in light ColorScheme surface/background values.
+class IvoryColors {
+  IvoryColors._();
+
+  /// Ivory — main light background (#FDFAF4)
+  static const Color ivory = Color(0xFFFDFAF4);
+
+  /// Cream — slightly darker warm surface (#F7F0E0)
+  static const Color cream = Color(0xFFF7F0E0);
+
+  /// Warm white — pure white for elevated surfaces
+  static const Color warmWhite = Color(0xFFFFFFFF);
+
+  /// Gold pale — faintest amber tint (#FFFBEB)
+  static const Color goldPale = Color(0xFFFFFBEB);
+
+  /// Gold light — pale amber container (#FEF3C7)
+  static const Color goldLight = Color(0xFFFEF3C7);
+
+  /// Ink — dark text on light surfaces (#1C1409)
+  /// Use for: headings, body text, primary text in light mode
+  static const Color ink = Color(0xFF1C1409);
 }

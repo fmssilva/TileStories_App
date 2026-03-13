@@ -1,0 +1,227 @@
+%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% chapter-workplan.tex
+%% Grande Panorama de Lisboa — AR Companion App
+%% Chapter 4: Work Plan
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE chapter-workplan.tex}%
+
+\chapter{Work Plan}
+\label{cha:workplan}
+
+% ===================================================================
+\section{Methodology}
+\label{sec:wp-methodology}
+% ===================================================================
+
+% TODO (Francisco): ~0.5 page. Justify the research and engineering
+% methodology choices.
+
+\begin{itemize}
+
+  \item \textbf{Human-Centred Design (\gls{hcd}).}
+        ISO 9241-210 iterative process: understand \(\rightarrow\) specify \(\rightarrow\) design \(\rightarrow\)
+        evaluate \(\rightarrow\) iterate.
+        All four development phases include at least one user evaluation step.
+        Museum visitors are recruited with the cooperation of \gls{mnaz}.
+
+  \item \textbf{Agile development (2-week sprints).}
+        Product backlog managed in GitHub Issues.
+        Each sprint delivers a shippable build (TestFlight / Firebase
+        App Distribution).
+        Sprint retrospectives produce documented changes to the
+        design rationale.
+
+  \item \textbf{Design Science Research (\gls{dsr}).}
+        Hevner et al.~\cite{hevner2004design} frame IT artefact construction
+        as a rigorous research activity.
+        This project produces three artefacts:
+        (1) the mobile app (construct + instantiation),
+        (2) the AR tracking methodology for large flat artworks (method),
+        (3) the temporal epoch framework (model).
+
+  \item \textbf{Mixed-methods evaluation.}
+        Quantitative: in-app telemetry (dwell time, circuit completion,
+        \gls{poi} engagement rate, session length, crash rate).
+        Qualitative: semi-structured interviews (20 min) and
+        standard questionnaires (\gls{ux}: SUS scale; satisfaction: 5-point
+        Likert; net promoter: \gls{nps}).
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Development Phases and Milestones}
+\label{sec:wp-phases}
+% ===================================================================
+
+% TODO (Francisco): ~1.5 pages. Describe each phase, its deliverables,
+% and the milestone that marks its completion.
+
+\paragraph{Phase 1 — Minimum Viable Product (March – May 2026).}
+\begin{itemize}
+  \item Deliver a working app with ARCore/ARKit tracking of the 23-metre panel.
+  \item 30+ \gls{poi} entries covering the central section of the panorama.
+  \item Two-epoch slider (pre-1755 \(\leftrightarrow\) earthquake).
+  \item Three visitor profiles with basic content adaptation.
+  \item \textbf{Milestone M1}: First museum pilot study with 20 visitors
+        at \gls{mnaz}; collect baseline engagement data. (End of May 2026)
+\end{itemize}
+
+\paragraph{Phase 2 — Core Features (June – August 2026).}
+\begin{itemize}
+  \item Expand \gls{poi} set to 100+ buildings (full panel coverage).
+  \item Full four-epoch slider with visual overlay assets.
+  \item Audio narration in Portuguese and English for all \gls{poi} entries.
+  \item Performance optimisation: target \(\leq\)100~ms tracking latency,
+        \(\geq\)55~fps render rate on iPhone 12 / Pixel 6.
+  \item \textbf{Milestone M2}: Second museum study with 50+ visitors;
+        A/B test (app vs.\ no app) on engagement metrics. (End of August 2026)
+\end{itemize}
+
+\paragraph{Phase 3 — Advanced Features (September – November 2026).}
+\begin{itemize}
+  \item Companion character animation system.
+  \item Accessibility: \gls{tts} narration, high-contrast mode,
+        dynamic font size.
+  \item Social sharing (screenshot + caption).
+  \item Localisation: 3rd language (Spanish) added.
+  \item \textbf{Milestone M3}: App Store + Google Play public release
+        (open beta). (End of November 2026)
+\end{itemize}
+
+\paragraph{Phase 4 — Polish and Dissertation Finalisation
+(December 2026 – February 2027).}
+\begin{itemize}
+  \item Bug-fix sprint based on beta feedback.
+  \item Large-scale telemetry collection (1{,}000+ sessions target).
+  \item Final user study (30 participants, controlled setting).
+  \item Dissertation writing, review, and submission.
+  \item \textbf{Milestone M4}: Dissertation submitted. (February 2027)
+\end{itemize}
+
+
+% ===================================================================
+\section{Gantt Chart}
+\label{sec:wp-gantt}
+% ===================================================================
+
+% Requires the pgfgantt package.
+% Add \usepackage{pgfgantt} to report/0-Config/5_packages.tex
+
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+    hgrid,
+    vgrid={*{3}{draw=none}, dotted},
+    x unit=0.55cm,
+    y unit title=0.5cm,
+    y unit chart=0.55cm,
+    title/.append style={fill=gray!20},
+    bar/.append style={fill=blue!40},
+    milestone/.append style={fill=red!70, shape=diamond},
+    bar height=0.5,
+    title height=1,
+    bar label font=\small,
+    group label font=\small\bfseries,
+    milestone label font=\small,
+    time slot format=isodate-yearmonth
+]{2026-03}{2027-02}
+
+  \gantttitlecalendar{year, month=shortname} \\
+
+  % Phase 1
+  \ganttgroup{Phase 1 — MVP}{2026-03}{2026-05} \\
+  \ganttbar{AR tracking (full panel)}{2026-03}{2026-04} \\
+  \ganttbar{POI system (30+ entries)}{2026-03}{2026-04} \\
+  \ganttbar{2-epoch slider}{2026-04}{2026-05} \\
+  \ganttbar{Visitor profiles}{2026-04}{2026-05} \\
+  \ganttmilestone{M1: Museum pilot (20 visitors)}{2026-05} \\[grid]
+
+  % Phase 2
+  \ganttgroup{Phase 2 — Core Features}{2026-06}{2026-08} \\
+  \ganttbar{POI expansion (100+)}{2026-06}{2026-07} \\
+  \ganttbar{4-epoch slider + overlays}{2026-06}{2026-07} \\
+  \ganttbar{Audio narration (PT + EN)}{2026-07}{2026-08} \\
+  \ganttbar{Performance optimisation}{2026-07}{2026-08} \\
+  \ganttmilestone{M2: Museum study (50+ visitors)}{2026-08} \\[grid]
+
+  % Phase 3
+  \ganttgroup{Phase 3 — Advanced Features}{2026-09}{2026-11} \\
+  \ganttbar{Companion character}{2026-09}{2026-10} \\
+  \ganttbar{Accessibility + localisation}{2026-09}{2026-10} \\
+  \ganttbar{Social sharing}{2026-10}{2026-11} \\
+  \ganttmilestone{M3: App Store release (beta)}{2026-11} \\[grid]
+
+  % Phase 4
+  \ganttgroup{Phase 4 — Polish + Writing}{2026-12}{2027-02} \\
+  \ganttbar{Bug-fix + telemetry collection}{2026-12}{2027-01} \\
+  \ganttbar{Final user study (30 participants)}{2026-12}{2027-01} \\
+  \ganttbar{Dissertation writing}{2026-12}{2027-02} \\
+  \ganttmilestone{M4: Dissertation submitted}{2027-02}
+
+\end{ganttchart}
+\caption{Gantt chart for the Grande Panorama \gls{ar} companion app project.
+         Red diamonds (\(\blacklozenge\)) indicate milestones.}
+\label{fig:gantt}
+\end{figure}
+
+
+% ===================================================================
+\section{Risk Analysis}
+\label{sec:wp-risks}
+% ===================================================================
+
+% TODO (Francisco): Add 1–2 sentences of narrative before the table.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Risk analysis and mitigation strategies.}
+  \label{tab:risks}
+  \small
+  \begin{tabular}{p{3.5cm}ccp{5.5cm}}
+    \hline
+    \textbf{Risk} & \textbf{Likelihood} & \textbf{Impact} & \textbf{Mitigation} \\
+    \hline
+
+    AR tracking fails at scale (23 m panel) &
+    Medium & High &
+    Hierarchical tiling: divide panel into 6 segments, each tracked independently;
+    fallback to \gls{gps}-like zone detection. \\
+
+    Museum access restricted / scheduling &
+    Low & High &
+    Contact \gls{mnaz} early (M0); maintain 1:10 scale surrogate for lab studies;
+    plan minimum 4 visits spread across phases. \\
+
+    Flutter/ARCore plugin incompatibility on new OS versions &
+    Medium & Medium &
+    Pin plugin versions; maintain a dedicated device test matrix;
+    allocate 1 week per phase for dependency updates. \\
+
+    Participant recruitment shortfall &
+    Medium & Medium &
+    Partner with \gls{mnaz} front-of-house staff;
+    offer printed explanatory leaflets in reception;
+    target weekends for peak footfall. \\
+
+    Asset creation bottleneck (overlay images, audio) &
+    High & Medium &
+    Use AI image generation tools for epoch overlay drafts
+    (\gls{ai} disclosure: see \texttt{0-Config/7-aidisclose.tex});
+    record narration in a university audio booth. \\
+
+    Scope creep (feature additions) &
+    High & Low &
+    Strict phase gate reviews; backlog items beyond Phase 2 scope
+    are deferred to Phase 3 or out of scope for the dissertation. \\
+
+    Performance degradation on low-end devices &
+    Medium & Medium &
+    Profile on Pixel 5a (2020, mid-range) throughout development;
+    set minimum spec as ARCore-supported device with \(\geq\)3~GB RAM. \\
+
+    \hline
+  \end{tabular}
+\end{table}

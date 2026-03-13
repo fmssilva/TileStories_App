@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../design/design_system.dart';
 import '../../navConfig/nav_item.dart';
-import '../../histConfig/current_route_provider.dart';
+import '../../navConfig/current_route_provider.dart';
 import 'base_accordion.dart';
 
 // =============================================================================
@@ -79,16 +79,7 @@ class NavDrawer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Drawer(
       child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              context.surface,
-              BrandColors.deepBlue50.withValues(alpha: 0.1),
-            ],
-          ),
-        ),
+        decoration: BoxDecoration(color: context.surface),
         child: SafeArea(
           child: Column(
             children: [
@@ -124,17 +115,17 @@ class NavDrawer extends ConsumerWidget {
   Widget _buildDrawerHeader(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(Spacing.lg),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [BrandColors.deepBlue500, BrandColors.azulejoBlue500],
+          colors: [context.gold.withValues(alpha: 0.15), context.surface],
         ),
       ),
       child: Row(
         children: [
           // App icon
-          const Icon(Icons.map, size: 32, color: BrandColors.gold200),
+          Icon(Icons.map, size: 32, color: context.gold),
           const SizedBox(width: Spacing.md),
 
           // App name
@@ -145,13 +136,13 @@ class NavDrawer extends ConsumerWidget {
                 Text(
                   'TileStories',
                   style: context.titleLarge.copyWith(
-                    color: Colors.white,
+                    color: context.onSurface,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
                   'Grande Panorama',
-                  style: context.bodySmall.copyWith(color: BrandColors.gold200),
+                  style: context.bodySmall.copyWith(color: context.muted),
                 ),
               ],
             ),
@@ -165,7 +156,7 @@ class NavDrawer extends ConsumerWidget {
             hint: 'Double tap to close the navigation drawer',
             enabled: true,
             child: IconButton(
-              icon: const Icon(Icons.close, color: Colors.white),
+              icon: Icon(Icons.close, color: context.onSurface),
               onPressed: () => Navigator.of(context).pop(),
               tooltip: 'Close menu',
             ),
@@ -180,21 +171,14 @@ class NavDrawer extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(Spacing.md),
       decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(
-            color: context.outline.withValues(alpha: 0.2),
-            width: 1,
-          ),
-        ),
+        border: Border(top: BorderSide(color: context.goldBorder, width: 1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             'Version 1.0.0',
-            style: context.bodySmall.copyWith(
-              color: context.onSurface.withValues(alpha: 0.5),
-            ),
+            style: context.bodySmall.copyWith(color: context.muted),
           ),
         ],
       ),

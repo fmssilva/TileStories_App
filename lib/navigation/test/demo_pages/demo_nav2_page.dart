@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../design/design_system.dart';
-import '../../../i18n/extensions/context_extensions.dart';
-import '../../../i18n/models/translatable_string.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/scrollController/scroll_registry_provider.dart';
@@ -57,9 +57,6 @@ class DemoNav2Page extends ConsumerWidget {
     final innerScroll1 = registry.controller('demo_nav2_inner_1');
     final innerScroll2 = registry.controller('demo_nav2_inner_2');
     final innerScroll3 = registry.controller('demo_nav2_inner_3');
-    debugPrint(
-      '[NAV2] controllers (inner1=${innerScroll1.initialScrollOffset}, inner2=${innerScroll2.initialScrollOffset}, inner3=${innerScroll3.initialScrollOffset})',
-    );
 
     return Container(
       padding: const EdgeInsets.all(Spacing.xl),

@@ -25,7 +25,7 @@
 //   Widget tests assert individual mechanisms (save, restore, independence).
 //   Integration tests assert COMPLETE USER FLOWS from app-launch to scroll restore.
 //
-// DIFFERENCE FROM simple_sroll/nav_integration_test.dart:
+// DIFFERENCE FROM simple_scroll/nav_integration_test.dart:
 //   That file tests a single 'page' scroll key.
 //   These tests specifically target 3+ simultaneous keys per page.
 //
@@ -42,10 +42,10 @@ import 'package:go_router/go_router.dart';
 import 'package:grande_panorama_ar/layout/layout_manager.dart';
 import 'package:grande_panorama_ar/layout/layout_slots.dart';
 import 'package:grande_panorama_ar/layout/scrollController/scroll_registry_provider.dart';
-import 'package:grande_panorama_ar/navigation/histConfig/current_route_provider.dart';
+import 'package:grande_panorama_ar/navigation/navConfig/current_route_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/history_provider.dart';
 import 'package:grande_panorama_ar/navigation/histConfig/route_observer.dart';
-import 'package:grande_panorama_ar/navigation/navConfig/is_navigating_provider.dart';
+import 'package:grande_panorama_ar/navigation/histConfig/is_navigating_provider.dart';
 
 // =============================================================================
 // STUB PAGES

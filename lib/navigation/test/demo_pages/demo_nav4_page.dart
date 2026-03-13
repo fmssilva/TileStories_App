@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../design/design_system.dart';
-import '../../../i18n/extensions/context_extensions.dart';
-import '../../../i18n/models/translatable_string.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/layout_slots.dart';
@@ -118,16 +118,12 @@ class _DemoNav4BodyState extends ConsumerState<_DemoNav4Body>
         setState(() => _subscribeNewsletter = savedNewsletter as bool);
       }
       _stateRestored = true;
-      debugPrint(
-        '[NAV4] restored tab=${savedTab ?? "-"} name="${savedName ?? "-"} country=${savedCountry ?? "-"}',
-      );
     }
   }
 
   void _onTabChanged() {
     if (_tabController.indexIsChanging) return;
     PageStateRegistryProvider.of(context).set('tab', _tabController.index);
-    debugPrint('[NAV4] saved tab=${_tabController.index}');
   }
 
   void _saveField(String key, dynamic value) {

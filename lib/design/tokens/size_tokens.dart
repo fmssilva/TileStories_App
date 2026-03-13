@@ -16,8 +16,6 @@
 /// Icon(Icons.home, size: 24) // Hardcoded
 /// Container(width: 280) // Hardcoded
 /// ```
-library;
-
 /// Size constants for UI components
 class SizeTokens {
   SizeTokens._(); // Prevent instantiation
@@ -171,10 +169,8 @@ class SizeTokens {
   static const double avatarXl = 96.0;
 
   // ==========================================================================
-  // BORDER RADIUS (for reference, also in radius_tokens.dart)
+  // BORDER RADIUS (see radius_tokens.dart)
   // ==========================================================================
-
-  /// Border radius for rounded corners: 24px
-  /// Use for: Rounded sheets, modals
-  static const double radiusRounded = 24.0;
+  // Use RadiusTokens.roundedRadius (24px) or RadiusTokens.xl2 instead.
+  // The radiusRounded constant has been moved to radius_tokens.dart.
 }

@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'color_scheme_builder.dart';
@@ -227,6 +228,26 @@ class ThemeBuilder {
       // SEARCH BAR THEME
       // ======================================================================
       searchBarTheme: _buildSearchBarTheme(colorScheme),
+
+      // ======================================================================
+      // TIME PICKER THEME
+      // ======================================================================
+      timePickerTheme: _buildTimePickerTheme(colorScheme),
+
+      // ======================================================================
+      // DATE PICKER THEME
+      // ======================================================================
+      datePickerTheme: _buildDatePickerTheme(colorScheme),
+
+      // ======================================================================
+      // DROPDOWN MENU THEME (Material 3 DropdownMenu)
+      // ======================================================================
+      dropdownMenuTheme: _buildDropdownMenuTheme(colorScheme),
+
+      // ======================================================================
+      // EXPANSION TILE THEME
+      // ======================================================================
+      expansionTileTheme: _buildExpansionTileTheme(colorScheme),
     );
   }
 
@@ -263,12 +284,24 @@ class ThemeBuilder {
       color: colorScheme.surface,
       elevation: ElevationTokens.card,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: RadiusTokens.cardRadius),
+      shape: const RoundedRectangleBorder(
+        borderRadius: RadiusTokens.cardRadius,
+      ),
       clipBehavior: Clip.antiAlias,
     );
   }
 
   /// Elevated Button Theme
+  ///
+  /// NOTE: In Material 3, ElevatedButton renders with a tonal fill
+  /// (`secondaryContainer` background) when the default style is used.
+  /// Here we override `backgroundColor` to `primary` for stronger brand
+  /// presence. This makes `ElevatedButton` visually distinct from
+  /// `FilledButton` (which also uses `primary`): the difference is that
+  /// `ElevatedButton` adds a shadow on press/hover. Use `FilledButton` for
+  /// flat primary actions and `ElevatedButton` only when you need the
+  /// shadow to communicate "this floats above the surface" (e.g. FABs,
+  /// sticky CTAs on cards).
   static ElevatedButtonThemeData _buildElevatedButtonTheme(
     ColorScheme colorScheme,
   ) {
@@ -291,12 +324,18 @@ class ThemeBuilder {
   static FilledButtonThemeData _buildFilledButtonTheme(
     ColorScheme colorScheme,
   ) {
+    final isLight = colorScheme.brightness == Brightness.light;
     return FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
-        padding: Spacing.insetsButton,
-        shape: RoundedRectangleBorder(borderRadius: RadiusTokens.buttonRadius),
+        // Luxury rounded shape — 14px per §5.9
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        elevation: isLight ? 2 : 0,
+        shadowColor: isLight
+            ? colorScheme.primary.withValues(alpha: 0.25)
+            : Colors.transparent,
       ),
     );
   }
@@ -332,6 +371,8 @@ class ThemeBuilder {
       style: IconButton.styleFrom(
         foregroundColor: colorScheme.onSurface,
         padding: const EdgeInsets.all(Spacing.iconButtonPadding),
+        // Ensure minimum 48×48 tap target per Material accessibility guidelines
+        minimumSize: const Size(48, 48),
       ),
     );
   }
@@ -633,6 +674,115 @@ class ThemeBuilder {
       shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: RadiusTokens.inputRadius),
       ),
+    );
+  }
+
+  /// Time Picker Theme (Material 3)
+  static TimePickerThemeData _buildTimePickerTheme(ColorScheme colorScheme) {
+    return TimePickerThemeData(
+      backgroundColor: colorScheme.surface,
+      dialBackgroundColor: colorScheme.surfaceContainerHighest,
+      dialHandColor: colorScheme.primary,
+      dialTextColor: colorScheme.onSurface,
+      hourMinuteColor: colorScheme.surfaceContainerHighest,
+      hourMinuteTextColor: colorScheme.onSurface,
+      dayPeriodColor: colorScheme.surfaceContainerHighest,
+      dayPeriodTextColor: colorScheme.onSurface,
+      shape: RoundedRectangleBorder(borderRadius: RadiusTokens.dialogRadius),
+      hourMinuteShape: RoundedRectangleBorder(
+        borderRadius: RadiusTokens.radiusMd,
+      ),
+    );
+  }
+
+  /// Date Picker Theme (Material 3)
+  static DatePickerThemeData _buildDatePickerTheme(ColorScheme colorScheme) {
+    return DatePickerThemeData(
+      backgroundColor: colorScheme.surface,
+      headerBackgroundColor: colorScheme.primary,
+      headerForegroundColor: colorScheme.onPrimary,
+      dayBackgroundColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return colorScheme.primary;
+        }
+        return null;
+      }),
+      dayForegroundColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return colorScheme.onPrimary;
+        }
+        return colorScheme.onSurface;
+      }),
+      todayBackgroundColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return colorScheme.primary;
+        }
+        return null;
+      }),
+      todayForegroundColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return colorScheme.onPrimary;
+        }
+        return colorScheme.primary;
+      }),
+      shape: RoundedRectangleBorder(borderRadius: RadiusTokens.dialogRadius),
+      elevation: ElevationTokens.dialog,
+    );
+  }
+
+  /// Dropdown Menu Theme (Material 3 [DropdownMenu] widget)
+  static DropdownMenuThemeData _buildDropdownMenuTheme(
+    ColorScheme colorScheme,
+  ) {
+    return DropdownMenuThemeData(
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surfaceContainerHighest,
+        border: OutlineInputBorder(
+          borderRadius: RadiusTokens.inputRadius,
+          borderSide: BorderSide(color: colorScheme.outline),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: RadiusTokens.inputRadius,
+          borderSide: BorderSide(color: colorScheme.outline),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: RadiusTokens.inputRadius,
+          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: Spacing.lg,
+          vertical: Spacing.sm,
+        ),
+      ),
+      menuStyle: MenuStyle(
+        backgroundColor: WidgetStateProperty.all(colorScheme.surface),
+        elevation: WidgetStateProperty.all(ElevationTokens.dropdown),
+        shape: WidgetStateProperty.all(
+          RoundedRectangleBorder(borderRadius: RadiusTokens.radiusMd),
+        ),
+      ),
+    );
+  }
+
+  /// Expansion Tile Theme
+  static ExpansionTileThemeData _buildExpansionTileTheme(
+    ColorScheme colorScheme,
+  ) {
+    return ExpansionTileThemeData(
+      backgroundColor: colorScheme.surface,
+      collapsedBackgroundColor: colorScheme.surface,
+      textColor: colorScheme.onSurface,
+      collapsedTextColor: colorScheme.onSurface,
+      iconColor: colorScheme.primary,
+      collapsedIconColor: colorScheme.onSurfaceVariant,
+      tilePadding: const EdgeInsets.symmetric(
+        horizontal: Spacing.lg,
+        vertical: Spacing.xs,
+      ),
+      childrenPadding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+      shape: const Border(),
+      collapsedShape: const Border(),
     );
   }
 }

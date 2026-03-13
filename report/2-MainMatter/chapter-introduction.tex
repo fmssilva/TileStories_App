@@ -1,0 +1,228 @@
+﻿%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% chapter-introduction.tex
+%% Grande Panorama de Lisboa --- AR Companion App
+%% Chapter 1: Introduction
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE chapter-introduction.tex}%
+
+\chapter{Introduction}
+\label{cha:introduction}
+
+% ===================================================================
+\section{Context}
+\label{sec:context}
+% ===================================================================
+
+% TODO (Francisco): Expand each bullet point into 2--3 sentences.
+% The goal of this section is to place the reader in the domain
+% before stating the problem. About 1 page.
+
+\begin{itemize}
+
+  \item \textbf{The Grande Panorama de Lisboa.}
+        Painted circa 1700 by Gabriel del Barco; 23 metres long; permanently
+        housed at the Museu Nacional do Azulejo (\gls{mnaz}), Lisbon.
+        % [TODO: add cite: Ayres de Carvalho / museum catalogue]
+        One of the most detailed surviving records of the pre-earthquake city.
+
+  \item \textbf{What it depicts.}
+        Approximately 14~km of the northern bank of the River Tagus as seen
+        from the south; 150+ identifiable buildings including churches,
+        royal palaces, fortifications, markets, and dockyards.
+
+  \item \textbf{The 1755 Lisbon earthquake.}
+        On 1~November 1755 an earthquake of estimated magnitude 8.5--9.0
+        destroyed approximately 85\% of Lisbon and killed tens of thousands.
+        % [CITE: Pereira, A.S. (2009). The opportunity of a disaster. JEH 69(2).]
+        The panorama thus captures a city that no longer exists:
+        it is a pre-disaster visual archive of exceptional significance.
+
+  \item \textbf{The museum visit today.}
+        Visitors stand in front of the 23-metre panel with no interactive tools.
+        Signage is limited to a few descriptive panels and a small map.
+        There is no way to identify individual buildings, no temporal context,
+        and no content personalisation for different audiences.
+
+  \item \textbf{\Gls{ar} in cultural heritage --- growing body of work.}
+        \Gls{ar} overlays digital content on the physical world in real time.
+        % [CITE: Milgram, P. & Kishino, F. (1994). IEICE Trans. E77-D(12):1321.]
+        A growing body of research demonstrates its value for museum experiences,
+        outdoor heritage sites, and historical visualisation.
+        % [CITE: Bekele et al. (2018). ACM JOCCH 11(2):7.]
+        Consumer \gls{ar} on smartphones (ARCore, ARKit) has matured
+        significantly since 2017, making museum-grade experiences feasible
+        without specialised hardware.
+
+  \item \textbf{FCT NOVA + MNAz institutional context.}
+        This project is developed under a FCT NOVA research collaboration
+        with the Museu Nacional do Azulejo (formal partnership in progress).
+        The museum setting provides access to real users, the physical artefact,
+        and an audience of 100{,}000+ annual visitors.
+        % [TODO: confirm annual visitor numbers with museum]
+
+\end{itemize}
+
+% -------------------------------------------------------------------
+% FIGURE: Photo of the Grande Panorama de Lisboa at MNAz showing the
+% full scale of the 23m panel and a typical visitor perspective.
+% [FIGURE PLACEHOLDER --- add file to 5-Figures/ and uncomment below]
+% -------------------------------------------------------------------
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\linewidth]{grande-panorama-full}
+%   \caption{The \emph{Grande Panorama de Lisboa} (c.\ 1700, Gabriel del Barco)
+%            at the Museu Nacional do Azulejo, Lisbon.
+%            The panel spans 23~metres and depicts over 150 historical buildings.}
+%   \label{fig:grande-panorama-full}
+% \end{figure}
+
+
+% ===================================================================
+\section{Motivation and Problem Definition}
+\label{sec:motivation}
+% ===================================================================
+
+% TODO (Francisco): 1--1.5 pages. Be concrete about each problem.
+% Use evidence (observation, visitor numbers, references) where possible.
+
+\begin{itemize}
+
+  \item \textbf{Problem 1 --- Information gap.}
+        Visitors cannot identify individual buildings without expert knowledge
+        in Lisbon's architectural history.
+        The level of historical detail embedded in the painting is largely
+        inaccessible to the general public.
+        % Anecdotal: visitors spend 2--3 minutes and move on (observation).
+        % [TODO: find a published statistic on average museum exhibit dwell time]
+
+  \item \textbf{Problem 2 --- Static experience.}
+        The panorama offers no interactive engagement;
+        it is a passive display in an age when visitors increasingly expect
+        digital layers of meaning.
+        % [CITE: Proctor, N. (2010). The museum is mobile. MW2010.]
+
+  \item \textbf{Problem 3 --- No temporal dimension.}
+        The painting depicts one moment in time (c.\ 1700);
+        visitors have no means to understand what happened after
+        (earthquake, Pombaline reconstruction, modern Lisbon).
+        The temporal dimension is precisely what makes the artefact historically
+        significant, yet it is invisible in the current display.
+
+  \item \textbf{Problem 4 --- Heterogeneous audience, homogeneous experience.}
+        Museum visitors range from primary-school children to architecture students,
+        from international tourists to academic historians.
+        A single static display satisfies none of these audiences optimally.
+        % [CITE: Falk, J.H. (2009). Identity and the Museum Visitor Experience.]
+
+  \item \textbf{Opportunity --- mature consumer \gls{ar}.}
+        ARCore (Android, 2017) and ARKit (iOS, 2017) have made on-device
+        image-recognition \gls{ar} available on hundreds of millions of smartphones,
+        with no additional hardware cost to the visitor.
+        % [CITE: Google ARCore docs; Apple ARKit docs]
+
+  \item \textbf{Opportunity --- unique academic context.}
+        The combination of a well-defined artefact (fixed, indoor, public),
+        a partner museum, and FCT NOVA's HCI research tradition provides an
+        unusually clear research testbed for studying \gls{ar}-mediated
+        museum engagement.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Goals and Research Questions}
+\label{sec:goals}
+% ===================================================================
+
+\paragraph{Main Goal.}
+Design, implement, and evaluate a mobile \gls{ar} application that enhances
+visitor engagement with the \emph{Grande Panorama de Lisboa} through
+interactive, personalised, and historically layered digital content,
+validated through real-world user studies conducted at the Museu Nacional
+do Azulejo.
+
+\paragraph{Research Questions.}
+
+\begin{description}
+  \item[RQ1] How can mobile \gls{ar} image tracking be applied reliably to
+        a large-scale (23~m) flat painting in a real museum environment,
+        accounting for variable lighting, viewing distances, and visitor
+        movement?
+
+  \item[RQ2] How does the introduction of \gls{ar}-enhanced interactive content
+        affect visitor engagement and dwell time compared to the baseline
+        (no app)?
+
+  \item[RQ3] What personalisation strategies (visitor profiles, adaptive content
+        depth, language) are most effective for the heterogeneous museum audience?
+
+  \item[RQ4] How can a four-epoch temporal visualisation layer help visitors
+        understand the historical significance of a pre-disaster cityscape?
+\end{description}
+
+\paragraph{Technical Objectives.}
+
+\begin{itemize}
+  \item Implement ARCore/ARKit image tracking of the full panorama from a
+        consumer smartphone at distances of 0.5--5~m.
+  \item Develop a \gls{poi} system for 30+ buildings at \gls{mvp}, scaling
+        to 100+ in later project phases.
+  \item Implement a four-epoch timeline slider with visual overlays indicating
+        pre-earthquake, earthquake, Pombaline, and modern-day states.
+  \item Implement visitor profile onboarding and adaptive content delivery.
+  \item Deploy on iOS (\(\geq\)14.0) and Android (ARCore-supported, API level
+        \(\geq\)24).
+\end{itemize}
+
+\paragraph{Evaluation Objectives.}
+
+\begin{itemize}
+  \item Conduct user studies with 50+ museum visitors (\gls{mvp} phase).
+  \item Collect quantitative metrics: dwell time, circuit completion rate,
+        \gls{poi} engagement rate, session length.
+  \item Collect qualitative feedback via semi-structured interviews and
+        standardised questionnaires.
+  \item Scale to 1{,}000+ validated visitor interactions in later phases.
+\end{itemize}
+
+
+% ===================================================================
+\section{Main Expected Contributions}
+\label{sec:contributions}
+% ===================================================================
+
+\begin{description}
+
+  \item[C1 --- AR tracking of large-scale flat art.]
+        A methodological contribution on how to achieve reliable multi-scale
+        image tracking (full 23~m panel to individual building level) on
+        consumer smartphones.
+        The approach has implications for other large-format artworks and
+        murals in museums worldwide.
+
+  \item[C2 --- Temporal visualisation framework.]
+        A reusable system for overlaying historical epoch data on a static
+        visual artefact.
+        The four-epoch model (pre-disaster / disaster / reconstruction / present)
+        is generalisable to other cultural heritage contexts where temporal
+        change is a central dimension.
+
+  \item[C3 --- Personalised museum companion architecture.]
+        A visitor profile system that adapts content depth, language register,
+        and circuit suggestions based on declared interests and education level.
+        The architecture is designed to be portable to other museum applications.
+
+  \item[C4 --- Empirical evaluation data.]
+        User study data from real museum visitors, contributing measurable
+        evidence on the impact of \gls{ar} companions on engagement,
+        comprehension, and satisfaction in the cultural heritage context.
+
+  \item[C5 --- Open artefact for the Portuguese museum sector.]
+        A publicly deployed mobile application (iOS App Store + Google Play)
+        that can serve as a reference implementation for other Portuguese
+        cultural institutions wishing to adopt \gls{ar} companion experiences.
+
+\end{description}
+

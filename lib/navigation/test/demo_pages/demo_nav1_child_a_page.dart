@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../design/design_system.dart';
-import '../../../i18n/extensions/context_extensions.dart';
-import '../../../i18n/models/translatable_string.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
-import '../../../navigation/navConfig/is_navigating_provider.dart';
+import '../../histConfig/is_navigating_provider.dart';
 
 /// @demo-page navigation-child
 /// @description Standalone route for Child A to test breadcrumbs
@@ -23,8 +23,6 @@ class DemoNav1ChildAPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    debugPrint('[NAV1] ChildA build');
-
     return LayoutManager(
       slots: LayoutPresets.defaultPageBrowser(
         context: context,
@@ -55,7 +53,6 @@ class DemoNav1ChildAPage extends ConsumerWidget {
             // Back button
             ElevatedButton.icon(
               onPressed: () {
-                debugPrint('[NAV1] ChildA back');
                 ref.read(isNavigatingProvider.notifier).set(true);
                 context.go('/demo-nav1');
               },

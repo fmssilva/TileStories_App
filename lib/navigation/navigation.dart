@@ -22,7 +22,7 @@ export 'histConfig/history_state.dart';
 // -------------------- Providers --------------------
 export 'widgets/hamburger/show_hamburger_provider.dart';
 export 'histConfig/history_provider.dart'; // navHistoryProvider, canGoBackProvider, canGoForwardProvider
-export 'histConfig/current_route_provider.dart'; // currentRouteProvider
+export 'navConfig/current_route_provider.dart'; // currentRouteProvider
 
 // -------------------- Config --------------------
 export 'navConfig/nav_config.dart';

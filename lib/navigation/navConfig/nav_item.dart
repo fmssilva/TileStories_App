@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../i18n/models/translatable_string.dart';
+import '../../utils/i18n/models/translatable_string.dart';
 
 // Freezed will generate immutable models with copyWith and equality
 part 'nav_item.freezed.dart';

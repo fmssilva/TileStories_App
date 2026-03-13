@@ -66,6 +66,32 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // Track Ctrl key state in a global flag so Flutter Dart code can read it.
+    // HardwareKeyboard.instance.logicalKeysPressed is NOT reliable on Chrome Web
+    // for Ctrl+Wheel events (wheel fires before keydown propagates to Flutter).
+    window._flutterCtrlDown = false;
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Control' || e.key === 'Meta') {
+        window._flutterCtrlDown = true;
+      }
+    });
+    window.addEventListener('keyup', function (e) {
+      if (e.key === 'Control' || e.key === 'Meta') {
+        window._flutterCtrlDown = false;
+      }
+    });
+    // Prevent the browser from handling Ctrl+Wheel (page zoom) and trackpad
+    // pinch-to-zoom (which Chrome also maps to Ctrl+Wheel). Flutter will handle
+    // these events via PointerScrollEvent instead.
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) {
+        // Also ensure our flag is set (belt+suspenders).
+        window._flutterCtrlDown = true;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 

@@ -1,17 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../theme_provider.dart';
-import '../../../i18n/extensions/context_extensions.dart';
-import '../../../i18n/models/translatable_string.dart';
+import '../../tokens/spacing_tokens.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/models/translatable_string.dart';
 
-/// A button to toggle between light and dark themes
+/// A button to toggle between light and dark themes.
 ///
-/// Shows sun icon for light mode, moon icon for dark mode
-/// Default is system preference, user can override by toggling
+/// **Light/dark toggle only.** If the user was on "system" mode, pressing
+/// this toggle switches to the opposite brightness of the current rendering —
+/// effectively exiting system mode. This is intentional: the toggle is a
+/// simple two-state control for users who want explicit control.
+///
+/// For full three-mode control (light / dark / system), use [ThemeSwitcherMenu].
+///
+/// Shows sun icon for light mode, moon icon for dark mode.
 ///
 /// Usage:
 /// ```dart
-/// AppBar(actions: [ThemeSwitcher()])
+/// AppBar(actions: [ThemeSwitcher()])        // simple toggle
+/// AppBar(actions: [ThemeSwitcherMenu()])   // full 3-mode menu
 /// ```
 class ThemeSwitcher extends ConsumerWidget {
   const ThemeSwitcher({super.key});
@@ -81,13 +89,16 @@ class ThemeSwitcherMenu extends ConsumerWidget {
         PopupMenuItem<ThemeMode>(
           value: ThemeMode.light,
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.light_mode),
-              const SizedBox(width: 12),
-              Text(ref.tr(t(pt: 'Tema Claro', en: 'Light Theme'))),
+              const SizedBox(width: Spacing.md),
+              Flexible(
+                child: Text(ref.tr(t(pt: 'Tema Claro', en: 'Light Theme'))),
+              ),
               if (themeMode == ThemeMode.light)
                 const Padding(
-                  padding: EdgeInsets.only(left: 8),
+                  padding: EdgeInsets.only(left: Spacing.sm),
                   child: Icon(Icons.check, size: 16),
                 ),
             ],
@@ -96,13 +107,16 @@ class ThemeSwitcherMenu extends ConsumerWidget {
         PopupMenuItem<ThemeMode>(
           value: ThemeMode.dark,
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.dark_mode),
-              const SizedBox(width: 12),
-              Text(ref.tr(t(pt: 'Tema Escuro', en: 'Dark Theme'))),
+              const SizedBox(width: Spacing.md),
+              Flexible(
+                child: Text(ref.tr(t(pt: 'Tema Escuro', en: 'Dark Theme'))),
+              ),
               if (themeMode == ThemeMode.dark)
                 const Padding(
-                  padding: EdgeInsets.only(left: 8),
+                  padding: EdgeInsets.only(left: Spacing.sm),
                   child: Icon(Icons.check, size: 16),
                 ),
             ],
@@ -111,13 +125,16 @@ class ThemeSwitcherMenu extends ConsumerWidget {
         PopupMenuItem<ThemeMode>(
           value: ThemeMode.system,
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.brightness_auto),
-              const SizedBox(width: 12),
-              Text(ref.tr(t(pt: 'Automático', en: 'Automatic'))),
+              const SizedBox(width: Spacing.md),
+              Flexible(
+                child: Text(ref.tr(t(pt: 'Automático', en: 'Automatic'))),
+              ),
               if (themeMode == ThemeMode.system)
                 const Padding(
-                  padding: EdgeInsets.only(left: 8),
+                  padding: EdgeInsets.only(left: Spacing.sm),
                   child: Icon(Icons.check, size: 16),
                 ),
             ],

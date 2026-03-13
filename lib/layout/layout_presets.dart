@@ -4,7 +4,7 @@ import 'layout_slots.dart';
 import 'platform_info.dart';
 import 'widgets/header.dart';
 import 'widgets/footer_app.dart';
-import 'widgets/fab_wraper.dart';
+import 'widgets/fab_wrapper.dart';
 
 /// Common layout presets for different page types.
 ///
@@ -53,10 +53,8 @@ class LayoutPresets {
   }) {
     // Wrap FAB in adaptive wrapper if provided
     final wrappedFab = fab != null
-        ? FabWraperAdaptative(mode: fabMode, child: fab)
+        ? FabWrapperAdaptive(mode: fabMode, child: fab)
         : null;
-
-    // Choose header or footer based on platform
     if (PlatformInfo.isApp(context)) {
       // Mobile app: Use bottom navigation
       return LayoutSlots(
@@ -86,7 +84,7 @@ class LayoutPresets {
     bool scrollable = false,
   }) {
     final wrappedFab = fab != null
-        ? FabWraperAdaptative(mode: fabMode, child: fab)
+        ? FabWrapperAdaptive(mode: fabMode, child: fab)
         : null;
 
     return LayoutSlots(
@@ -112,7 +110,7 @@ class LayoutPresets {
     FabMode fabMode = FabMode.adaptive,
   }) {
     final wrappedFab = fab != null
-        ? FabWraperAdaptative(mode: fabMode, child: fab)
+        ? FabWrapperAdaptive(mode: fabMode, child: fab)
         : null;
 
     return LayoutSlots(
@@ -141,7 +139,7 @@ class LayoutPresets {
     FabMode fabMode = FabMode.adaptive,
   }) {
     final wrappedFab = fab != null
-        ? FabWraperAdaptative(mode: fabMode, child: fab)
+        ? FabWrapperAdaptive(mode: fabMode, child: fab)
         : null;
 
     return LayoutSlots(

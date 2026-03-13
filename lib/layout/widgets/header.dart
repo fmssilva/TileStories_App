@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/design_system.dart';
-import '../../design/branding/app_logo.dart';
-import '../../design/branding/app_name.dart';
 import '../../navigation/navigation.dart';
-import '../../navigation/navConfig/is_navigating_provider.dart';
+import '../../navigation/histConfig/is_navigating_provider.dart';
 import 'icons_group.dart';
 
 /// @index-widget layout-header
@@ -62,94 +60,62 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Use LayoutBuilder to get available width
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final totalWidth = constraints.maxWidth;
+    return Container(
+      height: 64.0,
+      decoration: BoxDecoration(
+        color: context.surface,
+        border: Border(
+          bottom: BorderSide(color: context.goldBorder, width: 1.0),
+        ),
+      ),
+      child: Row(
+        children: [
+          // Left side: Logo + Name + History Navigation
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppLogo(
+                  size: 48.0,
+                  onTap: () {
+                    ref.read(isNavigatingProvider.notifier).set(true);
+                    context.go('/');
+                  },
+                ),
+                const SizedBox(width: Spacing.sm), // 8px
+                AppName(
+                  style: Theme.of(context).textTheme.titleLarge,
+                  onTap: () {
+                    ref.read(isNavigatingProvider.notifier).set(true);
+                    context.go('/');
+                  },
+                ),
+                const SizedBox(width: Spacing.md), // 16px
+                // History Navigation Buttons
+                _buildHistoryButtons(ref, context),
+              ],
+            ),
+          ),
 
-        // Fixed element widths (approximate)
-        const logoWidth = 48.0;
-        const nameWidth = 150.0; // Estimated
-        const iconsWidth =
-            160.0; // Reserve space for Language + Theme + Hamburger (3 icons + spacing)
-        const rightPadding = Spacing.md; // 16px
-        const minSpacerWidth = Spacing.md; // 16px each
-
-        // Calculate available width for tabs
-        // Leave room for 2 spacers at minimum
-        final fixedWidth =
-            logoWidth +
-            nameWidth +
-            iconsWidth +
-            rightPadding +
-            (minSpacerWidth * 2);
-        final availableForTabs = (totalWidth - fixedWidth).clamp(
-          200.0,
-          double.infinity,
-        );
-
-        return Container(
-          height: 64.0,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surface,
-            border: Border(
-              bottom: BorderSide(
-                color: Theme.of(context).dividerColor,
-                width: 1.0,
+          // Center: Navigation Tabs (flex — takes all remaining space between left and right)
+          Expanded(
+            child: Center(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return NavTabsRow(availableWidth: constraints.maxWidth);
+                },
               ),
             ),
           ),
-          child: Row(
-            children: [
-              // Left side: Logo + Name + History Navigation
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Spacing.md),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppLogo(
-                      size: 48.0,
-                      onTap: () {
-                        ref.read(isNavigatingProvider.notifier).set(true);
-                        context.go('/');
-                      },
-                    ),
-                    const SizedBox(width: Spacing.sm), // 8px
-                    AppName(
-                      style: Theme.of(context).textTheme.titleLarge,
-                      onTap: () {
-                        ref.read(isNavigatingProvider.notifier).set(true);
-                        context.go('/');
-                      },
-                    ),
-                    const SizedBox(width: Spacing.md), // 16px
-                    // History Navigation Buttons
-                    _buildHistoryButtons(ref, context),
-                  ],
-                ),
-              ),
 
-              // Spacer 1 (flexible)
-              const Spacer(),
-
-              // Center: Navigation Tabs (with calculated width)
-              SizedBox(
-                width: availableForTabs,
-                child: NavTabsRow(availableWidth: availableForTabs),
-              ),
-
-              // Spacer 2 (flexible)
-              const Spacer(),
-
-              // Right side: Icons (Language, Theme, Hamburger)
-              const Padding(
-                padding: EdgeInsets.only(right: Spacing.md),
-                child: IconsGroup(),
-              ),
-            ],
+          // Right side: Icons (Language, Theme, Hamburger)
+          const Padding(
+            padding: EdgeInsets.only(right: Spacing.md),
+            child: IconsGroup(),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
@@ -163,7 +129,7 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).dividerColor, width: 1.0),
+        border: Border.all(color: context.goldBorder, width: 1.0),
         borderRadius: BorderRadius.circular(8.0),
       ),
       child: Row(
@@ -174,7 +140,6 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.arrow_back, size: 20),
             onPressed: canGoBack && backPath != null
                 ? () {
-                    debugPrint('[NAV] UNDO back to $backPath');
                     // No extra flag → redirect detects UNDO and calls undoRedo()
                     context.go(backPath);
                   }
@@ -185,17 +150,12 @@ class Header extends ConsumerWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.all(8.0),
           ),
           // Divider
-          Container(
-            width: 1,
-            height: 24,
-            color: Theme.of(context).dividerColor,
-          ),
+          Container(width: 1, height: 24, color: context.goldBorder),
           // REDO Button (Forward)
           IconButton(
             icon: const Icon(Icons.arrow_forward, size: 20),
             onPressed: canGoForward && forwardPath != null
                 ? () {
-                    debugPrint('[NAV] REDO forward to $forwardPath');
                     // No extra flag → redirect detects REDO and calls undoRedo()
                     context.go(forwardPath);
                   }

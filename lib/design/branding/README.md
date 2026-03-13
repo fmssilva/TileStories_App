@@ -58,17 +58,22 @@ AppBrand(onTap: () => context.go('/'))
 
 ## Usage
 
-Import the barrel file:
+Use the central design system import (recommended):
 ```dart
-import 'package:grande_panorama_ar/domains/branding/branding.dart';
+import 'package:grande_panorama_ar/design/design_system.dart';
+```
+
+Or import the branding barrel directly:
+```dart
+import 'package:grande_panorama_ar/design/branding/branding.dart';
 ```
 
 ## Design System Integration
 
-- **Colors**: Uses `AppColorSchemes.brandBlue` and `AppColorSchemes.brandGold`
+- **Colors**: Uses `colorScheme.primary` (Deep Blue) and `colorScheme.tertiary` (Gold) — theme-aware, dark mode correct
 - **Logo**: Loads from `assets/branding/Logo.png`
 - **Typography**: Respects theme text styles
-- **Accessibility**: Includes semantic labels
+- **Accessibility**: Includes `Semantics(button: true)` when `onTap` is provided
 
 ## Examples
 

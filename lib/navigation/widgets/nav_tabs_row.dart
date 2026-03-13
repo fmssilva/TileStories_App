@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../design/design_system.dart';
-import '../../i18n/extensions/context_extensions.dart';
+import '../../utils/i18n/extensions/context_extensions.dart';
 import '../navConfig/nav_config.dart';
 import '../navConfig/nav_item.dart';
-import '../navConfig/is_navigating_provider.dart';
-import '../histConfig/current_route_provider.dart';
+import '../histConfig/is_navigating_provider.dart';
+import '../navConfig/current_route_provider.dart';
 import 'hamburger/show_hamburger_provider.dart';
 import 'hamburger/base_accordion.dart';
 
@@ -181,10 +181,7 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
         decoration: BoxDecoration(
           color: context.surface,
           border: Border(
-            bottom: BorderSide(
-              color: context.outline.withValues(alpha: 0.2),
-              width: 1,
-            ),
+            bottom: BorderSide(color: context.goldBorder, width: 1),
           ),
         ),
         child: Row(
@@ -300,10 +297,12 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
     )..layout();
 
     // Base width: text + padding + chevron (if has children) + margin
-    double width = textPainter.width + (tabPadding * 2);
+    // tabPadding * 2 = the Container's horizontal padding (12px each side)
+    // Spacing.xs * 2 = the outer Padding widget's horizontal padding (4px each side)
+    double width = textPainter.width + (tabPadding * 2) + (Spacing.xs * 2);
 
     if (hasChildren) {
-      width += 20; // Chevron icon
+      width += 4 + 18; // SizedBox(width: Spacing.xs) + Icon(size: 18)
     }
 
     width += Spacing.sm; // Add spacing between tabs
@@ -350,19 +349,12 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
                 vertical: Spacing.sm,
               ),
               decoration: BoxDecoration(
-                color: isActive
-                    ? BrandColors.deepBlue500.withValues(alpha: 0.1)
-                    : Colors.transparent,
+                color: isActive ? context.goldDim : Colors.transparent,
                 borderRadius: RadiusTokens.radiusSm,
                 border: isFocused
-                    ? Border.all(color: BrandColors.deepBlue500, width: 2)
+                    ? Border.all(color: context.gold, width: 2)
                     : isActive
-                    ? const Border(
-                        bottom: BorderSide(
-                          color: BrandColors.deepBlue500,
-                          width: 2,
-                        ),
-                      )
+                    ? Border(bottom: BorderSide(color: context.gold, width: 2))
                     : null,
               ),
               child: Row(
@@ -372,9 +364,7 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
                     label,
                     style: context.bodyMedium.copyWith(
                       fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
-                      color: isActive
-                          ? BrandColors.deepBlue500
-                          : context.onSurface,
+                      color: isActive ? context.gold : context.muted,
                     ),
                   ),
                   if (hasChildren) ...[
@@ -382,9 +372,7 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
                     Icon(
                       Icons.arrow_drop_down,
                       size: 18,
-                      color: isActive
-                          ? BrandColors.deepBlue500
-                          : context.onSurface.withValues(alpha: 0.6),
+                      color: isActive ? context.gold : context.muted,
                     ),
                   ],
                 ],
@@ -469,10 +457,7 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
               decoration: isFocused
                   ? BoxDecoration(
                       borderRadius: RadiusTokens.radiusSm,
-                      border: Border.all(
-                        color: BrandColors.deepBlue500,
-                        width: 2,
-                      ),
+                      border: Border.all(color: context.gold, width: 2),
                     )
                   : null,
               child: Row(
@@ -482,14 +467,11 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
                     'More',
                     style: context.bodyMedium.copyWith(
                       fontWeight: FontWeight.w500,
+                      color: context.muted,
                     ),
                   ),
                   const SizedBox(width: Spacing.xs),
-                  Icon(
-                    Icons.more_horiz,
-                    size: 18,
-                    color: context.onSurface.withValues(alpha: 0.6),
-                  ),
+                  Icon(Icons.more_horiz, size: 18, color: context.muted),
                 ],
               ),
             ),
@@ -563,10 +545,7 @@ class _NavTabsRowState extends ConsumerState<NavTabsRow> {
                 decoration: BoxDecoration(
                   color: context.surface,
                   borderRadius: RadiusTokens.radiusMd,
-                  border: Border.all(
-                    color: context.outline.withValues(alpha: 0.2),
-                    width: 1,
-                  ),
+                  border: Border.all(color: context.goldBorder, width: 1),
                 ),
                 child: SingleChildScrollView(
                   child: BaseAccordion(

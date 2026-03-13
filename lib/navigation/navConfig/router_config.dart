@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'nav_item.dart';
 import 'nav_config.dart';
-import 'is_navigating_provider.dart';
+import '../histConfig/is_navigating_provider.dart';
 import '../../components/feedback/error_page.dart';
 import '../histConfig/route_observer.dart';
 import '../histConfig/history_provider.dart';
-import '../histConfig/current_route_provider.dart';
+import 'current_route_provider.dart';
+import '../transitions/luxury_page_transition.dart';
+import '../../utils/focus/safe_reading_order_policy.dart';
 
 /// ROUTER CONFIGURATION
 ///
@@ -29,15 +31,21 @@ GoRouter createRouter(WidgetRef ref) {
     // NAVIGATION HISTORY HOOK via redirect
     // ─────────────────────────────────────────────────────────────────────
     //
-    // redirect fires BEFORE every navigation and receives GoRouterState,
-    // which includes the [extra] object passed by nav widgets:
-    //   context.go(path, extra: {'isNavigating': true})
+    // WHY redirect and not a NavigatorObserver?
+    // NavigatorObserver has no access to Riverpod providers or to the
+    // isNavigatingProvider flag — it can only see route names, not intent.
+    // redirect fires before every navigation and has full access to [ref].
     //
-    // - extra['isNavigating'] == true  →  user clicked a link  →  push()
-    // - extra missing / false          →  browser back/forward  →  undoRedo()
+    // HOW IT WORKS:
+    // 1. Nav widgets (tabs, hamburger, back/forward buttons) set
+    //    isNavigatingProvider = true immediately before calling context.go().
+    // 2. Browser BACK/FORWARD never sets the flag — it arrives as false.
+    // 3. redirect reads + consumes the flag (atomically resets to false).
+    // 4. true  → user clicked a link        → push() adds a new history entry
+    // 5. false → browser back/forward        → undoRedo() moves the index
     //
     // We always return null (no actual redirect), using this purely as an
-    // observer hook that has access to both [extra] and Riverpod [ref].
+    // observer hook that has access to both the flag and Riverpod [ref].
     //
     // TIMING NOTE: go_router fires redirect during its route-resolution phase,
     // which may overlap with Flutter's build cycle on the initial load.
@@ -45,10 +53,11 @@ GoRouter createRouter(WidgetRef ref) {
     // We defer the mutation with addPostFrameCallback so it always fires after
     // the current frame is committed — safe for both initial and subsequent navs.
     //
-    // SCROLL RESTORATION COMPATIBILITY: LayoutManager.initState() reads scroll
-    // positions via getScrollPositions(). Since this fires in the same build
-    // frame as redirect (BEFORE the postFrameCallback runs), LayoutManager uses
-    // didChangeDependencies + addPostFrameCallback to apply scroll restoration
+    // SCROLL/PAGESTATE RESTORATION COMPATIBILITY:
+    // LayoutManager.initState() reads scroll/pageState via getScrollPositions()
+    // and getPageState(). Since these fire in the same build frame as redirect
+    // (BEFORE the postFrameCallback runs), LayoutManager also uses
+    // didChangeDependencies + addPostFrameCallback to apply restoration
     // AFTER history has been updated.
     redirect: (context, state) {
       final path = state.uri.toString();
@@ -59,25 +68,15 @@ GoRouter createRouter(WidgetRef ref) {
       // We consume (read + reset to false) atomically to prevent stale state.
       final isNavigating = ref.read(isNavigatingProvider.notifier).consume();
 
-      // Sync log: fires immediately when router resolves the route (before pfcb)
-      debugPrint('[NAV] redirect path=$path isNavigating=$isNavigating');
-
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final historyNotifier = ref.read(navHistoryProvider.notifier);
         final historyState = ref.read(navHistoryProvider);
 
         if (historyState.currentIndex < 0) {
-          debugPrint('[NAV] INIT $path');
           historyNotifier.push(path);
         } else if (isNavigating) {
-          debugPrint(
-            '[NAV] PUSH $path [from idx=${historyState.currentIndex}]',
-          );
           historyNotifier.push(path);
         } else {
-          debugPrint(
-            '[NAV] BACK $path [from idx=${historyState.currentIndex}] prev=${historyState.previous?.path} next=${historyState.next?.path}',
-          );
           historyNotifier.undoRedo(path);
         }
       });
@@ -102,9 +101,27 @@ GoRouter createRouter(WidgetRef ref) {
     // ─────────────────────────────────────────────────────────────────────
     // ROUTES
     // ─────────────────────────────────────────────────────────────────────
+    //
+    // ShellRoute wraps all routes in a common shell. The builder here wraps
+    // the child in a FocusTraversalGroup(policy: SafeReadingOrderPolicy())
+    // to cover the inner Navigator/Overlay that ShellRoute creates.
+    //
+    // WHY THIS IS NEEDED:
+    //   Flutter's _sortAllDescendants picks the policy from the NEAREST
+    //   FocusTraversalGroup in each node's ancestor chain.  ShellRoute
+    //   creates its own inner Navigator/Overlay which internally gets a
+    //   FocusTraversalGroup with the DEFAULT ReadingOrderTraversalPolicy.
+    //   That default policy's sortDescendants accesses node.rect →
+    //   semanticBounds → RenderBox.hasSize, which asserts on the first
+    //   frame before the theater is laid out, crashing with:
+    //     "RenderBox was not laid out: _RenderTheater NEEDS-LAYOUT"
+    //
+    //   Wrapping child here ensures all routes inside ShellRoute inherit
+    //   SafeReadingOrderPolicy instead of the default unguarded one.
     routes: [
       ShellRoute(
-        builder: (context, state, child) => child,
+        builder: (context, state, child) =>
+            FocusTraversalGroup(policy: SafeReadingOrderPolicy(), child: child),
         routes: _generateGoRoutes(navigationConfig),
       ),
     ],
@@ -113,7 +130,6 @@ GoRouter createRouter(WidgetRef ref) {
     // ERROR PAGE — shown when user navigates to an unknown route
     // ─────────────────────────────────────────────────────────────────────
     errorBuilder: (context, state) {
-      debugPrint('[NAV] ERROR path=${state.uri} error=${state.error}');
       return ErrorPage(
         error: state.error.toString(),
         path: state.uri.toString(),
@@ -142,10 +158,10 @@ List<GoRoute> _generateGoRoutes(
 
     return GoRoute(
       path: relativePath,
-      builder: (context, state) {
-        debugPrint('[NAV] route=${item.path}');
-        return item.builder(context);
-      },
+      pageBuilder: (context, state) => LuxuryPageTransition.buildPage(
+        key: state.pageKey,
+        child: item.builder(context),
+      ),
       routes: item.children.isNotEmpty
           ? _generateGoRoutes(item.children, parentPath: item.path)
           : [],

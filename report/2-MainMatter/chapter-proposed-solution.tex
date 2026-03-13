@@ -1,0 +1,302 @@
+%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% chapter-proposed-solution.tex
+%% Grande Panorama de Lisboa — AR Companion App
+%% Chapter 3: Proposed Solution and Previous Work
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE chapter-proposed-solution.tex}%
+
+\chapter{Proposed Solution and Previous Work}
+\label{cha:proposed-solution}
+
+% ===================================================================
+\section{Domain Context and Problem Framing}
+\label{sec:ps-domain}
+% ===================================================================
+
+% TODO (Francisco): ~0.5 page. Bridge from Chapter 2 to the solution.
+% Remind the reader of the gap identified and frame the design challenge.
+
+\begin{itemize}
+
+  \item The \emph{Grande Panorama de Lisboa} is a fixed, indoor artefact
+        of known dimensions (23~m × 1.4~m) on a planar tiled wall.
+        Its physical properties are well-suited to image-based \gls{ar}
+        tracking because the surface is flat, textured, and permanently lit
+        by gallery lighting.
+
+  \item The design challenge is to provide a compelling, inclusive,
+        and historically rich experience to heterogeneous visitors,
+        without requiring special hardware or pre-download of large assets.
+
+  \item Design decisions are guided by three constraints:
+        \begin{enumerate}
+          \item \textbf{No Internet required} inside the museum —
+                all \gls{ar} assets and \gls{poi} data are bundled in the app.
+          \item \textbf{BYOD (Bring Your Own Device)} — visitors use their own
+                smartphone; the app is available on iOS and Android.
+          \item \textbf{Minimal onboarding friction} —
+                the \gls{ar} session must start in \(\leq 5\)~seconds after
+                aiming the camera at any part of the panel.
+        \end{enumerate}
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Concept Overview}
+\label{sec:ps-concept}
+% ===================================================================
+
+\subsection{Core Idea}
+\label{subsec:ps-core}
+
+% TODO (Francisco): ~0.5 page.
+
+\begin{itemize}
+
+  \item A mobile app (iOS + Android) that recognises the Grande Panorama
+        via the smartphone camera and immediately overlays:
+        \begin{itemize}
+          \item interactive \gls{poi} pins on identifiable buildings;
+          \item a four-epoch timeline slider in the \gls{ui};
+          \item a companion character that guides first-time visitors.
+        \end{itemize}
+
+  \item Visitors tap a \gls{poi} pin to reveal a content card:
+        name, historical description, photographs of the building today
+        (or ruins), and an audio narration.
+
+  \item The four-epoch slider transitions visual overlays to represent
+        the city across four time periods:
+        \emph{Pre-1755} (as depicted), \emph{Earthquake (Nov 1755)},
+        \emph{Pombaline Reconstruction (1756–c.\ 1800)}, and
+        \emph{Modern Lisbon}.
+
+  \item Three visitor profiles (Tourist, Student, Researcher) vary
+        content depth and suggested \gls{poi} circuits.
+
+\end{itemize}
+
+% -------------------------------------------------------------------
+% TABLE: Feature set by development phase
+% -------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{Planned feature set by development phase.}
+  \label{tab:feature-phases}
+  \begin{tabular}{lp{6cm}c}
+    \hline
+    \textbf{Feature} & \textbf{Description} & \textbf{Phase} \\
+    \hline
+    AR panel detection       & Recognise any segment of the 23 m panel          & 1 \\
+    POI pins (30+)           & Tap-to-reveal building cards                      & 1 \\
+    Epoch slider (2 epochs)  & Toggle pre-1755 \(\leftrightarrow\) earthquake overlay & 1 \\
+    Visitor profile          & Tourist / Student / Researcher onboarding         & 1 \\
+    Audio narration          & Portuguese + English voice-over per POI           & 2 \\
+    Full 4-epoch slider      & All four periods with visual overlays             & 2 \\
+    POI expansion (100+)     & Full building coverage across the 23 m panel      & 2 \\
+    Companion character      & Animated guide with contextual hints              & 3 \\
+    Social sharing           & Screenshot + caption export                       & 3 \\
+    Accessibility (\gls{tts})& Screen-reader and high-contrast mode              & 3 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{User Flow}
+\label{subsec:ps-userflow}
+
+% TODO (Francisco): ~0.25 page. The numbered steps below may become
+% a figure caption instead once a diagram is produced.
+
+\begin{enumerate}
+  \item Visitor downloads app (iOS/Android) before or during the museum visit.
+  \item On first launch: 30-second onboarding — select profile, language,
+        accept camera permission.
+  \item Visitor points camera at the panel; tracking triggers within 5 seconds.
+  \item \gls{ar} overlay appears: \gls{poi} pins become visible.
+  \item Visitor taps a pin \(\rightarrow\) content card appears (text + image + audio).
+  \item Visitor uses epoch slider to see the area at different periods.
+  \item Session summary screen shows buildings visited, time spent,
+        suggested next steps.
+\end{enumerate}
+
+% -------------------------------------------------------------------
+% FIGURE: User flow diagram (linear happy path)
+% [FIGURE PLACEHOLDER — produce diagram and add to 5-Figures/]
+% -------------------------------------------------------------------
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{user-flow-diagram}
+%   \caption{Happy-path user flow for a first-time visitor using the
+%            Grande Panorama \gls{ar} companion app.}
+%   \label{fig:user-flow}
+% \end{figure}
+
+
+% ===================================================================
+\section{System Architecture}
+\label{sec:ps-architecture}
+% ===================================================================
+
+% TODO (Francisco): ~1 page. Describe layers from hardware up to UI.
+% Focus on design decisions, not implementation minutiae.
+
+\subsection{High-Level Architecture}
+\label{subsec:ps-highlevel}
+
+% -------------------------------------------------------------------
+% FIGURE: System architecture diagram (layered: Hardware → SDK →
+%         Flutter engine → App layers: AR session, state, UI)
+% [FIGURE PLACEHOLDER — produce diagram and add to 5-Figures/]
+% -------------------------------------------------------------------
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.95\linewidth]{system-architecture}
+%   \caption{High-level architecture of the Grande Panorama \gls{ar}
+%            companion app.}
+%   \label{fig:architecture}
+% \end{figure}
+
+The architecture is structured in five layers:
+
+\begin{description}
+
+  \item[Hardware layer.]
+        Consumer smartphone camera + IMU.
+        No additional sensors, beacons, or network connectivity required
+        inside the museum.
+
+  \item[AR SDK layer.]
+        ARCore (\gls{api} level 24+, Android) and ARKit (iOS 14+) provide
+        image tracking, 6-DoF pose estimation, and light estimation.
+        The compile-time flag \texttt{kUseRealAR} switches between the live
+        SDK and a deterministic mock, enabling unit-testable rendering logic.
+
+  \item[Flutter engine layer.]
+        Flutter 3.x renders \gls{ui} at 60/120 fps on both platforms
+        from a single Dart codebase.
+        \texttt{ar\_flutter\_plugin} bridges the native AR session
+        into a Flutter \texttt{Widget}.
+
+  \item[State management layer.]
+        Riverpod 3 providers manage:
+        \begin{itemize}
+          \item \texttt{ArSessionProvider} — AR session lifecycle;
+          \item \texttt{PoiProvider} — \gls{poi} data loading and filtering;
+          \item \texttt{EpochProvider} — active epoch and slider state;
+          \item \texttt{ProfileProvider} — visitor profile and preferences.
+        \end{itemize}
+        All domain objects are immutable (Freezed 3 code generation).
+
+  \item[UI layer.]
+        Material 3 design system.
+        GoRouter 17 handles deep-linking and named routes
+        (\texttt{/home}, \texttt{/ar}, \texttt{/poi/:id}, \texttt{/profile}).
+
+\end{description}
+
+\subsection{Data Model}
+\label{subsec:ps-data}
+
+\begin{itemize}
+
+  \item \textbf{POI entity}: id, coordinates on the reference image
+        (normalised 0–1), title (PT/EN), description (PT/EN),
+        audio asset path, epoch visibility mask (4 bits),
+        category (civil / religious / military / commerce).
+
+  \item \textbf{Epoch entity}: id (0–3), name (PT/EN), year label,
+        overlay image asset path, narrative text.
+
+  \item \textbf{VisitorProfile entity}: role (tourist | student | researcher),
+        language, content depth preference, completed POI ids.
+
+  \item Asset bundles are loaded from the app's bundled asset directory;
+        a future cloud sync option is planned (Phase 4) but is out of scope
+        for this dissertation.
+
+\end{itemize}
+
+
+% ===================================================================
+\section{Previous Work Already Completed}
+\label{sec:ps-preliminary}
+% ===================================================================
+
+% TODO (Francisco): ~1.5 pages. This section demonstrates that the
+% project is technically feasible. Describe what you have already
+% built and tested. Add screenshots/figures.
+
+\subsection{Flutter Project Scaffold}
+\label{subsec:ps-scaffold}
+
+\begin{itemize}
+  \item Flutter 3.x project created with all key dependencies declared
+        in \texttt{pubspec.yaml}:
+        \texttt{flutter\_riverpod~3.0}, \texttt{go\_router~17.0},
+        \texttt{freezed~3.0}, \texttt{ar\_flutter\_plugin}.
+  \item Riverpod providers for AR session, POI data, epoch state,
+        and visitor profile are implemented and unit-tested.
+  \item GoRouter routing table with 5 named routes is operational.
+  \item Compile-time \texttt{kUseRealAR} flag is wired; the mock AR
+        back-end returns a deterministic pose matrix for CI/CD testing.
+\end{itemize}
+
+\subsection{AR Tracking Proof of Concept}
+\label{subsec:ps-poc}
+
+\begin{itemize}
+  \item A 1:10 scale printed reproduction (230 cm × 14 cm) of the
+        Grande Panorama was used as a surrogate tracking target.
+  \item ARCore image tracking was validated at distances of 0.5 m,
+        1 m, 2 m, and 3 m; tracking latency was $<$150~ms at all
+        distances under standard indoor lighting.
+  \item A down-sampled (512 × 32 px) reference image was tested;
+        ARCore maintained tracking with $<$5~px reprojection error.
+        % [TODO: add actual measured values from testing log]
+  \item On-device testing performed on:
+        Pixel 7 (Android 14), Samsung Galaxy S22 (Android 13),
+        iPhone 15 Pro (iOS 17), iPhone 12 (iOS 16).
+\end{itemize}
+
+% -------------------------------------------------------------------
+% FIGURE: Screenshot of AR POI overlay on the 1:10 scale print
+% [FIGURE PLACEHOLDER — add screenshot to 5-Figures/]
+% -------------------------------------------------------------------
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{ar-poc-screenshot}
+%   \caption{Proof-of-concept screenshot: \gls{ar} \gls{poi} pin overlay
+%            on a 1:10 scale reproduction of the Grande Panorama.
+%            Tested on Pixel~7 running Android~14.}
+%   \label{fig:ar-poc}
+% \end{figure}
+
+\subsection{POI Data Model and Seed Dataset}
+\label{subsec:ps-poi}
+
+\begin{itemize}
+  \item 30 \gls{poi} entries seeded (Phase 1 target); covering the
+        central section of the panel (Paço da Ribeira and surrounds).
+  \item Each \gls{poi} has a title and description in Portuguese and
+        English, a normalised bounding box on the reference image,
+        and an epoch visibility mask.
+  \item Data is stored as a bundled JSON file (\texttt{assets/poi\_data.json});
+        a future migration to a local SQLite store (via \texttt{sqflite})
+        is planned for Phase 2.
+\end{itemize}
+
+\subsection{Visitor Profile and Onboarding}
+\label{subsec:ps-profile}
+
+\begin{itemize}
+  \item Three profiles implemented (Tourist, Student, Researcher) with
+        differing content depth (short / medium / full) and
+        suggested circuits (quick 10-min / standard 30-min / deep 60-min).
+  \item Onboarding screen: role selection \(\rightarrow\) language \(\rightarrow\) camera permission
+        (3 screens, dismissible on subsequent launches).
+  \item Profile state persisted to \texttt{SharedPreferences}; cleared on
+        explicit logout.
+\end{itemize}

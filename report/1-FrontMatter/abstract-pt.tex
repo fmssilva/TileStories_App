@@ -1,0 +1,56 @@
+%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% abstract-pt.tex
+%% NOVA thesis document file
+%%
+%% Abstract in Portuguese
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\cs_if_exist:NT \TitleOnHeader
+  { \TitleOnHeader }
+\ExplSyntaxOff
+
+\typeout{NT FILE abstract-pt.tex}%
+
+% -----------------------------------------------------------------------
+% TODO (Francisco): Escrever o resumo final em português aqui.
+% Os bullet-points são os pontos chave (máx ~250 palavras / 1 página).
+%
+% CONTEXTO: Grande Panorama de Lisboa (c. 1700, 23m, Museu Nacional do Azulejo)
+% PROBLEMA: Visitantes sem ferramentas interativas para explorar os 150+ edifícios
+% SOLUÇÃO:  App móvel AR (iOS + Android) com marcadores, timeline 4 épocas,
+%           perfis de visitante, guia áudio, circuitos temáticos, gamificação
+% CONTRIBUIÇÕES: metodologia AR para pinturas de grande escala, framework de
+%           visualização temporal, companion personalizado, dados de avaliação
+% -----------------------------------------------------------------------
+
+O \emph{Grande Panorama de Lisboa} (c.\ 1700, Gabriel del Barco) é uma pintura
+de 23 metros exposta no Museu Nacional do Azulejo que retrata a frente ribeirinha
+de Lisboa anterior ao terramoto de 1755.
+Apesar do seu extraordinário valor histórico, os visitantes não dispõem actualmente
+de meios interactivos para identificar, explorar ou contextualizar os 150+ edifícios
+representados no painel.
+
+Este plano de dissertação propõe uma aplicação móvel de \gls{ar} para iOS e Android
+que visa colmatar esta lacuna.
+A aplicação utiliza rastreamento de imagem no dispositivo (ARCore/ARKit) para sobrepor
+marcadores interactivos directamente sobre o painel físico, permitindo ao visitante
+tocar num edifício e aceder a informação histórica, imagens e ligações ao mapa actual.
+Um selector de quatro épocas históricas permite visualizar como a cidade representada
+evoluiu desde o período pré-terramoto, passando pela reconstrução pombalina, até aos
+dias de hoje.
+Os perfis de visitante suportam personalização de conteúdo em função de interesses e
+nível de escolaridade.
+Fases posteriores introduzem narração áudio, circuitos temáticos, gamificação,
+simulação do terramoto de 1755 e um guia conversacional com \gls{ai}.
+
+As principais contribuições científicas são:
+(i)~uma metodologia para rastreamento \gls{ar} fiável de uma pintura de grande escala
+em smartphones de consumo;
+(ii)~um framework de visualização temporal reutilizável em contextos de património cultural;
+(iii)~uma arquitectura de companion de museu personalizado;
+e (iv)~dados empíricos de estudos com visitantes reais do museu.
+
+\keywords{Realidade Aumentada, Património Cultural, Experiência em Museu, Aplicações Móveis,
+Visualização Histórica, Lisboa, Grande Panorama de Lisboa}

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../tokens/breakpoints.dart';
 import '../tokens/spacing_tokens.dart';
+import '../tokens/radius_tokens.dart';
 import '../tokens/semantic/semantic_colors.dart';
+import '../layout/responsive_padding.dart';
 
 /// Extensions on BuildContext for convenient theme access
 ///
@@ -119,52 +121,124 @@ extension ThemeExtensions on BuildContext {
   /// Text color on info backgrounds
   Color get onInfo => semanticColors.onInfo;
 
+  // ==================== LUXURY GOLD SHORTCUTS ====================
+  // Stone & Gold Luxury redesign — context-aware gold palette shortcuts.
+  // Always resolve via isDarkMode (existing getter) — never hardcode hex.
+
+  /// Primary gold color — resolves to gold500 (dark) or gold700 (light)
+  /// Use for: active tab labels, section headings, CTA text, icons
+  Color get gold => colors.primary;
+
+  /// Muted gold for backgrounds and surface highlights
+  /// Dark: gold@15%  |  Light: gold@12%
+  Color get goldDim =>
+      colors.primary.withValues(alpha: isDarkMode ? 0.15 : 0.12);
+
+  /// Very subtle gold glow — for decorative aura/radial effects
+  /// Dark: gold@8%  |  Light: gold@6%
+  Color get goldGlow =>
+      colors.primary.withValues(alpha: isDarkMode ? 0.08 : 0.06);
+
+  /// Gold-tinted border color
+  /// Dark: gold@10%  |  Light: gold@12%
+  Color get goldBorder =>
+      colors.primary.withValues(alpha: isDarkMode ? 0.10 : 0.12);
+
+  /// Parchment text color — adapts to theme
+  /// Dark: warm cream #F0E6CC  |  Light: ink #1C1409
+  Color get parchment =>
+      isDarkMode ? const Color(0xFFF0E6CC) : const Color(0xFF1C1409);
+
+  /// Muted text — parchment at 45% opacity
+  Color get muted => parchment.withValues(alpha: 0.45);
+
+  /// Micro-label color — gold at 50% opacity
+  /// Use with dmMicroLabel style for UPPERCASE category labels
+  Color get microLabelColor => colors.primary.withValues(alpha: 0.50);
+
+  /// Dot texture tint — extremely subtle gold for background texture overlay
+  /// Dark: gold@3.5%  |  Light: gold@2.5%
+  Color get dotTextureTint =>
+      colors.primary.withValues(alpha: isDarkMode ? 0.035 : 0.025);
+
+  /// Card surface color for LuxuryCard
+  /// Dark: stone800 at 92%  |  Light: pure white
+  Color get cardSurface => isDarkMode
+      ? const Color(0xFF1A1510).withValues(alpha: 0.92)
+      : Colors.white;
+
+  // ==================== LUXURY TYPOGRAPHY SHORTCUTS ====================
+  // These return existing text styles (from buildTextTheme) with modifications.
+  // The underlying font (Fraunces / DM Sans) is set in TypographyTokens.
+
+  /// Fraunces display style (normal weight — same as displaySmall)
+  TextStyle get frauncesDisplay => displaySmall;
+
+  /// Fraunces italic — for the one "magic word" per heading
+  /// Example: "Explore " + italic gold "History" + " Around You"
+  TextStyle get frauncesItalic =>
+      displaySmall.copyWith(fontStyle: FontStyle.italic);
+
+  /// DM Sans micro-label — UPPERCASE category labels with wide tracking
+  /// Usage: Text('LABEL', style: context.dmMicroLabel.copyWith(color: context.microLabelColor))
+  TextStyle get dmMicroLabel =>
+      labelSmall.copyWith(letterSpacing: 3.5, fontWeight: FontWeight.w500);
+
   // ==================== TEXT STYLES ====================
+  // All text styles fall back to const TextStyle() if the theme
+  // unexpectedly returns null (never happens with a properly built TextTheme,
+  // but this avoids force-unwrap crashes in tests or unusual configurations).
 
   /// Display Large (57px) - Largest text style
-  TextStyle get displayLarge => theme.textTheme.displayLarge!;
+  TextStyle get displayLarge =>
+      theme.textTheme.displayLarge ?? const TextStyle();
 
   /// Display Medium (45px)
-  TextStyle get displayMedium => theme.textTheme.displayMedium!;
+  TextStyle get displayMedium =>
+      theme.textTheme.displayMedium ?? const TextStyle();
 
   /// Display Small (36px)
-  TextStyle get displaySmall => theme.textTheme.displaySmall!;
+  TextStyle get displaySmall =>
+      theme.textTheme.displaySmall ?? const TextStyle();
 
   /// Headline Large (32px) - Section headers
-  TextStyle get headlineLarge => theme.textTheme.headlineLarge!;
+  TextStyle get headlineLarge =>
+      theme.textTheme.headlineLarge ?? const TextStyle();
 
   /// Headline Medium (28px)
-  TextStyle get headlineMedium => theme.textTheme.headlineMedium!;
+  TextStyle get headlineMedium =>
+      theme.textTheme.headlineMedium ?? const TextStyle();
 
   /// Headline Small (24px)
-  TextStyle get headlineSmall => theme.textTheme.headlineSmall!;
+  TextStyle get headlineSmall =>
+      theme.textTheme.headlineSmall ?? const TextStyle();
 
   /// Title Large (22px) - Card headers, dialog titles
-  TextStyle get titleLarge => theme.textTheme.titleLarge!;
+  TextStyle get titleLarge => theme.textTheme.titleLarge ?? const TextStyle();
 
   /// Title Medium (16px) - List item titles
-  TextStyle get titleMedium => theme.textTheme.titleMedium!;
+  TextStyle get titleMedium => theme.textTheme.titleMedium ?? const TextStyle();
 
   /// Title Small (14px)
-  TextStyle get titleSmall => theme.textTheme.titleSmall!;
+  TextStyle get titleSmall => theme.textTheme.titleSmall ?? const TextStyle();
 
   /// Body Large (16px) - Main body text
-  TextStyle get bodyLarge => theme.textTheme.bodyLarge!;
+  TextStyle get bodyLarge => theme.textTheme.bodyLarge ?? const TextStyle();
 
   /// Body Medium (14px) - Secondary text
-  TextStyle get bodyMedium => theme.textTheme.bodyMedium!;
+  TextStyle get bodyMedium => theme.textTheme.bodyMedium ?? const TextStyle();
 
   /// Body Small (12px) - Captions
-  TextStyle get bodySmall => theme.textTheme.bodySmall!;
+  TextStyle get bodySmall => theme.textTheme.bodySmall ?? const TextStyle();
 
   /// Label Large (14px) - Buttons, tabs
-  TextStyle get labelLarge => theme.textTheme.labelLarge!;
+  TextStyle get labelLarge => theme.textTheme.labelLarge ?? const TextStyle();
 
   /// Label Medium (12px) - Chips, small buttons
-  TextStyle get labelMedium => theme.textTheme.labelMedium!;
+  TextStyle get labelMedium => theme.textTheme.labelMedium ?? const TextStyle();
 
   /// Label Small (11px) - Overlines, badges
-  TextStyle get labelSmall => theme.textTheme.labelSmall!;
+  TextStyle get labelSmall => theme.textTheme.labelSmall ?? const TextStyle();
 
   // ==================== TEXT STYLE UTILITIES ====================
 
@@ -211,15 +285,13 @@ extension ThemeExtensions on BuildContext {
 
   // ==================== SPACING UTILITIES ====================
 
-  /// Get responsive padding based on screen size
-  /// - Mobile: Spacing.lg (16px)
-  /// - Tablet: Spacing.xl (20px)
-  /// - Desktop: Spacing.xl2 (24px)
-  double get responsivePadding {
-    if (isMobile) return Spacing.lg;
-    if (isTablet) return Spacing.xl;
-    return Spacing.xl2;
-  }
+  /// Get responsive padding based on screen size.
+  /// Delegates to [LayoutConfig.getPaddingForWidth] — single source of truth.
+  /// - Mobile (< 600px):   Spacing.lg  (16px)
+  /// - Tablet (600-840px): Spacing.xl2 (24px)
+  /// - Desktop (840-1600px): Spacing.xl3 (32px)
+  /// - Ultra-wide (> 1600px): Spacing.xl5 (48px)
+  double get responsivePadding => LayoutConfig.getPaddingForWidth(screenWidth);
 
   /// Get responsive gap based on screen size
   /// - Mobile: Spacing.md (12px)
@@ -290,9 +362,7 @@ extension ThemeExtensions on BuildContext {
       isScrollControlled: true,
       backgroundColor: surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(Spacing.lg),
-        ),
+        borderRadius: RadiusTokens.bottomSheetRadius,
       ),
       builder: (context) => child,
     );

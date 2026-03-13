@@ -19,7 +19,7 @@
 //   - restorePositions() updates all attached controllers at once
 //   - dispose() cleans up all controllers regardless of how many were created
 //
-// DIFFERENCE FROM simple_sroll/scroll_registry_test.dart:
+// DIFFERENCE FROM simple_scroll/scroll_registry_test.dart:
 //   That file tests single-key scenarios.
 //   These tests specifically target the multi-key nested scroll scenario.
 //

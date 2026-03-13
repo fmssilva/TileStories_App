@@ -15,7 +15,10 @@ _POI _$POIFromJson(Map<String, dynamic> json) => _POI(
   description: TranslatableString.fromJson(
     json['description'] as Map<String, dynamic>,
   ),
-  survived1755: json['survived1755'] as bool,
+  survivalStatus: json['survivalStatus'] as String,
+  destructionLevel: (json['destructionLevel'] as num?)?.toInt() ?? 0,
+  currentPhotoUrl: json['currentPhotoUrl'] as String?,
+  priority: (json['priority'] as num?)?.toInt() ?? 5,
 );
 
 Map<String, dynamic> _$POIToJson(_POI instance) => <String, dynamic>{
@@ -25,5 +28,8 @@ Map<String, dynamic> _$POIToJson(_POI instance) => <String, dynamic>{
   'x': instance.x,
   'y': instance.y,
   'description': instance.description,
-  'survived1755': instance.survived1755,
+  'survivalStatus': instance.survivalStatus,
+  'destructionLevel': instance.destructionLevel,
+  'currentPhotoUrl': instance.currentPhotoUrl,
+  'priority': instance.priority,
 };

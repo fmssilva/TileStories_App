@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../i18n/widgets/language_switcher.dart';
+import '../../utils/i18n/widgets/language_switcher.dart';
 import '../../navigation/navigation.dart';
 import '../../design/design_system.dart';
 
@@ -34,9 +34,6 @@ class IconsGroup extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Watch hamburger visibility state
     final showHamburger = ref.watch(showHamburgerProvider);
-
-    // Debug log rebuild
-    debugPrint('[UI] hamburger=$showHamburger');
 
     return Row(
       mainAxisSize: MainAxisSize.min,

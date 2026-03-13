@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../design/design_system.dart';
-import '../../../i18n/extensions/context_extensions.dart';
-import '../../../i18n/models/translatable_string.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/models/translatable_string.dart';
 import '../../../layout/layout_manager.dart';
 import '../../../layout/layout_presets.dart';
 import '../../../layout/layout_slots.dart';
 import '../../../layout/pageState/page_state_registry_provider.dart';
-import '../../../navigation/navConfig/is_navigating_provider.dart';
+import '../../histConfig/is_navigating_provider.dart';
 
 /// @demo-page navigation-test
 /// @description Parent demo page to test hierarchical navigation and breadcrumbs
@@ -98,7 +98,6 @@ class _DemoNav1BodyState extends ConsumerState<_DemoNav1Body>
       final idx = (saved as int).clamp(0, 2);
       _tabController.animateTo(idx);
       _tabRestored = true;
-      debugPrint('[NAV1] restored tab=$idx');
     }
   }
 
@@ -106,7 +105,6 @@ class _DemoNav1BodyState extends ConsumerState<_DemoNav1Body>
     if (_tabController.indexIsChanging) return;
     final idx = _tabController.index;
     PageStateRegistryProvider.of(context).set('tab', idx);
-    debugPrint('[NAV1] saved tab=$idx');
   }
 
   @override

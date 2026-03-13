@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../design/design_system.dart';
-import '../../../i18n/extensions/context_extensions.dart';
+import '../../../utils/i18n/extensions/context_extensions.dart';
 import '../../navConfig/nav_item.dart';
-import '../../navConfig/is_navigating_provider.dart';
+import '../../histConfig/is_navigating_provider.dart';
 // =============================================================================
 // BASE ACCORDION - SINGLE SOURCE OF TRUTH FOR ALL ACCORDIONS
 // =============================================================================
@@ -182,10 +182,7 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
             BoxDecoration(
               color: context.surface,
               borderRadius: RadiusTokens.radiusMd,
-              border: Border.all(
-                color: context.outline.withValues(alpha: 0.2),
-                width: 1,
-              ),
+              border: Border.all(color: context.goldBorder, width: 1),
             ),
         child: ClipRRect(
           borderRadius: RadiusTokens.radiusMd,
@@ -312,7 +309,7 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
           // Row tap: navigate to page (even if it has children)
           onTap: () => _handleItemNavigation(item),
           hoverColor: _getHoverColor(context, level, isSelected),
-          splashColor: context.primary.withValues(alpha: 0.1),
+          splashColor: context.goldDim,
           borderRadius: RadiusTokens.radiusSm,
           child: Container(
             padding: EdgeInsets.only(
@@ -323,18 +320,13 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
             ),
             decoration: BoxDecoration(
               // Selected state background
-              color: isSelected
-                  ? context.primary.withValues(alpha: 0.1)
-                  : Colors.transparent,
+              color: isSelected ? context.goldDim : Colors.transparent,
 
               // Focus indicator border
               border: isFocused && widget.showFocusIndicators
-                  ? Border.all(color: BrandColors.deepBlue500, width: 2)
+                  ? Border.all(color: context.gold, width: 2)
                   : Border(
-                      bottom: BorderSide(
-                        color: context.outline.withValues(alpha: 0.1),
-                        width: 0.5,
-                      ),
+                      bottom: BorderSide(color: context.goldBorder, width: 0.5),
                     ),
               borderRadius: isFocused && widget.showFocusIndicators
                   ? RadiusTokens.radiusSm
@@ -387,13 +379,13 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: context.primary.withValues(alpha: 0.15),
+                      color: context.goldDim,
                       borderRadius: RadiusTokens.radiusSm,
                     ),
                     child: Text(
                       badge,
                       style: context.labelSmall.copyWith(
-                        color: context.primary,
+                        color: context.gold,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -408,11 +400,8 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
 
   /// Handle tap on an item - Navigate to the page
   void _handleItemNavigation(NavItem item) {
-    debugPrint('[NAV] menu -> ${item.path}');
-    // Set the flag BEFORE context.go so the router redirect sees it
     ref.read(isNavigatingProvider.notifier).set(true);
     context.go(item.path);
-    // Call onNavigate callback (to close drawer/menu)
     widget.onNavigate?.call();
   }
 
@@ -425,10 +414,8 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
       setState(() {
         if (_expandedIds.contains(item.path)) {
           _expandedIds.remove(item.path);
-          debugPrint('[NAV] menu collapsed ${item.path}');
         } else {
           _expandedIds.add(item.path);
-          debugPrint('[NAV] menu expanded ${item.path}');
         }
       });
     }
@@ -440,7 +427,6 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
     final hasChildren = children.isNotEmpty;
 
     if (hasChildren) {
-      // Toggle expansion for items with children
       setState(() {
         if (_expandedIds.contains(item.path)) {
           _expandedIds.remove(item.path);
@@ -449,12 +435,8 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
         }
       });
     } else {
-      // Navigate to item if it has no children
-      debugPrint('[NAV] menu -> ${item.path}');
-      // Set the flag BEFORE context.go so the router redirect sees it
       ref.read(isNavigatingProvider.notifier).set(true);
       context.go(item.path);
-      // Call onNavigate callback (to close drawer/menu)
       widget.onNavigate?.call();
     }
   }
@@ -462,20 +444,20 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
   /// Get hover color based on hierarchy level and selection state
   Color _getHoverColor(BuildContext context, int level, bool isSelected) {
     if (isSelected) {
-      return context.primary.withValues(alpha: 0.15);
+      return context.goldGlow;
     }
     // Higher levels get more subtle hover effects
     final opacity = 0.08 - (level * 0.01);
-    return context.onSurface.withValues(alpha: opacity.clamp(0.02, 0.08));
+    return context.gold.withValues(alpha: opacity.clamp(0.02, 0.08));
   }
 
   /// Get icon color based on level and selection state
   Color _getIconColor(BuildContext context, int level, bool isSelected) {
-    if (isSelected) return context.primary;
+    if (isSelected) return context.gold;
 
     // Deeper levels get lighter icons
-    return context.onSurface.withValues(
-      alpha: 0.7 - (level * 0.1).clamp(0.3, 0.7),
+    return context.muted.withValues(
+      alpha: (0.9 - (level * 0.1)).clamp(0.3, 0.9),
     );
   }
 
@@ -499,11 +481,7 @@ class _BaseAccordionState extends ConsumerState<BaseAccordion> {
 
     // Apply selection styling
     return baseStyle.copyWith(
-      color: isSelected
-          ? context.primary
-          : context.onSurface.withValues(
-              alpha: 0.9 - (level * 0.1).clamp(0.6, 0.9),
-            ),
+      color: isSelected ? context.gold : context.muted,
       fontWeight: isSelected
           ? FontWeight.w600
           : (level == 0 ? FontWeight.w500 : FontWeight.w400),

@@ -15,28 +15,40 @@ T _$identity<T>(T value) => value;
 mixin _$POI {
   String get id;
 
-  /// Name of the building in multiple languages
-  /// Example: { pt: "Castelo de São Jorge", en: "St. George's Castle" }
+  /// Name of the building in multiple languages.
   TranslatableString get name;
 
-  /// Category/type of building
-  /// Values: "power", "religious", "civil", "maritime"
+  /// Legacy category string — kept for backward-compat with existing JSON.
+  /// New code should use [poiTypeEnum] via the POIX extension.
+  /// Values: "power", "religious", "civil", "maritime", "residential",
+  ///         "military", "infrastructure", "landscape", "commerce"
   String get category;
 
-  /// Horizontal position as percentage (0.0 - 1.0)
-  /// 0.0 = leftmost edge, 1.0 = rightmost edge
+  /// Horizontal position as percentage (0.0 - 1.0). 0.0 = leftmost edge.
   double get x;
 
-  /// Vertical position as percentage (0.0 - 1.0)
-  /// 0.0 = top edge, 1.0 = bottom edge
+  /// Vertical position as percentage (0.0 - 1.0). 0.0 = top edge.
   double get y;
 
-  /// Description with historical information in multiple languages
+  /// Description with historical information in multiple languages.
   TranslatableString get description;
 
-  /// Did this building survive the 1755 Lisbon earthquake?
-  /// true = survived, false = destroyed
-  bool get survived1755;
+  /// 3-state outcome from the 1755 Lisbon earthquake.
+  /// "intact" | "damaged" | "destroyed"
+  String get survivalStatus;
+
+  /// Earthquake destruction level 0–100.
+  /// 0 = fully intact, 100 = completely vanished.
+  /// Drives marker border color (green→red spectrum) and style (solid→dotted).
+  /// Defaults to 0 (intact) when omitted from JSON.
+  int get destructionLevel;
+
+  /// Optional URL of a current-day photograph of the building (or its site).
+  /// Used by the "Then vs Now" widget. Content-gated — null until sourced.
+  String? get currentPhotoUrl;
+
+  /// Display priority for marker crowding resolution (1=most important, 5=least).
+  int get priority;
 
   /// Create a copy of POI
   /// with the given fields replaced by the non-null parameter values.
@@ -61,8 +73,14 @@ mixin _$POI {
             (identical(other.y, y) || other.y == y) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.survived1755, survived1755) ||
-                other.survived1755 == survived1755));
+            (identical(other.survivalStatus, survivalStatus) ||
+                other.survivalStatus == survivalStatus) &&
+            (identical(other.destructionLevel, destructionLevel) ||
+                other.destructionLevel == destructionLevel) &&
+            (identical(other.currentPhotoUrl, currentPhotoUrl) ||
+                other.currentPhotoUrl == currentPhotoUrl) &&
+            (identical(other.priority, priority) ||
+                other.priority == priority));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -75,12 +93,15 @@ mixin _$POI {
     x,
     y,
     description,
-    survived1755,
+    survivalStatus,
+    destructionLevel,
+    currentPhotoUrl,
+    priority,
   );
 
   @override
   String toString() {
-    return 'POI(id: $id, name: $name, category: $category, x: $x, y: $y, description: $description, survived1755: $survived1755)';
+    return 'POI(id: $id, name: $name, category: $category, x: $x, y: $y, description: $description, survivalStatus: $survivalStatus, destructionLevel: $destructionLevel, currentPhotoUrl: $currentPhotoUrl, priority: $priority)';
   }
 }
 
@@ -95,7 +116,10 @@ abstract mixin class $POICopyWith<$Res> {
     double x,
     double y,
     TranslatableString description,
-    bool survived1755,
+    String survivalStatus,
+    int destructionLevel,
+    String? currentPhotoUrl,
+    int priority,
   });
 
   $TranslatableStringCopyWith<$Res> get name;
@@ -120,7 +144,10 @@ class _$POICopyWithImpl<$Res> implements $POICopyWith<$Res> {
     Object? x = null,
     Object? y = null,
     Object? description = null,
-    Object? survived1755 = null,
+    Object? survivalStatus = null,
+    Object? destructionLevel = null,
+    Object? currentPhotoUrl = freezed,
+    Object? priority = null,
   }) {
     return _then(
       _self.copyWith(
@@ -148,10 +175,22 @@ class _$POICopyWithImpl<$Res> implements $POICopyWith<$Res> {
             ? _self.description
             : description // ignore: cast_nullable_to_non_nullable
                   as TranslatableString,
-        survived1755: null == survived1755
-            ? _self.survived1755
-            : survived1755 // ignore: cast_nullable_to_non_nullable
-                  as bool,
+        survivalStatus: null == survivalStatus
+            ? _self.survivalStatus
+            : survivalStatus // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destructionLevel: null == destructionLevel
+            ? _self.destructionLevel
+            : destructionLevel // ignore: cast_nullable_to_non_nullable
+                  as int,
+        currentPhotoUrl: freezed == currentPhotoUrl
+            ? _self.currentPhotoUrl
+            : currentPhotoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        priority: null == priority
+            ? _self.priority
+            : priority // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -273,7 +312,10 @@ extension POIPatterns on POI {
       double x,
       double y,
       TranslatableString description,
-      bool survived1755,
+      String survivalStatus,
+      int destructionLevel,
+      String? currentPhotoUrl,
+      int priority,
     )?
     $default, {
     required TResult orElse(),
@@ -288,7 +330,10 @@ extension POIPatterns on POI {
           _that.x,
           _that.y,
           _that.description,
-          _that.survived1755,
+          _that.survivalStatus,
+          _that.destructionLevel,
+          _that.currentPhotoUrl,
+          _that.priority,
         );
       case _:
         return orElse();
@@ -317,7 +362,10 @@ extension POIPatterns on POI {
       double x,
       double y,
       TranslatableString description,
-      bool survived1755,
+      String survivalStatus,
+      int destructionLevel,
+      String? currentPhotoUrl,
+      int priority,
     )
     $default,
   ) {
@@ -331,7 +379,10 @@ extension POIPatterns on POI {
           _that.x,
           _that.y,
           _that.description,
-          _that.survived1755,
+          _that.survivalStatus,
+          _that.destructionLevel,
+          _that.currentPhotoUrl,
+          _that.priority,
         );
     }
   }
@@ -357,7 +408,10 @@ extension POIPatterns on POI {
       double x,
       double y,
       TranslatableString description,
-      bool survived1755,
+      String survivalStatus,
+      int destructionLevel,
+      String? currentPhotoUrl,
+      int priority,
     )?
     $default,
   ) {
@@ -371,7 +425,10 @@ extension POIPatterns on POI {
           _that.x,
           _that.y,
           _that.description,
-          _that.survived1755,
+          _that.survivalStatus,
+          _that.destructionLevel,
+          _that.currentPhotoUrl,
+          _that.priority,
         );
       case _:
         return null;
@@ -389,41 +446,61 @@ class _POI implements POI {
     required this.x,
     required this.y,
     required this.description,
-    required this.survived1755,
+    required this.survivalStatus,
+    this.destructionLevel = 0,
+    this.currentPhotoUrl,
+    this.priority = 5,
   });
   factory _POI.fromJson(Map<String, dynamic> json) => _$POIFromJson(json);
 
   @override
   final String id;
 
-  /// Name of the building in multiple languages
-  /// Example: { pt: "Castelo de São Jorge", en: "St. George's Castle" }
+  /// Name of the building in multiple languages.
   @override
   final TranslatableString name;
 
-  /// Category/type of building
-  /// Values: "power", "religious", "civil", "maritime"
+  /// Legacy category string — kept for backward-compat with existing JSON.
+  /// New code should use [poiTypeEnum] via the POIX extension.
+  /// Values: "power", "religious", "civil", "maritime", "residential",
+  ///         "military", "infrastructure", "landscape", "commerce"
   @override
   final String category;
 
-  /// Horizontal position as percentage (0.0 - 1.0)
-  /// 0.0 = leftmost edge, 1.0 = rightmost edge
+  /// Horizontal position as percentage (0.0 - 1.0). 0.0 = leftmost edge.
   @override
   final double x;
 
-  /// Vertical position as percentage (0.0 - 1.0)
-  /// 0.0 = top edge, 1.0 = bottom edge
+  /// Vertical position as percentage (0.0 - 1.0). 0.0 = top edge.
   @override
   final double y;
 
-  /// Description with historical information in multiple languages
+  /// Description with historical information in multiple languages.
   @override
   final TranslatableString description;
 
-  /// Did this building survive the 1755 Lisbon earthquake?
-  /// true = survived, false = destroyed
+  /// 3-state outcome from the 1755 Lisbon earthquake.
+  /// "intact" | "damaged" | "destroyed"
   @override
-  final bool survived1755;
+  final String survivalStatus;
+
+  /// Earthquake destruction level 0–100.
+  /// 0 = fully intact, 100 = completely vanished.
+  /// Drives marker border color (green→red spectrum) and style (solid→dotted).
+  /// Defaults to 0 (intact) when omitted from JSON.
+  @override
+  @JsonKey()
+  final int destructionLevel;
+
+  /// Optional URL of a current-day photograph of the building (or its site).
+  /// Used by the "Then vs Now" widget. Content-gated — null until sourced.
+  @override
+  final String? currentPhotoUrl;
+
+  /// Display priority for marker crowding resolution (1=most important, 5=least).
+  @override
+  @JsonKey()
+  final int priority;
 
   /// Create a copy of POI
   /// with the given fields replaced by the non-null parameter values.
@@ -451,8 +528,14 @@ class _POI implements POI {
             (identical(other.y, y) || other.y == y) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.survived1755, survived1755) ||
-                other.survived1755 == survived1755));
+            (identical(other.survivalStatus, survivalStatus) ||
+                other.survivalStatus == survivalStatus) &&
+            (identical(other.destructionLevel, destructionLevel) ||
+                other.destructionLevel == destructionLevel) &&
+            (identical(other.currentPhotoUrl, currentPhotoUrl) ||
+                other.currentPhotoUrl == currentPhotoUrl) &&
+            (identical(other.priority, priority) ||
+                other.priority == priority));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -465,12 +548,15 @@ class _POI implements POI {
     x,
     y,
     description,
-    survived1755,
+    survivalStatus,
+    destructionLevel,
+    currentPhotoUrl,
+    priority,
   );
 
   @override
   String toString() {
-    return 'POI(id: $id, name: $name, category: $category, x: $x, y: $y, description: $description, survived1755: $survived1755)';
+    return 'POI(id: $id, name: $name, category: $category, x: $x, y: $y, description: $description, survivalStatus: $survivalStatus, destructionLevel: $destructionLevel, currentPhotoUrl: $currentPhotoUrl, priority: $priority)';
   }
 }
 
@@ -487,7 +573,10 @@ abstract mixin class _$POICopyWith<$Res> implements $POICopyWith<$Res> {
     double x,
     double y,
     TranslatableString description,
-    bool survived1755,
+    String survivalStatus,
+    int destructionLevel,
+    String? currentPhotoUrl,
+    int priority,
   });
 
   @override
@@ -514,7 +603,10 @@ class __$POICopyWithImpl<$Res> implements _$POICopyWith<$Res> {
     Object? x = null,
     Object? y = null,
     Object? description = null,
-    Object? survived1755 = null,
+    Object? survivalStatus = null,
+    Object? destructionLevel = null,
+    Object? currentPhotoUrl = freezed,
+    Object? priority = null,
   }) {
     return _then(
       _POI(
@@ -542,10 +634,22 @@ class __$POICopyWithImpl<$Res> implements _$POICopyWith<$Res> {
             ? _self.description
             : description // ignore: cast_nullable_to_non_nullable
                   as TranslatableString,
-        survived1755: null == survived1755
-            ? _self.survived1755
-            : survived1755 // ignore: cast_nullable_to_non_nullable
-                  as bool,
+        survivalStatus: null == survivalStatus
+            ? _self.survivalStatus
+            : survivalStatus // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destructionLevel: null == destructionLevel
+            ? _self.destructionLevel
+            : destructionLevel // ignore: cast_nullable_to_non_nullable
+                  as int,
+        currentPhotoUrl: freezed == currentPhotoUrl
+            ? _self.currentPhotoUrl
+            : currentPhotoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        priority: null == priority
+            ? _self.priority
+            : priority // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }

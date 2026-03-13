@@ -1,9 +1,14 @@
 /// Branding Domain - Public API
 ///
 /// This barrel file exports all branding components.
-/// Import this single file instead of individual modules.
+/// Prefer the central import (which includes branding) over importing this directly.
 ///
-/// USAGE:
+/// USAGE (preferred — single import for entire design system):
+/// ```dart
+/// import 'package:grande_panorama_ar/design/design_system.dart';
+/// ```
+///
+/// USAGE (direct branding barrel, if needed):
 /// ```dart
 /// import 'package:grande_panorama_ar/design/branding/branding.dart';
 ///
@@ -15,7 +20,7 @@
 ///
 /// COMPONENTS:
 /// - AppLogo: Logo widget with size and tap support
-/// - AppName: App name with brand colors
+/// - AppName: App name with brand colors (theme-aware)
 /// - AppBrand: Combined logo and name
 ///
 library;
@@ -28,3 +33,6 @@ export 'app_name.dart';
 
 // Combined brand component
 export 'app_brand.dart';
+
+// Asset path constants
+export 'app_assets.dart';

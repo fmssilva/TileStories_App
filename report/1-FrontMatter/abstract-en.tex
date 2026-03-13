@@ -1,0 +1,72 @@
+%!TEX root = ../template.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% abstract-en.tex
+%% NOVA thesis document file
+%%
+%% Abstract in English
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE abstract-en.tex}%
+
+% -----------------------------------------------------------------------
+% TODO (Francisco): Write the final polished abstract here.
+% The bullet-points below are the key ideas to cover (max ~250 words / 1 page).
+%
+% CONTEXT:
+%   - The Grande Panorama de Lisboa (c. 1700, Gabriel del Barco, 23m panel)
+%     at the Museu Nacional do Azulejo is a unique visual record of
+%     pre-earthquake Lisbon.
+%   - It depicts 150+ historical buildings but offers no interactive tools
+%     for visitors.
+%
+% PROBLEM:
+%   - Visitors cannot identify buildings without expert knowledge.
+%   - The static nature of the display prevents engagement with the
+%     historical significance of the painting.
+%   - No existing solution addresses temporal depth (before/after 1755)
+%     or personalized content for heterogeneous museum audiences.
+%
+% PROPOSED SOLUTION:
+%   - A mobile AR application (iOS + Android, Flutter + ARCore/ARKit)
+%     that overlays interactive markers on the physical 23m panel.
+%   - Key features: AR image tracking of the panorama, 30--150 POI markers,
+%     4-epoch timeline slider (pre-1755 / Earthquake / Pombaline / Today),
+%     visitor profile onboarding, audio guide, themed circuits, gamification,
+%     and an AI conversational guide (later phases).
+%
+% CONTRIBUTIONS:
+%   - AR tracking methodology for large-scale flat paintings on consumer devices.
+%   - Temporal visualization framework for historical artefacts.
+%   - Personalized museum companion with adaptive content per visitor profile.
+%   - Validated user study data from real museum visitors.
+% -----------------------------------------------------------------------
+
+The \emph{Grande Panorama de Lisboa} (c.\ 1700, Gabriel del Barco) is a
+23-metre painting housed at the Museu Nacional do Azulejo that depicts
+the Lisbon riverfront before the 1755 earthquake.
+Despite its extraordinary historical significance, visitors currently have
+no interactive means to identify, explore, or contextualise the 150+ buildings
+depicted in the panorama.
+
+This dissertation plan proposes a mobile \gls{ar} application for iOS and Android
+that addresses this gap.
+The application uses on-device image tracking (ARCore/ARKit) to overlay interactive
+markers directly onto the physical panel, allowing visitors to tap any building and
+access historical information, images, and modern-day map links.
+A four-epoch timeline slider enables visitors to visualise how the depicted
+cityscape changed from the pre-earthquake period through reconstruction to
+the present day.
+Visitor profiles support content personalisation across different interests and
+education levels.
+Later phases introduce audio narration, themed circuits, gamification,
+an earthquake simulation, and a conversational \gls{ai} guide.
+
+The main research contributions are:
+(i)~a methodology for reliable \gls{ar} image tracking of a large-scale
+flat artwork on consumer smartphones;
+(ii)~a temporal visualisation framework reusable across cultural heritage contexts;
+(iii)~a personalised museum companion architecture;
+and (iv)~empirical data from user studies conducted with real museum visitors.
+
+\keywords{Augmented Reality, Cultural Heritage, Museum Experience, Mobile Applications,
+Historical Visualisation, Lisbon, Grande Panorama de Lisboa}

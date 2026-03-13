@@ -117,6 +117,10 @@ class ElevationTokens {
   /// Value: 3dp (level2)
   static const double cardHover = level2;
 
+  /// Navigation bar elevation
+  /// Value: 0dp (level0) — visual depth handled by gradient, not shadow
+  static const double navBar = level0;
+
   /// App bar elevation (default)
   /// Value: 0dp (level0) - Material 3 prefers flat app bars
   static const double appBar = level0;
@@ -218,7 +222,20 @@ class ElevationTokens {
   // ==========================================================================
 
   /// Get elevation for interactive state
-  /// Automatically handles default, hover, and pressed states
+  ///
+  /// Intended for use in [StatefulWidget]s that track hover/press state via
+  /// [MouseRegion] + [GestureDetector] or [InkWell.onHover].
+  ///
+  /// Both [isHovered] and [isPressed] are `required` so the call site is
+  /// explicit about the component's current state — no silent defaults.
+  ///
+  /// Example:
+  /// ```dart
+  /// elevation: ElevationTokens.getInteractiveElevation(
+  ///   isHovered: _hovered,
+  ///   isPressed: _pressed,
+  /// ),
+  /// ```
   static double getInteractiveElevation({
     required bool isHovered,
     required bool isPressed,

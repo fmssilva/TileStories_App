@@ -7,12 +7,13 @@ import 'package:flutter/widgets.dart';
 /// the current route state for nav-widget active-tab highlighting.
 ///
 /// NOTE ON HISTORY (push vs undoRedo):
-/// GoRouter's [NavigatorObserver] does NOT have access to [GoRouterState.extra]
-/// (extra lives in go_router's internal Page registry, not in RouteSettings).
+/// GoRouter's [NavigatorObserver] does NOT have access to Riverpod providers,
+/// so it cannot read [isNavigatingProvider] to distinguish user-initiated
+/// navigation from browser BACK/FORWARD.
 /// History push/undoRedo is therefore handled in [router_config.dart] via
-/// GoRouter's [redirect] callback, which DOES receive [GoRouterState] and thus
-/// has access to the [extra] flag set by nav widgets:
-///   context.go(path, extra: {'isNavigating': true})
+/// GoRouter's [redirect] callback, which runs with access to [ref] and can
+/// read + consume the [isNavigatingProvider] flag set by nav widgets before
+/// calling context.go().
 ///
 /// This observer's sole responsibility is deduplication and forwarding the
 /// destination path to [onRouteChanged] for current-route tracking.

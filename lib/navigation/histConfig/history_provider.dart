@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'history_entry.dart';
 import 'history_state.dart';
@@ -52,14 +51,8 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     if (index < 0) return;
     try {
       _doSave(index, scrollPositions, pageState);
-      debugPrint(
-        '[HIST] save idx=$index scroll=$scrollPositions pageState=$pageState',
-      );
     } catch (_) {
       _staged[index] = (scroll: scrollPositions, pageState: pageState);
-      debugPrint(
-        '[HIST] stage idx=$index scroll=$scrollPositions pageState=$pageState',
-      );
     }
   }
 
@@ -78,10 +71,7 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
   }
 
   void _flushStagedSaves() {
-    if (_staged.isEmpty) {
-      debugPrint('[HIST] flush (nothing staged)');
-      return;
-    }
+    if (_staged.isEmpty) return;
     final entries =
         Map<
           int,
@@ -98,20 +88,27 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
           .copyWithScrollPositions(kv.value.scroll)
           .copyWithPageState(kv.value.pageState);
       currState = currState.copyWith(entries: updated);
-      debugPrint(
-        '[HIST] flush idx=$idx scroll=${kv.value.scroll} pageState=${kv.value.pageState}',
-      );
     }
     state = currState;
   }
 
-  // add a new entry with the given path to the history stack and update currentIndex
+  /// Add a new forward entry to the history stack.
+  ///
+  /// Called by router redirect when isNavigatingProvider is true (user clicked a link).
+  ///
+  /// FORWARD TRIM: If the user went BACK several times (UNDO) and then navigates
+  /// to a new page, we discard the now-stale "future" entries.
+  /// Example: [Home, Panorama, Demo] with currentIndex=1 (Panorama).
+  ///   push('/contact') → entries become [Home, Panorama, Contact] (Demo discarded).
+  ///
+  /// OVERFLOW TRIM: If we exceed maxEntries, the oldest entry is removed from
+  /// the front of the list (currentIndex is adjusted accordingly).
   void push(String path) {
     _flushStagedSaves();
     final currHistState = state;
     final currIndex = currHistState.currentIndex;
 
-    // we might have done UNDO many times, so now this new push must trim the forward history
+    // Discard any "future" entries that are no longer reachable after this push.
     final toKeep = currIndex >= 0
         ? currHistState.entries.sublist(0, currIndex + 1)
         : <HistoryEntry>[];
@@ -119,7 +116,7 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     // Append new entry
     final updated = [...toKeep, HistoryEntry(path: path)];
 
-    // if over limit, trim oldest entries
+    // If over limit, trim oldest entries
     final trimmed = updated.length > maxEntries
         ? updated.sublist(1, updated.length)
         : updated;
@@ -132,7 +129,14 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     return;
   }
 
-  // update currentIndex
+  /// Move the currentIndex back (UNDO) or forward (REDO) to match [path].
+  ///
+  /// Called by router redirect when isNavigatingProvider is false (browser BACK/FORWARD).
+  /// Does NOT add new entries — just shifts the pointer in the existing stack.
+  ///
+  /// UNDO-priority: If [path] matches BOTH the previous AND next entry
+  /// (e.g. history [A, B, A] with index at position 2), we always prefer UNDO
+  /// so the user moves back toward B, not forward into a loop.
   void undoRedo(String path) {
     _flushStagedSaves();
     final currHistState = state;
@@ -143,9 +147,6 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     final prevEntry = currHistState.previous;
     if (prevEntry?.path == path) {
       final newIdx = currHistState.currentIndex - 1;
-      debugPrint(
-        '[HIST] undoRedo UNDO idx=${currHistState.currentIndex}->$newIdx path=$path',
-      );
       state = currHistState.copyWith(currentIndex: newIdx);
       return;
     }
@@ -154,14 +155,7 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     final nextEntry = currHistState.next;
     if (nextEntry?.path == path) {
       final newIdx = currHistState.currentIndex + 1;
-      debugPrint(
-        '[HIST] undoRedo REDO idx=${currHistState.currentIndex}->$newIdx path=$path',
-      );
       state = currHistState.copyWith(currentIndex: newIdx);
-    } else {
-      debugPrint(
-        '[HIST] undoRedo NO-MATCH path=$path prev=${prevEntry?.path} next=${nextEntry?.path} idx=${currHistState.currentIndex}',
-      );
     }
 
     return;
@@ -199,15 +193,6 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     // Merge with any pending staged save for this index
     final staged = _staged[idx]?.scroll;
     final result = (staged != null && staged.isNotEmpty) ? staged : saved;
-    // Log the full entry paths so we can see what index maps to what route
-    final paths = currHistState.entries
-        .asMap()
-        .entries
-        .map((e) => '${e.key}:${e.value.path}')
-        .join(', ');
-    debugPrint(
-      '[HIST] getScroll idx=$idx => $result (staged=$staged) stack=[$paths]',
-    );
     return result;
   }
 
@@ -243,7 +228,6 @@ class NavHistoryNotifier extends Notifier<NavHistoryState> {
     // Merge with any pending staged save for this index
     final staged = _staged[idx]?.pageState;
     final result = (staged != null && staged.isNotEmpty) ? staged : saved;
-    debugPrint('[HIST] getPageState idx=$idx => $result (staged=$staged)');
     return result;
   }
 
